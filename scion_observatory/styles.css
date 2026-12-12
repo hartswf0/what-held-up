@@ -4,34 +4,34 @@
    ========================================================================== */
 
 :root {
-  /* Obsidian Archival Chrome */
-  --chrome-bg: #121417;
-  --chrome-panel: #181B20;
-  --chrome-elevated: #20242B;
-  --chrome-border: #2C313A;
+  /* Obsidian Archival Chrome (Aligned to BRAND_COMMAND.md) */
+  --chrome-bg: #080808;
+  --chrome-panel: #0D0F12;
+  --chrome-elevated: #14171C;
+  --chrome-border: #242830;
   --chrome-ink: #E8E2D4;
-  --chrome-muted: #8B95A5;
+  --chrome-muted: #8B929E;
 
   /* Dual SVG Canvas Surfaces */
   --xuan-paper: #F4F1EA;
   --xuan-ink: #1C1917;
   --xuan-grid: #D8D1C2;
   --stone-black: #000000;
-  --stone-surface: #0A0B0D;
-  --stone-ink: #EFECE6;
-  --stone-grid: #262930;
+  --stone-surface: #080808;
+  --stone-ink: #E8E2D4;
+  --stone-grid: #242830;
 
   /* Semantic Epigraphic Accents */
   --cinnabar: #B22222;
   --cinnabar-bright: #DC382C;
-  --ochre: #C9A66B;
-  --jade: #3E8E68;
+  --ochre: #A87E3B;
+  --jade: #2E7A56;
   --cobalt: #4A7C9B;
 
   /* Typography */
-  --font-serif: "Songti SC", "PingFang SC", "Noto Serif SC", Georgia, serif;
+  --font-serif: "Songti SC", "Noto Serif SC", Georgia, serif;
   --font-mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
-  --font-ui: -apple-system, BlinkMacSystemFont, "Inter", "PingFang SC", sans-serif;
+  --font-ui: "PingFang SC", -apple-system, BlinkMacSystemFont, "Inter", sans-serif;
 }
 
 * {
@@ -226,11 +226,11 @@ kbd {
 .scope-toggle {
   display: inline-flex;
   align-items: center;
-  gap: 2px;
-  padding: 2px;
-  background: #0D0F13;
+  gap: 0;
+  padding: 0;
+  background: #080808;
   border: 1px solid var(--chrome-border);
-  border-radius: 4px;
+  border-radius: 2px;
   flex-shrink: 0;
 }
 
@@ -238,13 +238,16 @@ kbd {
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  padding: 4px 8px;
+  padding: 5px 9px;
   background: transparent;
-  border: 1px solid transparent;
-  border-radius: 3px;
+  border: none;
+  border-bottom: 2px solid transparent;
+  border-radius: 0;
   font-family: var(--font-mono);
   font-size: 10.5px;
-  font-weight: 700;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  font-variant-numeric: tabular-nums;
   color: var(--chrome-muted);
   cursor: pointer;
   white-space: nowrap;
@@ -256,25 +259,26 @@ kbd {
 }
 
 .scope-seg.active {
-  background: #282D36;
-  color: #FFF8F0;
-  border-color: var(--ochre);
+  background: #171A20;
+  color: #F5F2EB;
+  border-bottom-color: var(--ochre);
 }
 
 .scope-seg[data-scope="asian_hate"].active {
-  background: rgba(178, 34, 34, 0.34);
-  border-color: var(--cinnabar-bright);
-  color: #FFF4F2;
+  background: #171A20;
+  border-bottom-color: var(--cinnabar-bright);
+  color: #F5F2EB;
 }
 
 .scope-count {
   font-size: 9.5px;
   color: var(--ochre);
   font-weight: 600;
+  font-variant-numeric: tabular-nums;
 }
 
 .scope-seg[data-scope="asian_hate"].active .scope-count {
-  color: #FFD0CC;
+  color: var(--cinnabar-bright);
 }
 
 .corridor-divider {
@@ -316,7 +320,7 @@ kbd {
 .cw-card {
   background: var(--chrome-panel);
   border: 1px solid var(--chrome-border);
-  border-radius: 6px;
+  border-radius: 2px;
   overflow: hidden;
   display: flex;
   flex-direction: column;
@@ -1646,7 +1650,7 @@ kbd {
     padding: 5px 11px;
     background: var(--chrome-elevated);
     border: 1px solid var(--chrome-border);
-    border-radius: 4px;
+    border-radius: 2px;
     font-family: var(--font-mono);
     font-size: 11px;
     color: var(--chrome-muted);
@@ -1867,7 +1871,7 @@ kbd {
     z-index: 60;
     border-left: none;
     border-top: 2px solid var(--cinnabar);
-    border-radius: 12px 12px 0 0;
+    border-radius: 2px 2px 0 0;
     box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.72);
     overflow-y: auto;
     -webkit-overflow-scrolling: touch;

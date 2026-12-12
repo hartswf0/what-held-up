@@ -1,0 +1,138 @@
+/* ==========================================================================
+   WHAT HELD UP × MOUNTAINS AND SEA — CANONICAL BRAND COMMAND (v1.0)
+   Canonical tokens, dual-surface polarity (Lithic Obsidian ↔ Xuan Paper),
+   three-tier epigraphic typography, hairline plates, and 山海 seal mark.
+   ========================================================================== */
+
+:root {
+  /* Core Lithic Obsidian & Xuan Palette */
+  --void: #080808;
+  --obsidian: #0D0F12;
+  --obsidian-panel: #121417;
+  --obsidian-elevated: #181B20;
+  --obsidian-hairline: #242830;
+  --obsidian-hairline-hi: #3B414D;
+  --bone: #E8E2D4;
+  --bone-bright: #F5F2EB;
+  --bone-muted: #8B929E;
+
+  --xuan: #F4F1EA;
+  --xuan-panel: #EDE8DD;
+  --xuan-card: #FAF8F3;
+  --xuan-hairline: #D8D1C2;
+  --xuan-ink: #1C1917;
+  --xuan-muted: #5C564E;
+
+  /* Strictly Rationed Semantic Accents (Cinnabar 0.5%–4.5% budget) */
+  --cinnabar: #B22222;
+  --cinnabar-bright: #DC382C;
+  --ochre: #A87E3B;
+  --ochre-light: #C9A66B;
+  --jade: #2E7A56;
+  --jade-bright: #3E8E68;
+  --cobalt: #4A7C9B;
+
+  /* Active Surface Tokens (Default: Lithic Obsidian Void #080808) */
+  --bg-void: var(--void);
+  --bg-surface: var(--obsidian);
+  --bg-panel: var(--obsidian-panel);
+  --bg-elevated: var(--obsidian-elevated);
+  --border-hairline: var(--obsidian-hairline);
+  --border-strong: var(--obsidian-hairline-hi);
+  --fg-primary: var(--bone);
+  --fg-bright: var(--bone-bright);
+  --fg-muted: var(--bone-muted);
+
+  /* Three-Tier Typography */
+  --font-mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+  --font-serif: "Songti SC", "Noto Serif SC", Georgia, serif;
+  --font-sans: "PingFang SC", -apple-system, BlinkMacSystemFont, "Inter", sans-serif;
+
+  /* Sharp Architectural Radius (0px–2px — NEVER SaaS pills) */
+  --radius-sharp: 0px;
+  --radius-plate: 2px;
+}
+
+/* Optional Xuan Paper Polarity ([data-surface="xuan"]) */
+[data-surface="xuan"] {
+  --bg-void: var(--xuan);
+  --bg-surface: var(--xuan-panel);
+  --bg-panel: var(--xuan-card);
+  --bg-elevated: #E6DFD1;
+  --border-hairline: var(--xuan-hairline);
+  --border-strong: #B5AC9A;
+  --fg-primary: var(--xuan-ink);
+  --fg-bright: #0E0D0C;
+  --fg-muted: var(--xuan-muted);
+}
+
+/* Shared Base Resets */
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+.telemetry-mono {
+  font-family: var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  font-variant-numeric: tabular-nums;
+}
+
+.epigraphic-serif {
+  font-family: var(--font-serif);
+}
+
+/* 1:1 Carved Cinnabar Seal Mark (山海) */
+.yinzhang-seal {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  flex-shrink: 0;
+  background: var(--cinnabar);
+  color: #F4F1EA;
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-size: 11px;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  border-radius: 1px;
+  border: 1px solid rgba(244, 241, 234, 0.28);
+  user-select: none;
+}
+
+/* Hairline Plate Frame */
+.hairline-plate {
+  background: var(--bg-panel);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-plate);
+}
+
+/* // Telemetry Section Delimiter */
+.telemetry-section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-bottom: 7px;
+  margin-bottom: 12px;
+  border-bottom: 1px solid var(--border-hairline);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  color: var(--fg-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Conservation PASS indicator */
+.cons-pass-dot {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  background: var(--jade-bright);
+  border-radius: 0px;
+  flex-shrink: 0;
+}

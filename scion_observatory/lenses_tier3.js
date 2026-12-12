@@ -1132,7 +1132,7 @@
 
     const N = 19;
     const boardSize = mobile ? 530 : 594;
-    const bx = mobile ? (W - boardSize) / 2 : 304;
+    const bx = mobile ? (W - boardSize) / 2 : 344;
     const by = mobile ? 76 : 82;
     const step = boardSize / (N - 1);
 
@@ -1310,15 +1310,21 @@
       }
     }
 
-    // Liberty Telemetry panel (left on desktop, bottom on mobile)
-    const tx = mobile ? 20 : 34;
-    const ty = mobile ? by + boardSize + 44 : 160;
-    svgEl("text", { x: tx, y: ty, fill: pal.ink, "font-family": "ui-monospace, monospace", "font-size": mobile ? 14 : 11.5, "font-weight": 700 }, root).textContent =
+    // Liberty Telemetry panel (left on desktop with clean margin, bottom on mobile)
+    const tx = mobile ? 20 : 28;
+    const ty = mobile ? by + boardSize + 44 : 150;
+    svgEl("text", { x: tx, y: ty, fill: pal.ink, "font-family": "ui-monospace, monospace", "font-size": mobile ? 14 : 11, "font-weight": 700 }, root).textContent =
       `KIFU MOVES: ${activeMoves.length} / ${moves.length}`;
-    svgEl("text", { x: tx, y: ty + 24, fill: pal.jade, "font-family": "ui-monospace, monospace", "font-size": mobile ? 13.5 : 11 }, root).textContent =
+    svgEl("text", { x: tx, y: ty + 24, fill: pal.jade, "font-family": "ui-monospace, monospace", "font-size": mobile ? 13.5 : 10.5 }, root).textContent =
       `SURVIVOR LIBERTIES L(B): ${totalBlackLibs}`;
-    svgEl("text", { x: tx, y: ty + 46, fill: pal.cinnabarBright, "font-family": "ui-monospace, monospace", "font-size": mobile ? 13.5 : 11 }, root).textContent =
-      `ENCIRCLING LIBERTIES L(W): ${totalWhiteLibs} · LIBERTY_0 GROUPS: ${libertyZeroGroups}`;
+    svgEl("text", { x: tx, y: ty + 46, fill: pal.cinnabarBright, "font-family": "ui-monospace, monospace", "font-size": mobile ? 13.5 : 10.5 }, root).textContent =
+      mobile
+        ? `ENCIRCLING L(W): ${totalWhiteLibs} · LIBERTY_0: ${libertyZeroGroups}`
+        : `ENCIRCLING LIBERTIES L(W): ${totalWhiteLibs}`;
+    if (!mobile) {
+      svgEl("text", { x: tx, y: ty + 68, fill: pal.cinnabarBright, "font-family": "ui-monospace, monospace", "font-size": 10.5, "font-weight": 700 }, root).textContent =
+        `LIBERTY_0 CAPTURED GROUPS: ${libertyZeroGroups}`;
+    }
   }
 
   window.SCION_TIER3_RENDERERS = {

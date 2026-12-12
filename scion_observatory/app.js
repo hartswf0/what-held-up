@@ -25,21 +25,21 @@
   const ASIAN_HATE_RUN_IDS = new Set(DATA.asian_hate_run_ids || ["apr_2021_stop_asian_hate", "dec_2026_jacky_cai"]);
 
   const LENS_META = {
-    mnemosyne: { title: "Mnemosyne Homography", defaultSurface: "xuan", viewBox: [1200, 760] },
-    luopan: { title: "Luopan 64-Hexagram", defaultSurface: "xuan", viewBox: [1200, 760] },
+    mnemosyne: { title: "Mnemosyne Homography", defaultSurface: "stone", viewBox: [1200, 760] },
+    luopan: { title: "Luopan 64-Hexagram", defaultSurface: "stone", viewBox: [1200, 760] },
     stele: { title: "Stele Erasure Matrix", defaultSurface: "stele-black", viewBox: [1200, 760], lockStone: true },
     bisheng: { title: "Bisheng Galley Proof", defaultSurface: "xuan", viewBox: [1200, 760] },
     strata: { title: "Strata Fault", defaultSurface: "xuan", viewBox: [1200, 760] },
     alluvial: { title: "Alluvial Flux", defaultSurface: "xuan", viewBox: [1200, 760] },
     multiplane: { title: "Multiplane Platter", defaultSurface: "stone", viewBox: [1200, 760] },
-    zone: { title: "Zone Densitometry", defaultSurface: "stone", viewBox: [1200, 760] },
+    zone: { title: "Zone Densitometry", defaultSurface: "xuan", viewBox: [1200, 760] },
     hilbert: { title: "Hilbert Taihu", defaultSurface: "stone", viewBox: [1200, 760] },
     polar_chord: { title: "Polar Chord Astrolabe", defaultSurface: "xuan", viewBox: [1200, 760] },
-    adjacency_mirror: { title: "Adjacency Mirror", defaultSurface: "xuan", viewBox: [1200, 760] },
+    adjacency_mirror: { title: "Adjacency Mirror", defaultSurface: "stone", viewBox: [1200, 760] },
     jingluo_meridian: { title: "Jingluo Meridian", defaultSurface: "stone", viewBox: [1200, 760] },
     ortho_contour: { title: "Ortho Contour Map", defaultSurface: "xuan", viewBox: [1200, 760] },
     shanmian_fan: { title: "Shanmian Folding Fan", defaultSurface: "xuan", viewBox: [1200, 760] },
-    weiqi_liberty: { title: "Weiqi Liberty Board", defaultSurface: "xuan", viewBox: [1200, 760] },
+    weiqi_liberty: { title: "Weiqi Liberty Board", defaultSurface: "stone", viewBox: [1200, 760] },
     cinema: { title: "Cinema Screening Room", defaultSurface: "stone", viewBox: [1200, 760] },
   };
 
@@ -230,11 +230,11 @@
     const isLight = surf === "xuan";
     return {
       isLight,
-      bg: surf === "stele-black" ? "#000000" : isLight ? "#F4F1EA" : "#0A0B0D",
-      panel: isLight ? "#EAE4D7" : "#14171C",
-      ink: isLight ? "#1C1917" : "#EFECE6",
-      muted: isLight ? "#6B655D" : "#8B95A5",
-      grid: isLight ? "#D8D1C2" : "#262930",
+      bg: surf === "stele-black" ? "#000000" : isLight ? "#F4F1EA" : "#080808",
+      panel: isLight ? "#EAE4D7" : "#121417",
+      ink: isLight ? "#1C1917" : "#E8E2D4",
+      muted: isLight ? "#5C564E" : "#8B929E",
+      grid: isLight ? "#D8D1C2" : "#242830",
       cinnabar: "#B22222",
       cinnabarBright: "#DC382C",
       ochre: "#C9A66B",

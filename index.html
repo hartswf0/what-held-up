@@ -1,38 +1,20 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-surface="obsidian">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>What Held Up · Counter-Archive</title>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='3' fill='%23B22222'/%3E%3Ctext x='16' y='21' text-anchor='middle' fill='%23F4F1EA' font-family='serif' font-size='14' font-weight='700'%3E%E5%B1%B1%E6%B5%B7%3C/text%3E%3C/svg%3E" />
+  <title>What Held Up · 什么被举起，什么留了下来 — SCION Counter-Archive</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='1' fill='%23B22222'/%3E%3Ctext x='16' y='21' text-anchor='middle' fill='%23F4F1EA' font-family='serif' font-size='14' font-weight='700'%3E%E5%B1%B1%E6%B5%B7%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="./brand.css" />
   <style>
-    :root {
-      --xuan: #F4F1EA;
-      --paper: #FFFFFF;
-      --rule: #DDD6C8;
-      --ink: #1C1917;
-      --muted: #665F56;
-      --obsidian: #121417;
-      --obs-panel: #191C22;
-      --obs-rule: #2D323C;
-      --obs-ink: #EDE7DA;
-      --cinnabar: #B22222;
-      --cinnabar-hi: #DC382C;
-      --ochre: #A87E3B;
-      --jade: #2E7A56;
-      --serif: "Songti SC", "PingFang SC", "Noto Serif SC", Georgia, serif;
-      --mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, monospace;
-      --ui: -apple-system, BlinkMacSystemFont, "Inter", "PingFang SC", sans-serif;
-    }
-
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html, body {
       width: 100%;
       max-width: 100vw;
       overflow-x: hidden;
-      background: var(--xuan);
-      color: var(--ink);
-      font-family: var(--ui);
+      background: var(--bg-void);
+      color: var(--fg-primary);
+      font-family: var(--font-sans);
       line-height: 1.45;
       -webkit-font-smoothing: antialiased;
     }
@@ -40,124 +22,176 @@
     button { font-family: inherit; cursor: pointer; background: none; border: none; color: inherit; }
     .hidden { display: none !important; }
 
-    /* 1. SINGLE MINIMAL TOP BAR (52px) */
+    /* 1. SINGLE MINIMAL TOP BAR (52px Lithic Obsidian) */
     .topbar {
       position: sticky;
       top: 0;
       z-index: 40;
       height: 52px;
       padding: 0 14px;
-      background: var(--obsidian);
-      color: var(--obs-ink);
-      border-bottom: 1px solid var(--obs-rule);
+      background: var(--obsidian-panel);
+      color: var(--bone);
+      border-bottom: 1px solid var(--obsidian-hairline);
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 8px;
     }
-    .brand {
-      font-family: var(--serif);
-      font-size: 16px;
+    .brand-lockup {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+    }
+    .brand-title {
+      font-family: var(--font-serif);
+      font-size: 15.5px;
       font-weight: 700;
-      letter-spacing: 0.01em;
+      letter-spacing: 0.02em;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
+    .topbar-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    .polarity-btn {
+      min-height: 32px;
+      padding: 0 8px;
+      border: 1px solid var(--obsidian-hairline);
+      border-radius: var(--radius-plate);
+      background: var(--obsidian);
+      color: var(--bone-muted);
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+    .polarity-btn:hover { border-color: var(--ochre); color: var(--bone); }
     .scope-ctrl {
       display: inline-flex;
-      padding: 3px;
-      background: #0B0D10;
-      border: 1px solid var(--obs-rule);
-      border-radius: 6px;
-      gap: 2px;
+      background: var(--void);
+      border: 1px solid var(--obsidian-hairline);
+      border-radius: var(--radius-plate);
       flex-shrink: 0;
     }
     .scope-btn {
       min-height: 32px;
-      padding: 4px 10px;
-      border-radius: 4px;
-      font-family: var(--mono);
-      font-size: 11px;
+      padding: 4px 9px;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
       font-weight: 600;
-      color: #9BA4B4;
+      letter-spacing: 0.05em;
+      font-variant-numeric: tabular-nums;
+      color: var(--bone-muted);
+      border-bottom: 2px solid transparent;
       white-space: nowrap;
-      transition: background 0.12s, color 0.12s;
+      transition: color 0.12s, background 0.12s, border-color 0.12s;
     }
     .scope-btn.active {
-      background: #272C36;
-      color: #FFF8F0;
+      background: var(--obsidian-elevated);
+      color: var(--bone-bright);
+      border-bottom-color: var(--ochre-light);
     }
     .scope-btn[data-scope="asian_hate"].active {
-      background: var(--cinnabar);
-      color: #FFF6F4;
+      border-bottom-color: var(--cinnabar-bright);
     }
 
-    /* SHELL CONTAINER */
+    /* CONTAINER */
     .wrap {
       width: 100%;
-      max-width: 1080px;
+      max-width: 1120px;
       margin: 0 auto;
-      padding: 0 14px;
+      padding: 0 16px;
     }
 
-    /* 2. CALM OPEN HEADER */
+    /* 2. CALM OPEN HEADER (65%+ Liubai Void) */
     .thesis-header {
-      padding: 22px 0 16px;
+      padding: 28px 0 22px;
     }
-    .thesis-line {
-      font-family: var(--serif);
-      font-size: clamp(19px, 4.6vw, 28px);
+    .thesis-bilingual {
+      font-family: var(--font-serif);
+      font-size: clamp(20px, 4.5vw, 30px);
       font-weight: 600;
-      line-height: 1.3;
-      color: var(--ink);
-      max-width: 780px;
+      line-height: 1.28;
+      color: var(--fg-bright);
+      margin-bottom: 8px;
     }
+    .thesis-zh {
+      color: var(--fg-muted);
+      font-weight: 500;
+    }
+    .thesis-telemetry {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      font-variant-numeric: tabular-nums;
+      color: var(--fg-muted);
+    }
+    .thesis-telemetry strong { color: var(--fg-primary); font-weight: 600; }
     .scope-trace {
       margin-top: 10px;
       display: inline-flex;
       align-items: center;
       flex-wrap: wrap;
       gap: 8px;
-      font-family: var(--mono);
-      font-size: 11.5px;
-      color: var(--cinnabar);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--ochre-light);
     }
     .trace-reset {
-      min-height: 30px;
-      padding: 3px 9px;
-      border: 1px solid var(--cinnabar);
-      border-radius: 4px;
-      font-family: var(--mono);
-      font-size: 11px;
+      min-height: 28px;
+      padding: 2px 9px;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-plate);
+      font-family: var(--font-mono);
+      font-size: 10.5px;
       font-weight: 600;
-      color: var(--cinnabar);
-      background: rgba(178, 34, 34, 0.06);
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--fg-primary);
+      background: var(--bg-panel);
     }
+    .trace-reset:hover { border-color: var(--cinnabar-bright); }
 
-    /* 3. ONE 4-TAB SURFACE SWITCHER (sticky below topbar, 44px touch targets) */
+    /* 3. ONE 4-TAB SURFACE SWITCHER */
     .tabs-bar {
       position: sticky;
       top: 52px;
       z-index: 35;
-      background: var(--xuan);
-      border-top: 1px solid var(--rule);
-      border-bottom: 1px solid var(--rule);
+      background: var(--bg-void);
+      border-top: 1px solid var(--border-hairline);
+      border-bottom: 1px solid var(--border-hairline);
     }
     .tabs-list {
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
       width: 100%;
-      max-width: 1080px;
+      max-width: 1120px;
       margin: 0 auto;
     }
     .tab-btn {
       min-height: 44px;
       padding: 8px 4px;
-      font-family: var(--mono);
-      font-size: 11.5px;
+      font-family: var(--font-mono);
+      font-size: 11px;
       font-weight: 600;
-      color: var(--muted);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-variant-numeric: tabular-nums;
+      color: var(--fg-muted);
       border-bottom: 2px solid transparent;
       text-align: center;
       white-space: nowrap;
@@ -166,14 +200,12 @@
       transition: color 0.12s, border-color 0.12s;
     }
     .tab-btn[aria-selected="true"] {
-      color: var(--ink);
+      color: var(--fg-bright);
       border-bottom-color: var(--cinnabar);
     }
 
     /* ACTIVE SURFACE */
-    .surface {
-      padding: 18px 0 48px;
-    }
+    .surface { padding: 22px 0 56px; }
 
     /* TAB 1: SIGNS */
     .signs-toolbar {
@@ -188,40 +220,45 @@
       flex: 1 1 200px;
       min-height: 40px;
       padding: 8px 12px;
-      background: var(--paper);
-      border: 1px solid var(--rule);
-      border-radius: 6px;
-      font-size: 13px;
-      color: var(--ink);
-      font-family: inherit;
+      background: var(--bg-panel);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-plate);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--fg-primary);
     }
-    .search-box:focus { outline: 2px solid var(--cinnabar); outline-offset: 1px; }
+    .search-box::placeholder { color: var(--fg-muted); }
+    .search-box:focus { outline: none; border-color: var(--ochre); }
     .seg-filter {
       display: inline-flex;
-      background: var(--paper);
-      border: 1px solid var(--rule);
-      border-radius: 6px;
-      padding: 2px;
-      gap: 2px;
+      background: var(--bg-panel);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-plate);
     }
     .seg-btn {
-      min-height: 36px;
-      padding: 4px 10px;
-      border-radius: 4px;
-      font-family: var(--mono);
-      font-size: 11px;
+      min-height: 38px;
+      padding: 4px 11px;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
       font-weight: 600;
-      color: var(--muted);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--fg-muted);
+      border-bottom: 2px solid transparent;
     }
     .seg-btn.active {
-      background: var(--obsidian);
-      color: var(--obs-ink);
+      background: var(--bg-elevated);
+      color: var(--fg-bright);
+      border-bottom-color: var(--ochre);
     }
     .signs-meta {
-      font-family: var(--mono);
-      font-size: 11px;
-      color: var(--muted);
-      margin-bottom: 12px;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-variant-numeric: tabular-nums;
+      color: var(--fg-muted);
+      margin-bottom: 14px;
     }
     .signs-grid {
       display: grid;
@@ -229,20 +266,21 @@
       gap: 12px;
     }
     .sign-card {
-      background: var(--paper);
-      border: 1px solid var(--rule);
-      border-radius: 6px;
+      background: var(--bg-panel);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-plate);
       overflow: hidden;
       text-align: left;
       display: flex;
       flex-direction: column;
       transition: border-color 0.12s;
     }
-    .sign-card:hover { border-color: var(--ink); }
+    .sign-card:hover { border-color: var(--ochre); }
     .sign-thumb {
       width: 100%;
       aspect-ratio: 4 / 3;
-      background: #0D0F12;
+      background: #040506;
+      border-bottom: 1px solid var(--border-hairline);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -255,74 +293,59 @@
       object-fit: contain;
     }
     .sign-body {
-      padding: 8px 10px 10px;
+      padding: 9px 10px 11px;
       display: flex;
       flex-direction: column;
-      gap: 4px;
+      gap: 5px;
     }
     .sign-top {
       display: flex;
       justify-content: space-between;
       gap: 6px;
-      font-family: var(--mono);
+      font-family: var(--font-mono);
       font-size: 10px;
-      color: var(--muted);
+      letter-spacing: 0.05em;
+      color: var(--fg-muted);
     }
-    .sign-tag-ghost { color: var(--cinnabar); font-weight: 700; }
-    .sign-tag-surv { color: var(--jade); font-weight: 700; }
+    .sign-tag-ghost { color: var(--cinnabar-bright); font-weight: 700; }
+    .sign-tag-surv { color: var(--jade-bright); font-weight: 700; }
     .sign-text {
-      font-family: var(--serif);
-      font-size: 13px;
-      line-height: 1.32;
-      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 12.5px;
+      line-height: 1.35;
+      color: var(--fg-primary);
       display: -webkit-box;
       -webkit-line-clamp: 2;
       -webkit-box-orient: vertical;
       overflow: hidden;
     }
-    .load-more-wrap {
-      margin-top: 20px;
-      text-align: center;
-    }
+    .load-more-wrap { margin-top: 24px; text-align: center; }
     .load-more-btn {
       min-height: 44px;
-      padding: 10px 22px;
-      background: var(--paper);
-      border: 1px solid var(--ink);
-      border-radius: 6px;
-      font-family: var(--mono);
-      font-size: 12px;
+      padding: 10px 24px;
+      background: var(--bg-panel);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-plate);
+      font-family: var(--font-mono);
+      font-size: 11px;
       font-weight: 600;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--fg-primary);
     }
+    .load-more-btn:hover { border-color: var(--ochre); }
 
     /* GROUPED LISTS (SCIONS & FILMS) */
-    .group-block { margin-bottom: 26px; }
-    .group-head {
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 10px;
-      padding-bottom: 6px;
-      border-bottom: 1px solid var(--rule);
-    }
-    .group-title {
-      font-family: var(--mono);
-      font-size: 11.5px;
-      font-weight: 700;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: var(--muted);
-    }
+    .group-block { margin-bottom: 28px; }
     .card-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 10px;
     }
     .item-row {
-      background: var(--paper);
-      border: 1px solid var(--rule);
-      border-radius: 6px;
+      background: var(--bg-panel);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-plate);
       padding: 12px 14px;
       min-height: 64px;
       min-width: 0;
@@ -332,109 +355,112 @@
       align-items: center;
       gap: 12px;
       text-align: left;
-      transition: border-color 0.12s;
+      transition: border-color 0.12s, background 0.12s;
     }
-    .item-row:hover { border-color: var(--cinnabar); }
+    .item-row:hover { border-color: var(--ochre); background: var(--bg-elevated); }
     .item-badge {
       flex-shrink: 0;
       min-width: 44px;
-      height: 28px;
+      height: 26px;
       padding: 0 6px;
-      border-radius: 4px;
-      background: var(--obsidian);
-      color: #D8B982;
-      font-family: var(--mono);
-      font-size: 10.5px;
+      border-radius: var(--radius-sharp);
+      background: var(--bg-void);
+      border: 1px solid var(--border-hairline);
+      color: var(--ochre-light);
+      font-family: var(--font-mono);
+      font-size: 10px;
       font-weight: 700;
+      letter-spacing: 0.06em;
+      font-variant-numeric: tabular-nums;
       display: inline-flex;
       align-items: center;
       justify-content: center;
     }
-    .item-badge.film { background: rgba(178, 34, 34, 0.12); color: var(--cinnabar); }
+    .item-badge.film { border-color: rgba(178, 34, 34, 0.55); color: var(--cinnabar-bright); }
     .item-copy { min-width: 0; flex: 1; }
     .item-name {
-      font-family: var(--serif);
+      font-family: var(--font-serif);
       font-size: 15px;
-      font-weight: 700;
-      color: var(--ink);
+      font-weight: 600;
+      color: var(--fg-bright);
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
     .item-sub {
       font-size: 12px;
-      color: var(--muted);
+      color: var(--fg-muted);
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
+      margin-top: 2px;
     }
 
     /* TAB 4: ARCHIVE LEDGER */
-    .ledger-list {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      margin-bottom: 24px;
-    }
+    .ledger-list { display: flex; flex-direction: column; gap: 10px; margin-bottom: 24px; }
     .ledger-row {
-      background: var(--paper);
-      border: 1px solid var(--rule);
-      border-radius: 6px;
-      padding: 12px 14px;
+      background: var(--bg-panel);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-plate);
+      padding: 13px 15px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       flex-wrap: wrap;
-      gap: 10px;
+      gap: 12px;
     }
     .ledger-main { min-width: 220px; flex: 1; }
     .ledger-date {
-      font-family: var(--mono);
-      font-size: 11px;
-      color: var(--cinnabar);
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      letter-spacing: 0.08em;
+      color: var(--ochre-light);
       font-weight: 700;
+      font-variant-numeric: tabular-nums;
     }
     .ledger-title {
-      font-family: var(--serif);
-      font-size: 16px;
-      font-weight: 700;
-      margin: 2px 0;
+      font-family: var(--font-serif);
+      font-size: 16.5px;
+      font-weight: 600;
+      color: var(--fg-bright);
+      margin: 3px 0;
     }
     .ledger-stats {
-      font-family: var(--mono);
+      font-family: var(--font-mono);
       font-size: 11px;
-      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+      color: var(--fg-muted);
     }
-    .ledger-actions {
-      display: flex;
-      gap: 8px;
-      flex-shrink: 0;
-    }
+    .ledger-actions { display: flex; gap: 8px; flex-shrink: 0; }
     .act-btn {
       min-height: 44px;
       padding: 0 14px;
-      border-radius: 5px;
-      border: 1px solid var(--rule);
-      background: var(--xuan);
-      font-family: var(--mono);
-      font-size: 11.5px;
+      border-radius: var(--radius-plate);
+      border: 1px solid var(--border-hairline);
+      background: var(--bg-surface);
+      color: var(--fg-primary);
+      font-family: var(--font-mono);
+      font-size: 10.5px;
       font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       white-space: nowrap;
     }
+    .act-btn:hover { border-color: var(--ochre); }
     .act-btn.primary {
-      background: var(--obsidian);
-      border-color: var(--obsidian);
-      color: var(--obs-ink);
+      border-color: var(--ochre);
+      color: var(--fg-bright);
+      background: var(--bg-elevated);
     }
     .index-links {
       display: flex;
       flex-wrap: wrap;
       gap: 10px;
       padding-top: 16px;
-      border-top: 1px solid var(--rule);
+      border-top: 1px solid var(--border-hairline);
     }
 
     /* INSPECTION & SCREENING SHEETS */
@@ -442,7 +468,7 @@
       position: fixed;
       inset: 0;
       z-index: 90;
-      background: rgba(12, 14, 18, 0.78);
+      background: rgba(4, 5, 7, 0.84);
       display: flex;
       align-items: flex-end;
       justify-content: center;
@@ -452,10 +478,10 @@
       max-width: 640px;
       max-height: 90vh;
       overflow-y: auto;
-      background: var(--obs-panel);
-      color: var(--obs-ink);
+      background: var(--obsidian-panel);
+      color: var(--bone);
       border-top: 2px solid var(--cinnabar);
-      border-radius: 14px 14px 0 0;
+      border-radius: var(--radius-plate) var(--radius-plate) 0 0;
       padding: 16px 16px 24px;
       display: flex;
       flex-direction: column;
@@ -468,8 +494,9 @@
       gap: 10px;
     }
     .sheet-title {
-      font-family: var(--mono);
-      font-size: 13px;
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      letter-spacing: 0.06em;
       font-weight: 700;
       line-height: 1.3;
     }
@@ -477,41 +504,42 @@
       min-width: 44px;
       min-height: 44px;
       padding: 0 12px;
-      border-radius: 6px;
-      background: #252A34;
-      border: 1px solid var(--obs-rule);
-      font-family: var(--mono);
-      font-size: 12px;
+      border-radius: var(--radius-plate);
+      background: var(--obsidian-elevated);
+      border: 1px solid var(--obsidian-hairline);
+      font-family: var(--font-mono);
+      font-size: 11px;
       font-weight: 700;
-      color: var(--obs-ink);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--bone);
       flex-shrink: 0;
     }
-    .sheet-tabs {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 6px;
-    }
+    .sheet-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
     .sheet-tab {
       min-height: 38px;
-      border-radius: 4px;
-      background: #232730;
-      border: 1px solid var(--obs-rule);
-      font-family: var(--mono);
-      font-size: 11px;
+      border-radius: var(--radius-plate);
+      background: var(--obsidian);
+      border: 1px solid var(--obsidian-hairline);
+      font-family: var(--font-mono);
+      font-size: 10.5px;
       font-weight: 600;
-      color: #9BA4B4;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--bone-muted);
     }
     .sheet-tab.active {
-      border-color: #D8B982;
-      color: #FFF;
-      background: #2E3440;
+      border-color: var(--ochre-light);
+      color: var(--bone-bright);
+      background: var(--obsidian-elevated);
     }
     .sheet-media {
       width: 100%;
       min-height: 200px;
       max-height: 340px;
-      background: #000;
-      border-radius: 6px;
+      background: #000000;
+      border: 1px solid var(--obsidian-hairline);
+      border-radius: var(--radius-sharp);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -526,45 +554,53 @@
     }
     .sheet-quote {
       padding: 10px 12px;
-      background: #22262F;
-      border-left: 3px solid var(--cinnabar);
-      font-family: var(--serif);
-      font-size: 15.5px;
+      background: var(--obsidian);
+      border-left: 2px solid var(--cinnabar);
+      font-family: var(--font-sans);
+      font-size: 15px;
       line-height: 1.45;
+      color: var(--bone-bright);
     }
     .sheet-meta {
-      font-family: var(--mono);
+      font-family: var(--font-mono);
       font-size: 11px;
-      color: #9BA4B4;
+      font-variant-numeric: tabular-nums;
+      color: var(--bone-muted);
       line-height: 1.5;
     }
     .sheet-cta {
       min-height: 44px;
       padding: 10px 16px;
-      border-radius: 6px;
-      background: var(--cinnabar);
-      color: #FFF8F5;
-      font-family: var(--mono);
-      font-size: 12px;
+      border-radius: var(--radius-plate);
+      background: var(--obsidian-elevated);
+      border: 1px solid var(--ochre-light);
+      color: var(--bone-bright);
+      font-family: var(--font-mono);
+      font-size: 11.5px;
       font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
       display: inline-flex;
       align-items: center;
       justify-content: center;
     }
+    .sheet-cta:hover { border-color: var(--cinnabar-bright); }
 
     @media (min-width: 720px) {
       .sheet-backdrop { align-items: center; padding: 24px; }
-      .sheet { border-radius: 10px; border: 1px solid var(--obs-rule); border-top: 3px solid var(--cinnabar); }
+      .sheet { border-radius: var(--radius-plate); border: 1px solid var(--obsidian-hairline); border-top: 2px solid var(--cinnabar); }
     }
     @media (max-width: 900px) {
       .signs-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
       .card-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
     @media (max-width: 600px) {
-      .topbar { padding: 0 10px; }
-      .brand { font-size: 14.5px; }
-      .scope-btn { padding: 4px 7px; font-size: 10px; }
-      .tab-btn { font-size: 10.5px; }
+      .topbar { padding: 0 10px; gap: 6px; }
+      .brand-title { font-size: 13.5px; }
+      .yinzhang-seal { width: 22px; height: 22px; font-size: 10px; }
+      .polarity-btn { padding: 0 6px; font-size: 9.5px; }
+      .scope-btn { padding: 4px 6px; font-size: 9.5px; }
+      .tab-btn { font-size: 10px; letter-spacing: 0.04em; }
       .card-grid { grid-template-columns: minmax(0, 1fr); gap: 8px; }
       .ledger-actions { width: 100%; display: grid; grid-template-columns: 1fr 1fr; }
     }
@@ -572,18 +608,28 @@
 </head>
 <body>
   <header class="topbar">
-    <div class="brand">What Held Up</div>
-    <div class="scope-ctrl" role="group" aria-label="Archive Scope">
-      <button id="scope-all" class="scope-btn active" data-scope="all" type="button" aria-pressed="true">All 6 · 906</button>
-      <button id="scope-ah" class="scope-btn" data-scope="asian_hate" type="button" aria-pressed="false">Asian Hate · 320</button>
+    <div class="brand-lockup">
+      <span class="yinzhang-seal" aria-hidden="true">山海</span>
+      <span class="brand-title">What Held Up</span>
+    </div>
+    <div class="topbar-controls">
+      <button id="btn-polarity" class="polarity-btn" type="button" title="Toggle Lithic Ink / Xuan Paper Surface">Ink</button>
+      <div class="scope-ctrl" role="group" aria-label="Archive Scope">
+        <button id="scope-all" class="scope-btn active" data-scope="all" type="button" aria-pressed="true">All 6 · 906</button>
+        <button id="scope-ah" class="scope-btn" data-scope="asian_hate" type="button" aria-pressed="false">Asian Hate · 320</button>
+      </div>
     </div>
   </header>
 
   <section class="thesis-header">
     <div class="wrap">
-      <h1 class="thesis-line" id="thesis-line">458 salvaged protest signs (2020–2026) · 64.6% erased from broadcast.</h1>
+      <h1 class="thesis-bilingual">What Held Up <span class="thesis-zh">· 什么被举起，什么留了下来</span></h1>
+      <div class="thesis-telemetry" id="thesis-line">
+        <span class="cons-pass-dot" aria-hidden="true"></span>
+        <span>458 + 448 = 906 CONSERVED // 64.6% ERASED FROM BROADCAST</span>
+      </div>
       <div class="scope-trace hidden" id="scope-trace">
-        <span id="trace-text">Showing 201/320 Asian Hate signs</span>
+        <span id="trace-text">SHOWING 201/320 ASIAN HATE SIGNS</span>
         <button id="btn-trace-reset" class="trace-reset" type="button">Reset to All</button>
       </div>
     </div>
@@ -602,7 +648,7 @@
     <!-- TAB 1: SIGNS -->
     <section id="panel-signs" class="surface" role="tabpanel" aria-labelledby="tab-signs">
       <div class="signs-toolbar">
-        <input id="sign-search" class="search-box" type="search" placeholder="Search EN/ZH text, corridor, ID (/)" aria-label="Search protest signs" />
+        <input id="sign-search" class="search-box" type="search" placeholder="SEARCH EN/ZH TEXT, CORRIDOR, ID (/)" aria-label="Search protest signs" />
         <div class="seg-filter" role="group" aria-label="Broadcast filter">
           <button class="seg-btn active" data-bcast="all" type="button">All</button>
           <button class="seg-btn" data-bcast="ghost" type="button">Ghost</button>
@@ -612,7 +658,7 @@
       <div class="signs-meta" id="signs-meta"></div>
       <div class="signs-grid" id="signs-grid"></div>
       <div class="load-more-wrap" id="load-more-wrap">
-        <button id="btn-load-more" class="load-more-btn" type="button">Show more signs</button>
+        <button id="btn-load-more" class="load-more-btn" type="button">Load More Plates</button>
       </div>
     </section>
 
@@ -654,7 +700,7 @@
 
       const SCION_GROUPS = [
         {
-          title: "Counter-Forensic (4)",
+          title: "COUNTER-FORENSIC // 04 LENSES",
           items: [
             { code: "01", id: "stele", name: "Stele Matrix", sub: "1:1 rubbing plane & 5 tombstone seal classes" },
             { code: "02", id: "luopan", name: "Luopan Hexagram", sub: "64-hexagram radial dial & 24 solar verniers" },
@@ -663,7 +709,7 @@
           ],
         },
         {
-          title: "Spatial & Comparative (6)",
+          title: "SPATIAL & COMPARATIVE // 06 LENSES",
           items: [
             { code: "05", id: "strata", name: "Strata Fault", sub: "Multi-epoch Brooklyn Bridge geological trench" },
             { code: "06", id: "alluvial", name: "Alluvial Flux", sub: "Slogan citation rivers into broadcast vs. ghost sinks" },
@@ -674,7 +720,7 @@
           ],
         },
         {
-          title: "Network & Topology (6)",
+          title: "NETWORK & TOPOLOGY // 06 LENSES",
           items: [
             { code: "11", id: "polar_chord", name: "Polar Chord", sub: "Corridor × theme quadratic Bezier astrolabe" },
             { code: "12", id: "adjacency_mirror", name: "Adjacency Mirror", sub: "Bilateral co-occurrence & erasure water-reflection" },
@@ -694,6 +740,7 @@
 
       const q = new URLSearchParams(window.location.search);
       const S = {
+        surface: "obsidian",
         scope: (q.get("scope") || "").toLowerCase() === "asian_hate" ? "asian_hate" : "all",
         tab: ["signs", "scions", "films", "archive"].includes(q.get("tab")) ? q.get("tab") : "signs",
         bcast: "all",
@@ -703,6 +750,7 @@
       };
 
       const el = {
+        btnPolarity: document.getElementById("btn-polarity"),
         scopeAll: document.getElementById("scope-all"),
         scopeAh: document.getElementById("scope-ah"),
         thesisLine: document.getElementById("thesis-line"),
@@ -749,7 +797,7 @@
         const src = mode === "rubbing" ? fromRoot(card.rubbing_path) : mode === "locator" ? fromRoot(card.locator_path) : fromRoot(card.card_path);
         el.sheet.innerHTML = `
           <div class="sheet-head">
-            <div class="sheet-title">${esc(card.card_id)} · ${esc(run ? run.short_label : card.run_id)}</div>
+            <div class="sheet-title">${esc(card.card_id)} // ${esc(run ? run.short_label : card.run_id)}</div>
             <button class="sheet-close" id="btn-sheet-close" type="button" aria-label="Close">Close ×</button>
           </div>
           <div class="sheet-tabs">
@@ -761,7 +809,7 @@
           <div class="sheet-quote">${esc(card.paleography.verbatim_text || card.paleography.english_translation || "[No transcription]")}</div>
           <div class="sheet-meta">
             ${esc(run ? run.exact_date : "")} · ${card.is_ghost_sign ? "GHOST (ERASED IN BROADCAST)" : "BROADCAST SURVIVOR"} ·
-            ${esc(card.paleography.substrate_material)} · Zone ${card.sensitometry.zone_0_10}
+            ${esc(card.paleography.substrate_material)} · ZONE ${card.sensitometry.zone_0_10}
           </div>
           <a class="sheet-cta" href="scion_observatory/index.html?scope=${encodeURIComponent(S.scope)}&run=${encodeURIComponent(card.run_id)}&select=${encodeURIComponent(card.uid)}">Open in Observatory →</a>
         `;
@@ -774,7 +822,7 @@
         const badge = OP_BADGE[film.id] || (film.scope === "asian_hate" ? "ASIAN HATE" : "ARCHIVE");
         el.sheet.innerHTML = `
           <div class="sheet-head">
-            <div class="sheet-title">${esc(film.title)}</div>
+            <div class="sheet-title">${esc(badge)} // ${esc(film.title.replace(/^SCION OP-\d+\s*·\s*/, ""))}</div>
             <button class="sheet-close" id="btn-sheet-close" type="button" aria-label="Stop and Close">Stop &amp; Close ×</button>
           </div>
           <div class="sheet-media">
@@ -787,25 +835,24 @@
       }
 
       function renderHeaderAndTabs(sc) {
+        document.documentElement.setAttribute("data-surface", S.surface);
+        el.btnPolarity.textContent = S.surface === "obsidian" ? "Ink" : "Xuan";
+
         el.scopeAll.classList.toggle("active", !sc.isAh);
         el.scopeAll.setAttribute("aria-pressed", String(!sc.isAh));
         el.scopeAh.classList.toggle("active", sc.isAh);
         el.scopeAh.setAttribute("aria-pressed", String(sc.isAh));
 
-        el.thesisLine.textContent = sc.isAh
-          ? `${sc.cons.surviving_verified_signs} Brooklyn Bridge signs (2021 ↔ 2026) · ${sc.cons.overall_ghost_ratio_pct}% erased from broadcast.`
-          : `${sc.cons.surviving_verified_signs} salvaged protest signs (2020–2026) · ${sc.cons.overall_ghost_ratio_pct}% erased from broadcast.`;
+        const c = sc.cons;
+        el.thesisLine.innerHTML = `<span class="cons-pass-dot" aria-hidden="true"></span><span><strong>${c.surviving_verified_signs}+${c.tombstone_lacunae_total}=${c.canonical_ingest_total}</strong> CONSERVED // ${sc.isAh ? "2021↔2026 BRIDGE" : "2020–2026 NYC"} · <strong>${c.overall_ghost_ratio_pct}%</strong> ERASED FROM BROADCAST</span>`;
 
         el.scopeTrace.classList.toggle("hidden", !sc.isAh);
-        el.traceText.textContent = `Showing ${sc.cons.surviving_verified_signs}/${sc.cons.canonical_ingest_total} Asian Hate signs`;
+        el.traceText.textContent = `SHOWING ${c.surviving_verified_signs}/${c.canonical_ingest_total} ASIAN HATE SIGNS`;
 
         document.getElementById("tab-films").textContent = `Films (${sc.films.length})`;
         document.getElementById("tab-archive").textContent = `Archive (${sc.runs.length})`;
 
-        el.tabs.forEach((t) => {
-          const active = t.dataset.tab === S.tab;
-          t.setAttribute("aria-selected", String(active));
-        });
+        el.tabs.forEach((t) => t.setAttribute("aria-selected", String(t.dataset.tab === S.tab)));
         Object.entries(el.panels).forEach(([k, p]) => p.classList.toggle("hidden", k !== S.tab));
       }
 
@@ -822,7 +869,7 @@
         });
 
         const shown = filtered.slice(0, S.limit);
-        el.signsMeta.textContent = `Showing ${shown.length} of ${filtered.length} signs`;
+        el.signsMeta.textContent = `PLATES // SHOWING ${shown.length} OF ${filtered.length} SIGNS`;
         el.signsGrid.innerHTML = "";
 
         const frag = document.createDocumentFragment();
@@ -849,10 +896,9 @@
       }
 
       function renderScions() {
-        const host = el.panels.scions;
-        host.innerHTML = SCION_GROUPS.map((g) => `
+        el.panels.scions.innerHTML = SCION_GROUPS.map((g) => `
           <div class="group-block">
-            <div class="group-head"><span class="group-title">${esc(g.title)}</span></div>
+            <div class="telemetry-section-head"><span>${esc(g.title)}</span></div>
             <div class="card-grid">
               ${g.items.map((it) => {
                 const href = it.href || `scion_observatory/index.html?scope=${encodeURIComponent(S.scope)}&lens=${encodeURIComponent(it.id)}`;
@@ -878,8 +924,8 @@
 
         const renderGroup = (title, list, extraBtn = "") => list.length ? `
           <div class="group-block">
-            <div class="group-head">
-              <span class="group-title">${esc(title)} (${list.length})</span>
+            <div class="telemetry-section-head">
+              <span>${esc(title)} // ${String(list.length).padStart(2, "0")}</span>
               ${extraBtn}
             </div>
             <div class="card-grid">
@@ -904,8 +950,8 @@
           : "";
 
         host.innerHTML =
-          renderGroup("SCION-OP-01..10 Cinema Operators", ops, showAllLink) +
-          renderGroup("Reverse-Twin & Protest Essay Cuts", cuts);
+          renderGroup("SCION-OP-01..10 CINEMA OPERATORS", ops, showAllLink) +
+          renderGroup("REVERSE-TWIN & PROTEST ESSAY CUTS", cuts);
 
         host.querySelectorAll("[data-film-id]").forEach((b) => {
           const film = DATA.films.find((f) => f.id === b.dataset.filmId);
@@ -916,8 +962,8 @@
       }
 
       function renderArchive(sc) {
-        const host = el.panels.archive;
-        host.innerHTML = `
+        el.panels.archive.innerHTML = `
+          <div class="telemetry-section-head"><span>CORRIDOR LEDGER // ${String(sc.runs.length).padStart(2, "0")} RUNS</span></div>
           <div class="ledger-list">
             ${sc.runs.map((r) => {
               const c = r.conservation;
@@ -928,7 +974,7 @@
                   <div class="ledger-main">
                     <div class="ledger-date">${esc(r.exact_date)}</div>
                     <div class="ledger-title">${esc(r.short_label)}</div>
-                    <div class="ledger-stats">${c.surviving_verified_signs} + ${c.tombstone_lacunae_total} = ${c.canonical_ingest_total} · Ghost ${f.ghost_ratio_pct}% · ${f.confirmed_pairs} SIFT pairs</div>
+                    <div class="ledger-stats">${c.surviving_verified_signs} + ${c.tombstone_lacunae_total} = ${c.canonical_ingest_total} // GHOST ${f.ghost_ratio_pct}% · ${f.confirmed_pairs} SIFT PAIRS</div>
                   </div>
                   <div class="ledger-actions">
                     <a class="act-btn primary" href="scion_observatory/index.html?scope=${encodeURIComponent(S.scope)}&run=${encodeURIComponent(r.run_id)}">Observatory</a>
@@ -955,6 +1001,10 @@
         else if (S.tab === "archive") renderArchive(sc);
       }
 
+      el.btnPolarity.addEventListener("click", () => {
+        S.surface = S.surface === "obsidian" ? "xuan" : "obsidian";
+        renderHeaderAndTabs(getScoped());
+      });
       el.scopeAll.addEventListener("click", () => { S.scope = "all"; S.showAllFilms = false; S.limit = 24; render(); });
       el.scopeAh.addEventListener("click", () => { S.scope = "asian_hate"; S.showAllFilms = false; S.limit = 24; render(); });
       el.btnTraceReset.addEventListener("click", () => { S.scope = "all"; S.showAllFilms = false; S.limit = 24; render(); });

@@ -9,9 +9,176 @@
   body { background: #0b0d12; color: #e2e8f0; font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Inter", sans-serif; }
   .card-tile:hover { transform: translateY(-2px); border-color: #38bdf8; }
 </style>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='1' fill='%23B22222'/%3E%3Ctext x='16' y='21' text-anchor='middle' fill='%23F4F1EA' font-family='serif' font-size='14' font-weight='700'%3E%E5%B1%B1%E6%B5%B7%3C/text%3E%3C/svg%3E" />
+<style id="brand-command-v1">
+
+/* === BRAND COMMAND v1.0 — LITHIC OBSIDIAN × EPIGRAPHIC BONE × CINNABAR RESTRAINT === */
+:root {
+  --bc-void: #080808;
+  --bc-panel: #0D0F12;
+  --bc-elev: #121417;
+  --bc-hairline: #242830;
+  --bc-bone: #E8E2D4;
+  --bc-muted: #8B95A5;
+  --bc-cinnabar: #B22222;
+  --bc-ochre: #A87E3B;
+  --bc-jade: #2E7A56;
+  --bc-mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+  --bc-serif: "Songti SC", "Noto Serif SC", Georgia, serif;
+  --bc-sans: "PingFang SC", -apple-system, BlinkMacSystemFont, sans-serif;
+}
+html, body {
+  background: var(--bc-void) !important;
+  color: var(--bc-bone) !important;
+  font-family: var(--bc-sans);
+}
+header, .topbar, #topbar, #hud-top {
+  background: var(--bc-panel) !important;
+  border-bottom: 1px solid var(--bc-hairline) !important;
+  box-shadow: none !important;
+}
+h1, h2, .brand-title {
+  font-family: var(--bc-serif) !important;
+  color: var(--bc-bone) !important;
+}
+.bc-nav-cluster {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+.bc-seal {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+  background: var(--bc-cinnabar);
+  color: #F4F1EA;
+  font-family: var(--bc-serif);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+  border-radius: 1px;
+  border: 1px solid rgba(244, 241, 234, 0.25);
+  line-height: 1;
+}
+.bc-home-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 30px;
+  padding: 4px 8px;
+  background: var(--bc-elev) !important;
+  border: 1px solid var(--bc-hairline) !important;
+  border-radius: 1px !important;
+  color: var(--bc-bone) !important;
+  text-decoration: none !important;
+  font-family: var(--bc-mono) !important;
+  font-size: 10.5px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.09em !important;
+  text-transform: uppercase;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.bc-home-link:hover {
+  border-color: var(--bc-ochre) !important;
+  color: var(--bc-ochre) !important;
+}
+/* Sharp 0-2px corners, hairline borders, tabular telemetry, cinnabar restraint */
+button, .tab, .tab-btn, .pill-stat, .file-btn, select, input {
+  border-radius: 1px !important;
+  box-shadow: none !important;
+  font-family: var(--bc-mono);
+  font-variant-numeric: tabular-nums;
+}
+button, .tab, .tab-btn, .file-btn {
+  background: var(--bc-elev) !important;
+  border: 1px solid var(--bc-hairline) !important;
+  color: var(--bc-bone) !important;
+  letter-spacing: 0.06em;
+}
+button:hover, .tab:hover, .tab-btn:hover, .file-btn:hover {
+  border-color: var(--bc-ochre) !important;
+}
+.tab.active, .tab-btn.active, .tabs button.active, .lens-tabs button.active, .tab-bar button.active {
+  background: var(--bc-elev) !important;
+  color: var(--bc-bone) !important;
+  border-color: var(--bc-hairline) !important;
+  border-bottom: 2px solid var(--bc-cinnabar) !important;
+}
+button.primary {
+  background: var(--bc-elev) !important;
+  border: 1px solid var(--bc-ochre) !important;
+  color: var(--bc-ochre) !important;
+}
+.pill-stat, #conservationPill {
+  background: rgba(46, 122, 86, 0.14) !important;
+  border: 1px solid var(--bc-jade) !important;
+  color: #B7E4CC !important;
+  font-family: var(--bc-mono) !important;
+  font-variant-numeric: tabular-nums !important;
+}
+footer {
+  background: var(--bc-panel) !important;
+  border-top: 1px solid var(--bc-hairline) !important;
+  font-family: var(--bc-mono) !important;
+  font-variant-numeric: tabular-nums;
+}
+@media (max-width: 900px) {
+  html, body {
+    max-width: 100vw !important;
+    overflow-x: hidden !important;
+  }
+  .bc-home-link, button, .tab, .tab-btn, .tabs button, .file-btn {
+    min-height: 40px !important;
+  }
+  header, .topbar, #topbar {
+    flex-wrap: wrap !important;
+    height: auto !important;
+    padding: 8px 10px !important;
+    gap: 8px !important;
+  }
+  .tabs, .lens-tabs, .tab-bar, .header-controls, .actions {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch;
+    max-width: 100% !important;
+    gap: 6px !important;
+  }
+  .tabs button, .tab, .tab-btn, .header-controls > *, .actions > * {
+    flex-shrink: 0 !important;
+    white-space: nowrap !important;
+  }
+}
+
+
+body { padding: 14px !important; }
+header { background: transparent !important; border-color: var(--bc-hairline) !important; }
+.bg-slate-900, .bg-slate-950, .bg-slate-800, .bg-gray-900, [class*="bg-slate-"] {
+  background-color: var(--bc-panel) !important;
+  border-color: var(--bc-hairline) !important;
+  border-radius: 1px !important;
+}
+.rounded-lg, .rounded-xl, .rounded-2xl, .rounded-md, .rounded-full {
+  border-radius: 1px !important;
+}
+.card-tile:hover { border-color: var(--bc-ochre) !important; transform: none !important; }
+.text-emerald-400 { color: #6FC49A !important; }
+.text-sky-400, .text-cyan-400 { color: var(--bc-ochre) !important; }
+@media (max-width: 900px) {
+  .max-w-7xl { max-width: 100% !important; width: 100% !important; overflow-x: hidden !important; }
+  video, img, table { max-width: 100% !important; height: auto !important; }
+}
+
+</style>
 </head>
 <body class="min-h-screen p-4 md:p-8">
   <div class="max-w-7xl mx-auto space-y-6">
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 0 12px;margin-bottom:14px;border-bottom:1px solid #242830;"><div class="bc-nav-cluster"><a class="bc-home-link" href="../index.html">← HOME</a><span class="bc-seal" aria-hidden="true">山海</span></div><span style="font-family:var(--bc-mono);font-size:10.5px;letter-spacing:0.1em;color:#8B95A5;font-variant-numeric:tabular-nums;">CH.01 // DEC 2026 BROOKLYN BRIDGE · 100+74==174 PASS</span></div>
     <header class="border-b border-slate-800 pb-5 flex flex-col md:flex-row md:items-end justify-between gap-4">
       <div>
         <div class="text-xs font-mono uppercase tracking-widest text-emerald-400">SCION Counter-Forensic Observatory · Farocki / Azoulay / Warburg</div>
