@@ -116,6 +116,64 @@ kbd {
   flex-shrink: 0;
 }
 
+.home-link {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 8px;
+  background: var(--chrome-elevated);
+  border: 1px solid var(--chrome-border);
+  border-radius: 3px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--chrome-ink);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.home-link:hover {
+  border-color: var(--ochre);
+  color: var(--ochre);
+}
+
+.mobile-only {
+  display: none !important;
+}
+
+.export-label-short {
+  display: none;
+}
+
+.mobile-lens-strip {
+  display: none;
+}
+
+.onboarding-hint {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 4px 10px;
+  background: rgba(201, 166, 107, 0.1);
+  border-bottom: 1px solid rgba(201, 166, 107, 0.28);
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  color: var(--chrome-ink);
+  flex-shrink: 0;
+}
+
+.hint-close {
+  width: 22px;
+  height: 22px;
+  background: transparent;
+  border: 1px solid var(--chrome-border);
+  border-radius: 3px;
+  color: var(--chrome-muted);
+  cursor: pointer;
+  flex-shrink: 0;
+  line-height: 1;
+}
+
 .brand-seal {
   display: inline-flex;
   align-items: center;
@@ -1248,4 +1306,268 @@ kbd {
 .svg-node.selected .node-frame {
   stroke: #DC382C !important;
   stroke-width: 2.5px !important;
+}
+
+/* ==========================================================================
+   MOBILE-FIRST RESPONSIVE LAYOUT (<= 900px — 390x844 & 375x667 verified)
+   ========================================================================== */
+
+@media (max-width: 900px) {
+  html, body {
+    height: auto;
+    min-height: 100vh;
+    overflow-x: hidden;
+    overflow-y: auto;
+  }
+
+  .observatory-shell {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    max-width: 100vw;
+    height: auto;
+    min-height: 100vh;
+    overflow-x: hidden;
+    overflow-y: visible;
+  }
+
+  .topbar {
+    position: sticky;
+    top: 0;
+    min-height: 48px;
+    padding: 6px 8px;
+    gap: 6px;
+    z-index: 45;
+  }
+
+  .brand {
+    gap: 6px;
+    min-width: 0;
+  }
+
+  .home-link {
+    min-height: 34px;
+    padding: 4px 7px;
+    font-size: 11px;
+  }
+
+  .brand-seal {
+    width: 26px;
+    height: 26px;
+    font-size: 11px;
+  }
+
+  .brand-titles {
+    display: none;
+  }
+
+  .conservation-badge,
+  .farocki-telemetry-pill,
+  #btn-canvas-tone,
+  .topbar kbd {
+    display: none !important;
+  }
+
+  .mobile-only {
+    display: inline-flex !important;
+  }
+
+  .export-label-full {
+    display: none;
+  }
+
+  .export-label-short {
+    display: inline;
+  }
+
+  .action-btn {
+    min-height: 34px;
+    padding: 4px 8px;
+    font-size: 11px;
+  }
+
+  .corridor-bar {
+    padding: 5px 8px;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .corridor-bar-label {
+    display: none;
+  }
+
+  .corridor-pills {
+    -webkit-overflow-scrolling: touch;
+    gap: 6px;
+  }
+
+  .corridor-pill {
+    min-height: 32px;
+    padding: 4px 9px;
+    font-size: 11px;
+  }
+
+  .mobile-lens-strip {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 8px;
+    background: var(--chrome-panel);
+    border-bottom: 1px solid var(--chrome-border);
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+
+  .mobile-lens-strip::-webkit-scrollbar {
+    display: none;
+  }
+
+  .m-lens-pill {
+    flex-shrink: 0;
+    min-height: 34px;
+    padding: 5px 10px;
+    background: var(--chrome-elevated);
+    border: 1px solid var(--chrome-border);
+    border-radius: 4px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--chrome-muted);
+    white-space: nowrap;
+    cursor: pointer;
+  }
+
+  .m-lens-pill.active {
+    background: #272C36;
+    border-color: var(--ochre);
+    color: var(--chrome-ink);
+    font-weight: 700;
+  }
+
+  .workspace {
+    flex: 1;
+    flex-direction: column;
+    overflow: visible;
+  }
+
+  .left-rail {
+    display: none;
+  }
+
+  .center-col {
+    width: 100%;
+    overflow: visible;
+  }
+
+  .onboarding-hint {
+    font-size: 10.5px;
+    padding: 6px 10px;
+    line-height: 1.35;
+  }
+
+  .seam-bar {
+    display: none;
+    height: auto;
+    flex-wrap: wrap;
+    padding: 8px 10px;
+    gap: 6px;
+  }
+
+  .seam-bar.mobile-open {
+    display: flex;
+  }
+
+  .search-wrap {
+    flex: 1 1 100%;
+    max-width: none;
+  }
+
+  .facet-group {
+    flex-wrap: wrap;
+    gap: 5px;
+  }
+
+  .spine-control {
+    margin-left: 0;
+    padding-left: 0;
+    border-left: none;
+    width: 100%;
+  }
+
+  #spine-slider {
+    flex: 1;
+  }
+
+  .svg-stage-wrap {
+    width: 100%;
+    min-height: 56vh;
+    height: 60vh;
+  }
+
+  .panzoom-hud button {
+    min-width: 34px;
+    min-height: 34px;
+  }
+
+  .cinema-stage {
+    grid-template-columns: 1fr;
+    overflow: visible;
+    height: auto;
+  }
+
+  .cinema-main {
+    padding: 10px;
+  }
+
+  .cinema-player-frame {
+    min-height: 220px;
+    max-height: 44vh;
+  }
+
+  .cinema-meta-bar {
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .cinema-playlist {
+    border-left: none;
+    border-top: 1px solid var(--chrome-border);
+    max-height: 340px;
+  }
+
+  /* BOTTOM-SHEET FORENSIC INSPECTOR ON MOBILE */
+  .inspector-drawer {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    width: 100% !important;
+    max-height: 75vh;
+    z-index: 60;
+    border-left: none;
+    border-top: 2px solid var(--cinnabar);
+    border-radius: 12px 12px 0 0;
+    box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.72);
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .inspector-drawer.collapsed {
+    display: none !important;
+  }
+
+  .insp-close {
+    min-width: 44px;
+    min-height: 44px;
+    font-size: 20px;
+  }
+
+  .status-footer {
+    padding: 6px 10px;
+    height: auto;
+  }
+
+  .footer-right {
+    display: none;
+  }
 }

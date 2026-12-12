@@ -1,11 +1,1026 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta http-equiv="refresh" content="0; url=scion_observatory/index.html">
-  <title>What Held Up — Interactive SCION Observatory</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>What Held Up · 什么被举起，什么留了下来 — SCION Counter-Archive</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='3' fill='%23B22222'/%3E%3Ctext x='16' y='21' text-anchor='middle' fill='%23F4F1EA' font-family='serif' font-size='14' font-weight='700'%3E%E5%B1%B1%E6%B5%B7%3C/text%3E%3C/svg%3E" />
+  <style>
+    :root {
+      --xuan: #F4F1EA;
+      --xuan-card: #FFFFFF;
+      --xuan-border: #D8D1C2;
+      --ink: #1C1917;
+      --ink-muted: #5C564E;
+      --obsidian: #121417;
+      --obsidian-panel: #181B20;
+      --obsidian-border: #2C313A;
+      --obsidian-ink: #E8E2D4;
+      --cinnabar: #B22222;
+      --cinnabar-bright: #DC382C;
+      --ochre: #A87E3B;
+      --ochre-light: #C9A66B;
+      --jade: #2E7A56;
+      --font-serif: "Songti SC", "PingFang SC", "Noto Serif SC", Georgia, serif;
+      --font-mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+      --font-ui: -apple-system, BlinkMacSystemFont, "Inter", "PingFang SC", sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      width: 100%;
+      max-width: 100vw;
+      overflow-x: hidden;
+      background: var(--xuan);
+      color: var(--ink);
+      font-family: var(--font-ui);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; cursor: pointer; }
+
+    /* STICKY OBSIDIAN NAV */
+    .site-nav {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--obsidian);
+      color: var(--obsidian-ink);
+      border-bottom: 1px solid var(--obsidian-border);
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .nav-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .nav-seal {
+      width: 32px;
+      height: 32px;
+      flex-shrink: 0;
+      background: var(--cinnabar);
+      color: var(--xuan);
+      font-family: var(--font-serif);
+      font-weight: 700;
+      font-size: 13px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 3px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .nav-title {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .nav-pill {
+      padding: 7px 11px;
+      border-radius: 4px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      border: 1px solid var(--obsidian-border);
+      background: var(--obsidian-panel);
+      color: var(--obsidian-ink);
+      white-space: nowrap;
+    }
+
+    .nav-pill.primary {
+      background: var(--cinnabar);
+      border-color: var(--cinnabar-bright);
+      color: #FFF8F5;
+    }
+
+    /* CONTAINER */
+    .container {
+      width: 100%;
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    /* HERO */
+    .hero {
+      padding: 28px 0 24px;
+      border-bottom: 1px solid var(--xuan-border);
+    }
+
+    .hero-eyebrow {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--cinnabar);
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .hero-title {
+      font-family: var(--font-serif);
+      font-size: clamp(28px, 6.2vw, 48px);
+      line-height: 1.15;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 6px;
+    }
+
+    .hero-zh {
+      font-family: var(--font-serif);
+      font-size: clamp(17px, 4vw, 24px);
+      color: var(--ink-muted);
+      margin-bottom: 14px;
+      font-weight: 500;
+    }
+
+    .hero-thesis {
+      max-width: 780px;
+      font-size: 15px;
+      color: #36322D;
+      margin-bottom: 20px;
+    }
+
+    .hero-thesis strong {
+      color: var(--ink);
+    }
+
+    .hero-ctas {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .cta-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 48px;
+      padding: 12px 20px;
+      border-radius: 5px;
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      transition: transform 0.1s, opacity 0.12s;
+    }
+
+    .cta-btn:active { transform: scale(0.99); }
+
+    .cta-primary {
+      background: var(--cinnabar);
+      color: #FFF8F5;
+      border: 1.5px solid #8F1B1B;
+      box-shadow: 0 3px 10px rgba(178, 34, 34, 0.22);
+    }
+
+    .cta-secondary {
+      background: var(--obsidian);
+      color: var(--obsidian-ink);
+      border: 1.5px solid var(--obsidian);
+    }
+
+    .stats-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+
+    .stat-box {
+      background: var(--xuan-card);
+      border: 1px solid var(--xuan-border);
+      border-radius: 5px;
+      padding: 10px 12px;
+    }
+
+    .stat-val {
+      font-family: var(--font-mono);
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .stat-val.cinnabar { color: var(--cinnabar); }
+    .stat-val.jade { color: var(--jade); }
+
+    .stat-lbl {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      color: var(--ink-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    /* SECTIONS */
+    .section {
+      padding: 26px 0;
+      border-bottom: 1px solid var(--xuan-border);
+    }
+
+    .section-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .section-title {
+      font-family: var(--font-serif);
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .section-sub {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--ink-muted);
+    }
+
+    /* SWIPEABLE SIGNCARD STRIP */
+    .sign-strip {
+      display: flex;
+      gap: 12px;
+      overflow-x: auto;
+      padding-bottom: 10px;
+      -webkit-overflow-scrolling: touch;
+      scroll-snap-type: x proximity;
+    }
+
+    .sign-tile {
+      flex: 0 0 184px;
+      scroll-snap-align: start;
+      background: var(--obsidian);
+      color: var(--obsidian-ink);
+      border: 1px solid var(--obsidian-border);
+      border-radius: 6px;
+      overflow: hidden;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      padding: 0;
+    }
+
+    .sign-tile-img {
+      width: 100%;
+      height: 136px;
+      background: #000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 6px;
+      overflow: hidden;
+    }
+
+    .sign-tile-img img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+    }
+
+    .sign-tile-body {
+      padding: 8px 10px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .sign-tile-meta {
+      font-family: var(--font-mono);
+      font-size: 9.5px;
+      color: var(--ochre-light);
+      display: flex;
+      justify-content: space-between;
+      gap: 4px;
+    }
+
+    .sign-tile-text {
+      font-family: var(--font-serif);
+      font-size: 12.5px;
+      line-height: 1.3;
+      color: #F4F1EA;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    /* 6 PROTEST CORRIDORS GRID */
+    .corridor-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .corridor-card {
+      background: var(--xuan-card);
+      border: 1px solid var(--xuan-border);
+      border-radius: 6px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .cc-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .cc-date {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--cinnabar);
+    }
+
+    .cc-cons {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      padding: 2px 7px;
+      border-radius: 3px;
+      background: rgba(46, 122, 86, 0.12);
+      color: var(--jade);
+      border: 1px solid rgba(46, 122, 86, 0.35);
+    }
+
+    .cc-title {
+      font-family: var(--font-serif);
+      font-size: 17px;
+      font-weight: 700;
+      line-height: 1.25;
+      color: var(--ink);
+    }
+
+    .cc-route {
+      font-size: 12px;
+      color: var(--ink-muted);
+    }
+
+    .cc-metrics {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      color: var(--ink-muted);
+    }
+
+    .cc-chip {
+      padding: 3px 7px;
+      background: var(--xuan);
+      border: 1px solid var(--xuan-border);
+      border-radius: 3px;
+    }
+
+    .cc-chip.ghost {
+      color: var(--cinnabar);
+      border-color: rgba(178, 34, 34, 0.3);
+    }
+
+    .cc-actions {
+      margin-top: auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      padding-top: 4px;
+    }
+
+    .cc-btn {
+      min-height: 40px;
+      padding: 8px 10px;
+      border-radius: 4px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      border: 1px solid var(--xuan-border);
+      background: var(--xuan);
+      color: var(--ink);
+    }
+
+    .cc-btn.primary {
+      grid-column: 1 / -1;
+      background: var(--obsidian);
+      border-color: var(--obsidian);
+      color: var(--obsidian-ink);
+    }
+
+    .cc-btn.video {
+      border-color: rgba(178, 34, 34, 0.4);
+      color: var(--cinnabar);
+      background: rgba(178, 34, 34, 0.06);
+    }
+
+    /* 9 SCION LENSES GRID */
+    .lens-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .lens-card {
+      background: var(--xuan-card);
+      border: 1px solid var(--xuan-border);
+      border-radius: 6px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      transition: border-color 0.12s;
+    }
+
+    .lens-card:hover {
+      border-color: var(--cinnabar);
+    }
+
+    .lens-num {
+      width: 26px;
+      height: 26px;
+      flex-shrink: 0;
+      border-radius: 4px;
+      background: var(--obsidian);
+      color: var(--ochre-light);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .lens-card-title {
+      font-family: var(--font-serif);
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 2px;
+    }
+
+    .lens-card-desc {
+      font-size: 12.5px;
+      color: var(--ink-muted);
+      line-height: 1.35;
+    }
+
+    /* CINEMA & ARCHIVE DOCS */
+    .film-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .film-tile {
+      background: var(--obsidian);
+      color: var(--obsidian-ink);
+      border: 1px solid var(--obsidian-border);
+      border-radius: 6px;
+      padding: 12px;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .film-tile:hover { border-color: var(--cinnabar-bright); }
+
+    .film-cat {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--ochre-light);
+      text-transform: uppercase;
+    }
+
+    .film-title {
+      font-family: var(--font-serif);
+      font-size: 14.5px;
+      font-weight: 700;
+      line-height: 1.25;
+    }
+
+    .film-desc {
+      font-size: 12px;
+      color: #9BA4B4;
+      line-height: 1.35;
+    }
+
+    .film-play {
+      margin-top: auto;
+      padding-top: 6px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: #F4C4BF;
+      font-weight: 700;
+    }
+
+    .doc-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .doc-link {
+      min-height: 44px;
+      padding: 10px 14px;
+      background: var(--xuan-card);
+      border: 1px solid var(--xuan-border);
+      border-radius: 5px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .doc-link:hover { border-color: var(--ink); }
+
+    /* FOOTER */
+    .site-footer {
+      padding: 22px 0 34px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--ink-muted);
+      text-align: center;
+    }
+
+    /* LIGHTWEIGHT MODAL (SignCard Inspector & Inline Video Player) */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(10, 11, 14, 0.82);
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 0;
+    }
+
+    .modal-backdrop.hidden { display: none; }
+
+    .modal-sheet {
+      width: 100%;
+      max-width: 640px;
+      max-height: 88vh;
+      overflow-y: auto;
+      background: var(--obsidian-panel);
+      color: var(--obsidian-ink);
+      border-top: 2px solid var(--cinnabar);
+      border-radius: 12px 12px 0 0;
+      padding: 16px 16px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .modal-title {
+      font-family: var(--font-mono);
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .modal-close {
+      min-width: 44px;
+      min-height: 44px;
+      background: #242933;
+      border: 1px solid var(--obsidian-border);
+      border-radius: 6px;
+      color: var(--obsidian-ink);
+      font-size: 20px;
+      line-height: 1;
+    }
+
+    .modal-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+    }
+
+    .modal-tab {
+      min-height: 38px;
+      background: #20242B;
+      border: 1px solid var(--obsidian-border);
+      border-radius: 4px;
+      color: #9BA4B4;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+    }
+
+    .modal-tab.active {
+      border-color: var(--ochre-light);
+      color: #FFF;
+      background: #2B303A;
+    }
+
+    .modal-media {
+      width: 100%;
+      min-height: 200px;
+      max-height: 320px;
+      background: #000;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      padding: 8px;
+    }
+
+    .modal-media img, .modal-media video {
+      max-width: 100%;
+      max-height: 304px;
+      width: 100%;
+      object-fit: contain;
+    }
+
+    .modal-verbatim {
+      padding: 10px 12px;
+      background: #20242B;
+      border-left: 3px solid var(--cinnabar);
+      font-family: var(--font-serif);
+      font-size: 16px;
+      line-height: 1.45;
+    }
+
+    .modal-meta {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: #9BA4B4;
+      line-height: 1.5;
+    }
+
+    /* RESPONSIVE BREAKPOINTS */
+    @media (min-width: 720px) {
+      .modal-backdrop { align-items: center; padding: 24px; }
+      .modal-sheet { border-radius: 8px; border: 1px solid var(--obsidian-border); border-top: 3px solid var(--cinnabar); }
+    }
+
+    @media (max-width: 900px) {
+      .corridor-grid, .lens-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .stats-strip { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 600px) {
+      .corridor-grid, .lens-grid { grid-template-columns: 1fr; }
+      .hero-ctas { flex-direction: column; }
+      .cta-btn { width: 100%; }
+      .nav-title { font-size: 11px; }
+      .nav-pill.hide-xs { display: none; }
+    }
+  </style>
 </head>
-<body style="background:#121417;color:#F4F1EA;font-family:system-ui,sans-serif;padding:2rem;">
-  <p>Opening <a href="scion_observatory/index.html" style="color:#E05252;">What Held Up — Interactive SCION Observatory</a>…</p>
+<body>
+  <header class="site-nav">
+    <div class="nav-brand">
+      <span class="nav-seal" aria-hidden="true">山海</span>
+      <span class="nav-title">WHAT HELD UP · SCION ARCHIVE</span>
+    </div>
+    <div class="nav-links">
+      <a class="nav-pill hide-xs" href="scion_observatory/index.html#cinema">Films</a>
+      <a class="nav-pill primary" href="scion_observatory/index.html">Observatory →</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- IMMEDIATE 3-SECOND ONBOARDING HERO -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-eyebrow">MOUNTAINS AND SEA · COUNTER-ARCHIVE (2020–2026)</div>
+        <h1 class="hero-title">What Held Up</h1>
+        <div class="hero-zh">什么被举起，什么留了下来</div>
+        <p class="hero-thesis">
+          A forensic counter-archive of <strong>458 face-stripped protest signs</strong> across <strong>6 New York City marches</strong> (2020–2026), conserving every single detection slot (<strong>458 surviving + 448 explicit tombstones = 906</strong>). Across continuous street walks vs. viral broadcast feeds, <strong>89–98% of handmade street signs are algorithmically erased</strong> — the <em>Farocki Seam</em>.
+        </p>
+
+        <div class="hero-ctas">
+          <a class="cta-btn cta-primary" href="scion_observatory/index.html">Open Interactive SCION Observatory →</a>
+          <a class="cta-btn cta-secondary" href="scion_observatory/index.html#cinema">▶ Watch the Films (11 Cuts)</a>
+        </div>
+
+        <div class="stats-strip" id="stats-strip">
+          <div class="stat-box"><div class="stat-val jade" id="stat-surv">458</div><div class="stat-lbl">Verified Signs</div></div>
+          <div class="stat-box"><div class="stat-val cinnabar" id="stat-tomb">448</div><div class="stat-lbl">Conserved Tombstones</div></div>
+          <div class="stat-box"><div class="stat-val" id="stat-runs">6</div><div class="stat-lbl">NYC Protest Corridors</div></div>
+          <div class="stat-box"><div class="stat-val" id="stat-pairs">50</div><div class="stat-lbl">Cross-Camera SIFT Pairs</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- IMMEDIATE VISUAL PROOF: SWIPEABLE SIGNCARD STRIP -->
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title">Held-Up Artifacts (Tap Any Sign)</h2>
+          <span class="section-sub">Swipe horizontally · 0 live bystander face leaks</span>
+        </div>
+        <div class="sign-strip" id="sign-strip" aria-label="Swipeable sample SignCards across all 6 protests"></div>
+      </div>
+    </section>
+
+    <!-- ALL 6 PROTEST CORRIDORS -->
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title">All 6 NYC Protest Corridors (2020–2026)</h2>
+          <span class="section-sub">1:1 Conservation · Same-Place Brooklyn Bridge Spine + Foley Square</span>
+        </div>
+        <div class="corridor-grid" id="corridor-grid"></div>
+      </div>
+    </section>
+
+    <!-- 9 SCION LENSES QUICK-ACCESS -->
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title">9 Interactive SCION Analytical Lenses</h2>
+          <span class="section-sub">Tap any lens to open directly in native vector &lt;svg&gt;</span>
+        </div>
+        <div class="lens-grid" id="lens-grid"></div>
+      </div>
+    </section>
+
+    <!-- CINEMA SCREENING ROOM & ARCHIVE INDEXES -->
+    <section class="section" style="border-bottom:none;">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title">Cinema Screening Room &amp; Ledgers</h2>
+          <span class="section-sub">SCION Operator Films · Complete 458-Sign Master Index</span>
+        </div>
+        <div class="film-grid" id="film-grid"></div>
+        <div class="doc-links">
+          <a class="doc-link" href="MASTER_SIGN_INDEX_ALL_RUNS.md">📄 Master Sign Index (All 458 Signs · MD)</a>
+          <a class="doc-link" href="corpus/master_sign_index_all_runs.csv">📊 Complete 906-Slot Ledger (CSV)</a>
+          <a class="doc-link" href="PIPELINE_STRESS_TEST_REPORT.md">🔬 6-Corridor Pipeline Stress-Test Report</a>
+          <a class="doc-link" href="scion_observatory/index.html#cinema">🎬 Full 11-Film Screening Room →</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      SCION Counter-Archive · Hard 1:1 Conservation (458 + 448 == 906) · Azoulay Civil Contract (0 live bystander face leaks)
+    </div>
+  </footer>
+
+  <!-- LIGHTWEIGHT MODAL FOR SIGNCARD & INLINE VIDEO -->
+  <div class="modal-backdrop hidden" id="modal-backdrop" role="dialog" aria-modal="true" aria-label="Artifact Inspector">
+    <div class="modal-sheet" id="modal-sheet"></div>
+  </div>
+
+  <script src="scion_observatory/data/observatory_bundle.js"></script>
+  <script>
+    (() => {
+      "use strict";
+      const DATA = window.OBSERVATORY_DATA;
+      if (!DATA) return;
+
+      const fromRoot = (p) => (p ? String(p).replace(/^\.\.\//, "") : "");
+      const esc = (s) =>
+        String(s ?? "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+
+      const PER_RUN_SCION_LINK = {
+        oct_2023_antihate_bb: "runs/2023_brooklyn_bridge_antihate/scions/index.html",
+        jun_2020_floyd_bb: "runs/2020_06_brooklyn_bridge_floyd/scions/index.html",
+        apr_2021_stop_asian_hate: "runs/2021_0404_brooklyn_bridge/scions/index.html",
+        oct_2023_gaza_bb: "runs/2023_brooklyn_bridge_gaza/scions/index.html",
+        jan_2026_foley_ice: "runs/2026_01_foley_square_ice/scions/index.html",
+        dec_2026_jacky_cai: "mountains_and_sea_build/index.html",
+      };
+
+      const LENSES = [
+        { id: "stele", n: "3", title: "Stele Erasure Matrix", desc: "1:1 rubbing plane showing every surviving sign beside 5 vermilion tombstone seal classes." },
+        { id: "strata", n: "5", title: "Strata Fault", desc: "All 6 protest epochs stacked along the shared Brooklyn Bridge spine (Cadman → Foley Sq)." },
+        { id: "luopan", n: "2", title: "Luopan 64-Hexagram", desc: "Geomantic radial compass sorting signs across 6 binary attributes and 24 solar verniers." },
+        { id: "mnemosyne", n: "1", title: "Mnemosyne Homography", desc: "Cross-camera SIFT+RANSAC rays linking identical physical signs across different feeds." },
+        { id: "bisheng", n: "4", title: "Bisheng Galley Proof", desc: "Locked movable-type chase displaying verbatim EN/ZH slogans and occluded character voids." },
+        { id: "alluvial", n: "6", title: "Alluvial Flux", desc: "Citation rivers flowing from each march through slogan families into broadcast vs. ghost sinks." },
+        { id: "multiplane", n: "7", title: "Multiplane Platter", desc: "Seven exploded 1/Z depth platters with interactive horizontal parallax scrubbing." },
+        { id: "zone", n: "8", title: "Zone Densitometry", desc: "Ansel Adams Zone 0–X luminance columns paired with Five-Ink calligraphy bands." },
+        { id: "hilbert", n: "9", title: "Hilbert Taihu", desc: "Space-filling Hilbert curve folding march duration into a Taihu scholar-rock silhouette." },
+      ];
+
+      // Update live hero counters
+      const gc = DATA.global_conservation;
+      document.getElementById("stat-surv").textContent = gc.surviving_verified_signs;
+      document.getElementById("stat-tomb").textContent = gc.tombstone_lacunae_total;
+      document.getElementById("stat-runs").textContent = DATA.runs.length;
+      document.getElementById("stat-pairs").textContent = DATA.pairs.length;
+
+      const RUN_MAP = new Map(DATA.runs.map((r) => [r.run_id, r]));
+      const modalBackdrop = document.getElementById("modal-backdrop");
+      const modalSheet = document.getElementById("modal-sheet");
+
+      function closeModal() {
+        modalBackdrop.classList.add("hidden");
+        modalSheet.innerHTML = "";
+      }
+
+      modalBackdrop.addEventListener("click", (e) => {
+        if (e.target === modalBackdrop) closeModal();
+      });
+      window.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") closeModal();
+      });
+
+      function openCardModal(card, mode = "card") {
+        const run = RUN_MAP.get(card.run_id);
+        const src =
+          mode === "rubbing"
+            ? fromRoot(card.rubbing_path)
+            : mode === "locator"
+            ? fromRoot(card.locator_path)
+            : fromRoot(card.card_path);
+
+        modalSheet.innerHTML = `
+          <div class="modal-header">
+            <div class="modal-title">${esc(card.card_id)} · ${esc(run ? run.short_label : card.run_id)}</div>
+            <button class="modal-close" id="m-close" type="button" aria-label="Close">×</button>
+          </div>
+          <div class="modal-tabs">
+            <button class="modal-tab ${mode === "card" ? "active" : ""}" data-m="card" type="button">Rectified Card</button>
+            <button class="modal-tab ${mode === "rubbing" ? "active" : ""}" data-m="rubbing" type="button">Rubbing</button>
+            <button class="modal-tab ${mode === "locator" ? "active" : ""}" data-m="locator" type="button">Frosted Locator</button>
+          </div>
+          <div class="modal-media">
+            ${src ? `<img src="${esc(src)}" alt="${esc(card.card_id)}" />` : `<span style="color:#8B95A5;font-size:12px;">Plate unavailable</span>`}
+          </div>
+          <div class="modal-verbatim">${esc(card.paleography.verbatim_text || card.paleography.english_translation || "[No text]")}</div>
+          <div class="modal-meta">
+            Status: <strong>${card.is_ghost_sign ? "GHOST SIGN (ERASED IN FEED)" : "BROADCAST SURVIVOR"}</strong> ·
+            Substrate: ${esc(card.paleography.substrate_material)} ·
+            Zone ${card.sensitometry.zone_0_10} ·
+            Channel: ${esc(card.source_channel)}
+          </div>
+          <a class="cta-btn cta-primary" href="scion_observatory/index.html?run=${encodeURIComponent(card.run_id)}&select=${encodeURIComponent(card.uid)}">
+            Inspect Full Forensics in Observatory →
+          </a>
+        `;
+        modalBackdrop.classList.remove("hidden");
+        document.getElementById("m-close").addEventListener("click", closeModal);
+        modalSheet.querySelectorAll(".modal-tab").forEach((b) => {
+          b.addEventListener("click", () => openCardModal(card, b.getAttribute("data-m")));
+        });
+      }
+
+      function openVideoModal(film) {
+        modalSheet.innerHTML = `
+          <div class="modal-header">
+            <div class="modal-title">${esc(film.title)}</div>
+            <button class="modal-close" id="m-close" type="button" aria-label="Close">×</button>
+          </div>
+          <div class="modal-media">
+            <video src="${esc(fromRoot(film.src))}" controls autoplay playsinline></video>
+          </div>
+          <div class="modal-meta">${esc(film.description)} · ${film.size_mb ?? "—"} MB MP4</div>
+          <a class="cta-btn cta-secondary" href="scion_observatory/index.html#cinema">Open Full 11-Film Screening Room →</a>
+        `;
+        modalBackdrop.classList.remove("hidden");
+        document.getElementById("m-close").addEventListener("click", closeModal);
+      }
+
+      // 1. Render Swipeable SignCard Strip (2 diverse cards per corridor = 12 cards)
+      const strip = document.getElementById("sign-strip");
+      const picks = [];
+      for (const run of DATA.runs) {
+        const rc = DATA.cards.filter((c) => c.run_id === run.run_id && c.card_path && c.paleography.verbatim_text && !c.paleography.verbatim_text.includes("[?]"));
+        const pool = rc.length >= 2 ? rc : DATA.cards.filter((c) => c.run_id === run.run_id && c.card_path);
+        const first = pool.find((c) => c.paired_card_uids.length > 0) || pool[0];
+        const second = pool.find((c) => c !== first && c.paleography.is_handmade) || pool[1];
+        if (first) picks.push(first);
+        if (second) picks.push(second);
+      }
+
+      picks.forEach((card) => {
+        const run = RUN_MAP.get(card.run_id);
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "sign-tile";
+        btn.innerHTML = `
+          <div class="sign-tile-img"><img src="${esc(fromRoot(card.card_path))}" alt="${esc(card.card_id)}" loading="lazy" /></div>
+          <div class="sign-tile-body">
+            <div class="sign-tile-meta"><span>${esc(run ? run.short_label : card.run_id)}</span><span>${esc(card.card_id)}</span></div>
+            <div class="sign-tile-text">${esc(card.paleography.verbatim_text || card.paleography.english_translation)}</div>
+          </div>
+        `;
+        btn.addEventListener("click", () => openCardModal(card, "card"));
+        strip.appendChild(btn);
+      });
+
+      // 2. Render All 6 Protest Corridor Cards
+      const cGrid = document.getElementById("corridor-grid");
+      DATA.runs.forEach((run) => {
+        const c = run.conservation;
+        const f = run.farocki_seam;
+        const essayFilm = DATA.films.find((fm) => fm.run_id === run.run_id && fm.category === "Protest Essay Film");
+        const scionUrl = PER_RUN_SCION_LINK[run.run_id] || `scion_observatory/index.html?run=${encodeURIComponent(run.run_id)}`;
+
+        const card = document.createElement("article");
+        card.className = "corridor-card";
+        card.innerHTML = `
+          <div class="cc-top">
+            <span class="cc-date">${esc(run.exact_date)}</span>
+            <span class="cc-cons">${c.surviving_verified_signs}+${c.tombstone_lacunae_total}==${c.canonical_ingest_total}</span>
+          </div>
+          <h3 class="cc-title">${esc(run.short_label)}</h3>
+          <div class="cc-route">${esc(run.route)}</div>
+          <div class="cc-metrics">
+            <span class="cc-chip ghost">Ghost Erasure: ${f.ghost_ratio_pct}%</span>
+            <span class="cc-chip">${f.confirmed_pairs} SIFT Pairs</span>
+          </div>
+          <div class="cc-actions">
+            <a class="cc-btn primary" href="scion_observatory/index.html?run=${encodeURIComponent(run.run_id)}">Open in Observatory →</a>
+            <a class="cc-btn" href="${esc(scionUrl)}">Per-Run SCIONs</a>
+            ${
+              essayFilm
+                ? `<button class="cc-btn video" type="button" data-film="${esc(essayFilm.id)}">▶ Essay Cut</button>`
+                : `<a class="cc-btn video" href="scion_observatory/index.html#cinema">▶ Cinema</a>`
+            }
+          </div>
+        `;
+        const vBtn = card.querySelector("button[data-film]");
+        if (vBtn && essayFilm) {
+          vBtn.addEventListener("click", () => openVideoModal(essayFilm));
+        }
+        cGrid.appendChild(card);
+      });
+
+      // 3. Render 9 SCION Lenses Quick-Access
+      const lGrid = document.getElementById("lens-grid");
+      LENSES.forEach((l) => {
+        const a = document.createElement("a");
+        a.className = "lens-card";
+        a.href = `scion_observatory/index.html?lens=${encodeURIComponent(l.id)}`;
+        a.innerHTML = `
+          <span class="lens-num">${esc(l.n)}</span>
+          <div>
+            <div class="lens-card-title">${esc(l.title)}</div>
+            <div class="lens-card-desc">${esc(l.desc)}</div>
+          </div>
+        `;
+        lGrid.appendChild(a);
+      });
+
+      // 4. Render Featured SCION Operator Films
+      const fGrid = document.getElementById("film-grid");
+      const featured = DATA.films.filter((f) => f.category === "SCION Operator Film").slice(0, 5);
+      featured.forEach((film) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "film-tile";
+        btn.innerHTML = `
+          <span class="film-cat">${esc(film.category)}</span>
+          <span class="film-title">${esc(film.title)}</span>
+          <span class="film-desc">${esc(film.description)}</span>
+          <span class="film-play">▶ Play Film (${film.duration_sec ? Math.round(film.duration_sec) + "s" : "MP4"})</span>
+        `;
+        btn.addEventListener("click", () => openVideoModal(film));
+        fGrid.appendChild(btn);
+      });
+    })();
+  </script>
 </body>
 </html>

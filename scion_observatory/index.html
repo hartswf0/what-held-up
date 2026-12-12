@@ -12,6 +12,7 @@
     <!-- TOP BAR (52px) -->
     <header class="topbar" role="banner">
       <div class="brand">
+        <a class="home-link" href="../index.html" title="Back to What Held Up Landing Hub">← Home</a>
         <span class="brand-seal" aria-hidden="true">山海</span>
         <div class="brand-titles">
           <span class="brand-name">SCION OBSERVATORY</span>
@@ -32,13 +33,18 @@
           <kbd>F</kbd>
         </button>
 
+        <button id="btn-mobile-filters" class="action-btn mobile-only" type="button" aria-pressed="false" title="Show Search and Faceted Filters">
+          <span>Filters</span>
+        </button>
+
         <button id="btn-canvas-tone" class="action-btn" type="button" aria-pressed="false" title="Toggle Xuan Paper / Lithic Stone Surface (T)">
           <span id="canvas-tone-label">XUAN</span>
           <kbd>T</kbd>
         </button>
 
         <button id="btn-export-svg" class="action-btn export-btn" type="button" title="Export Lossless Native Vector SVG">
-          <span>EXPORT &lt;SVG&gt;</span>
+          <span class="export-label-full">EXPORT &lt;SVG&gt;</span>
+          <span class="export-label-short">SVG</span>
         </button>
       </div>
     </header>
@@ -47,6 +53,20 @@
     <nav class="corridor-bar" aria-label="Protest Corridor Selector">
       <span class="corridor-bar-label">CORRIDORS</span>
       <div class="corridor-pills" id="corridor-pills"></div>
+    </nav>
+
+    <!-- MOBILE HORIZONTAL LENS STRIP (replaces left rail on <=900px) -->
+    <nav class="mobile-lens-strip" id="mobile-lens-strip" aria-label="SCION Lenses">
+      <button class="m-lens-pill active" data-lens="stele" type="button">Stele Matrix</button>
+      <button class="m-lens-pill" data-lens="strata" type="button">Strata Fault</button>
+      <button class="m-lens-pill" data-lens="luopan" type="button">Luopan 64</button>
+      <button class="m-lens-pill" data-lens="mnemosyne" type="button">Mnemosyne</button>
+      <button class="m-lens-pill" data-lens="bisheng" type="button">Bisheng Galley</button>
+      <button class="m-lens-pill" data-lens="alluvial" type="button">Alluvial Flux</button>
+      <button class="m-lens-pill" data-lens="multiplane" type="button">Multiplane</button>
+      <button class="m-lens-pill" data-lens="zone" type="button">Zone L*</button>
+      <button class="m-lens-pill" data-lens="hilbert" type="button">Hilbert Taihu</button>
+      <button class="m-lens-pill" data-lens="cinema" type="button">▶ Cinema</button>
     </nav>
 
     <!-- MAIN 3-ZONE WORKSPACE -->
@@ -146,6 +166,12 @@
 
       <!-- CENTER COLUMN -->
       <main class="center-col" role="main">
+        <!-- DISMISSIBLE 1-LINE ONBOARDING HINT -->
+        <div class="onboarding-hint" id="onboarding-hint" role="note">
+          <span>Tap any sign or seal to inspect · Toggle <strong>Filter</strong> to reveal broadcast erasure · Switch corridors &amp; lenses to compare</span>
+          <button id="btn-dismiss-hint" class="hint-close" type="button" aria-label="Dismiss hint">×</button>
+        </div>
+
         <!-- GLOBAL FAROCKI SEAM BAR (44px) -->
         <div class="seam-bar" id="seam-bar" role="region" aria-label="Search, Faceted Filters, and Bridge Spine Scrubber">
           <div class="search-wrap">

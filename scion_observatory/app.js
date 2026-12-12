@@ -104,6 +104,10 @@
     btnCanvasTone: document.getElementById("btn-canvas-tone"),
     canvasToneLabel: document.getElementById("canvas-tone-label"),
     btnExportSvg: document.getElementById("btn-export-svg"),
+    btnMobileFilters: document.getElementById("btn-mobile-filters"),
+    mobileLensPills: Array.from(document.querySelectorAll(".m-lens-pill")),
+    onboardingHint: document.getElementById("onboarding-hint"),
+    btnDismissHint: document.getElementById("btn-dismiss-hint"),
     lensButtons: Array.from(document.querySelectorAll(".lens-btn")),
     railFilmCount: document.getElementById("rail-film-count"),
     seamBar: document.getElementById("seam-bar"),
@@ -2178,6 +2182,9 @@
     dom.lensButtons.forEach((b) => {
       b.classList.toggle("active", b.getAttribute("data-lens") === State.activeLens);
     });
+    dom.mobileLensPills.forEach((b) => {
+      b.classList.toggle("active", b.getAttribute("data-lens") === State.activeLens);
+    });
     renderStage();
     renderInspector();
   }
@@ -2193,6 +2200,27 @@
       renderAll();
     });
   });
+
+  dom.mobileLensPills.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      State.activeLens = btn.getAttribute("data-lens");
+      resetViewport();
+      renderAll();
+    });
+  });
+
+  if (dom.btnMobileFilters) {
+    dom.btnMobileFilters.addEventListener("click", () => {
+      const open = dom.seamBar.classList.toggle("mobile-open");
+      dom.btnMobileFilters.setAttribute("aria-pressed", String(open));
+    });
+  }
+
+  if (dom.btnDismissHint && dom.onboardingHint) {
+    dom.btnDismissHint.addEventListener("click", () => {
+      dom.onboardingHint.classList.add("hidden");
+    });
+  }
 
   dom.btnBroadcastFilter.addEventListener("click", () => {
     State.broadcastFilter = !State.broadcastFilter;
@@ -2338,8 +2366,10 @@
     },
   };
 
-  // Init (support optional URL query params for deep-linking)
+  // Init (support optional URL query params AND #cinema hash for deep-linking)
   const params = new URLSearchParams(window.location.search);
+  const hashVal = (window.location.hash || "").replace(/^#/, "").toLowerCase();
+  if (hashVal && LENS_META[hashVal]) State.activeLens = hashVal;
   const qLens = params.get("lens");
   if (qLens && LENS_META[qLens]) State.activeLens = qLens;
   const qRun = params.get("run");
