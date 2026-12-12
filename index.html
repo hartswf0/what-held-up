@@ -167,6 +167,60 @@
       color: var(--ink);
     }
 
+    .hero-scope-toggle {
+      display: inline-grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4px;
+      padding: 4px;
+      background: var(--obsidian);
+      border: 1px solid var(--obsidian-border);
+      border-radius: 6px;
+      margin-bottom: 16px;
+      width: 100%;
+      max-width: 620px;
+    }
+
+    .hero-scope-btn {
+      min-height: 44px;
+      padding: 8px 12px;
+      border-radius: 4px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: #9BA4B4;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 700;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      text-align: center;
+      transition: background 0.12s, color 0.12s, border-color 0.12s;
+    }
+
+    .hero-scope-btn span.hs-sub {
+      font-size: 10px;
+      font-weight: 500;
+      color: var(--ochre-light);
+    }
+
+    .hero-scope-btn.active {
+      background: #252A34;
+      border-color: var(--ochre-light);
+      color: #FFF8F0;
+    }
+
+    .hero-scope-btn[data-scope="asian_hate"].active {
+      background: rgba(178, 34, 34, 0.42);
+      border-color: var(--cinnabar-bright);
+      color: #FFF4F2;
+    }
+
+    .hero-scope-btn[data-scope="asian_hate"].active span.hs-sub {
+      color: #FFD0CC;
+    }
+
     .hero-ctas {
       display: flex;
       flex-wrap: wrap;
@@ -701,7 +755,61 @@
 
     @media (max-width: 600px) {
       .corridor-grid, .lens-grid { grid-template-columns: 1fr; }
-      .hero-ctas { flex-direction: column; }
+      .hero-scope-toggle {
+      display: inline-grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4px;
+      padding: 4px;
+      background: var(--obsidian);
+      border: 1px solid var(--obsidian-border);
+      border-radius: 6px;
+      margin-bottom: 16px;
+      width: 100%;
+      max-width: 620px;
+    }
+
+    .hero-scope-btn {
+      min-height: 44px;
+      padding: 8px 12px;
+      border-radius: 4px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: #9BA4B4;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 700;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      text-align: center;
+      transition: background 0.12s, color 0.12s, border-color 0.12s;
+    }
+
+    .hero-scope-btn span.hs-sub {
+      font-size: 10px;
+      font-weight: 500;
+      color: var(--ochre-light);
+    }
+
+    .hero-scope-btn.active {
+      background: #252A34;
+      border-color: var(--ochre-light);
+      color: #FFF8F0;
+    }
+
+    .hero-scope-btn[data-scope="asian_hate"].active {
+      background: rgba(178, 34, 34, 0.42);
+      border-color: var(--cinnabar-bright);
+      color: #FFF4F2;
+    }
+
+    .hero-scope-btn[data-scope="asian_hate"].active span.hs-sub {
+      color: #FFD0CC;
+    }
+
+    .hero-ctas { flex-direction: column; }
       .cta-btn { width: 100%; }
       .nav-title { font-size: 11px; }
       .nav-pill.hide-xs { display: none; }
@@ -727,13 +835,24 @@
         <div class="hero-eyebrow">MOUNTAINS AND SEA · COUNTER-ARCHIVE (2020–2026)</div>
         <h1 class="hero-title">What Held Up</h1>
         <div class="hero-zh">什么被举起，什么留了下来</div>
-        <p class="hero-thesis">
+        <p class="hero-thesis" id="hero-thesis">
           A forensic counter-archive of <strong>458 face-stripped protest signs</strong> across <strong>6 New York City marches</strong> (2020–2026), conserving every single detection slot (<strong>458 surviving + 448 explicit tombstones = 906</strong>). Across continuous street walks vs. viral broadcast feeds, <strong>89–98% of handmade street signs are algorithmically erased</strong> — the <em>Farocki Seam</em>.
         </p>
 
+        <div class="hero-scope-toggle" role="group" aria-label="Archive Scope Mode">
+          <button id="hero-scope-all" class="hero-scope-btn active" data-scope="all" type="button" aria-pressed="true">
+            <span>ALL 6 PROTESTS</span>
+            <span class="hs-sub" id="hs-sub-all">458 + 448 == 906 Slots</span>
+          </button>
+          <button id="hero-scope-ah" class="hero-scope-btn" data-scope="asian_hate" type="button" aria-pressed="false">
+            <span>ASIAN HATE ONLY (2021 + 2026)</span>
+            <span class="hs-sub" id="hs-sub-ah">201 + 119 == 320 Bridge Twin</span>
+          </button>
+        </div>
+
         <div class="hero-ctas">
-          <a class="cta-btn cta-primary" href="scion_observatory/index.html">Open Interactive SCION Observatory →</a>
-          <a class="cta-btn cta-secondary" href="scion_observatory/index.html#cinema">▶ Watch the Films (11 Cuts)</a>
+          <a class="cta-btn cta-primary" id="cta-open-obs" href="scion_observatory/index.html?scope=all">Open 15-Lens SCION Observatory →</a>
+          <a class="cta-btn cta-secondary" id="cta-open-cinema" href="scion_observatory/index.html?scope=all#cinema">▶ Watch the Films</a>
         </div>
 
         <div class="stats-strip" id="stats-strip">
@@ -752,27 +871,27 @@
           <h2 class="section-title">Held-Up Artifacts (Tap Any Sign)</h2>
           <span class="section-sub">Swipe horizontally · 0 live bystander face leaks</span>
         </div>
-        <div class="sign-strip" id="sign-strip" aria-label="Swipeable sample SignCards across all 6 protests"></div>
+        <div class="sign-strip" id="sign-strip" aria-label="Swipeable sample SignCards across active scope"></div>
       </div>
     </section>
 
-    <!-- ALL 6 PROTEST CORRIDORS -->
+    <!-- PROTEST CORRIDORS -->
     <section class="section">
       <div class="container">
         <div class="section-head">
-          <h2 class="section-title">All 6 NYC Protest Corridors (2020–2026)</h2>
+          <h2 class="section-title" id="corridors-heading">All 6 NYC Protest Corridors (2020–2026)</h2>
           <span class="section-sub">1:1 Conservation · Same-Place Brooklyn Bridge Spine + Foley Square</span>
         </div>
         <div class="corridor-grid" id="corridor-grid"></div>
       </div>
     </section>
 
-    <!-- 9 SCION LENSES QUICK-ACCESS -->
+    <!-- ALL 15 SCION LENSES QUICK-ACCESS -->
     <section class="section">
       <div class="container">
         <div class="section-head">
-          <h2 class="section-title">9 Interactive SCION Analytical Lenses</h2>
-          <span class="section-sub">Tap any lens to open directly in native vector &lt;svg&gt;</span>
+          <h2 class="section-title">All 15 Interactive SCION Analytical Lenses</h2>
+          <span class="section-sub">100% of MOUNTAINS AND SEA specs · Tap any lens for native &lt;svg&gt; + mobile touch pan/zoom</span>
         </div>
         <div class="lens-grid" id="lens-grid"></div>
       </div>
@@ -782,15 +901,15 @@
     <section class="section" style="border-bottom:none;">
       <div class="container">
         <div class="section-head">
-          <h2 class="section-title">Cinema Screening Room &amp; Ledgers</h2>
-          <span class="section-sub">SCION Operator Films · Complete 458-Sign Master Index</span>
+          <h2 class="section-title" id="cinema-heading">Cinema Screening Room · SCION OP-01..10 &amp; Essay Cuts</h2>
+          <span class="section-sub">Animated SCION Operator Films · Asian Hate Reverse-Twin · Complete 458-Sign Master Index</span>
         </div>
         <div class="film-grid" id="film-grid"></div>
         <div class="doc-links">
           <a class="doc-link" href="MASTER_SIGN_INDEX_ALL_RUNS.md">📄 Master Sign Index (All 458 Signs · MD)</a>
           <a class="doc-link" href="corpus/master_sign_index_all_runs.csv">📊 Complete 906-Slot Ledger (CSV)</a>
           <a class="doc-link" href="PIPELINE_STRESS_TEST_REPORT.md">🔬 6-Corridor Pipeline Stress-Test Report</a>
-          <a class="doc-link" href="scion_observatory/index.html#cinema">🎬 Full 11-Film Screening Room →</a>
+          <a class="doc-link" id="doc-cinema-link" href="scion_observatory/index.html#cinema">🎬 Full Cinema Screening Room →</a>
         </div>
       </div>
     </section>
@@ -831,28 +950,33 @@
         dec_2026_jacky_cai: "mountains_and_sea_build/index.html",
       };
 
-      const LENSES = [
-        { id: "stele", n: "3", title: "Stele Erasure Matrix", desc: "1:1 rubbing plane showing every surviving sign beside 5 vermilion tombstone seal classes." },
-        { id: "strata", n: "5", title: "Strata Fault", desc: "All 6 protest epochs stacked along the shared Brooklyn Bridge spine (Cadman → Foley Sq)." },
-        { id: "luopan", n: "2", title: "Luopan 64-Hexagram", desc: "Geomantic radial compass sorting signs across 6 binary attributes and 24 solar verniers." },
-        { id: "mnemosyne", n: "1", title: "Mnemosyne Homography", desc: "Cross-camera SIFT+RANSAC rays linking identical physical signs across different feeds." },
-        { id: "bisheng", n: "4", title: "Bisheng Galley Proof", desc: "Locked movable-type chase displaying verbatim EN/ZH slogans and occluded character voids." },
-        { id: "alluvial", n: "6", title: "Alluvial Flux", desc: "Citation rivers flowing from each march through slogan families into broadcast vs. ghost sinks." },
-        { id: "multiplane", n: "7", title: "Multiplane Platter", desc: "Seven exploded 1/Z depth platters with interactive horizontal parallax scrubbing." },
-        { id: "zone", n: "8", title: "Zone Densitometry", desc: "Ansel Adams Zone 0–X luminance columns paired with Five-Ink calligraphy bands." },
-        { id: "hilbert", n: "9", title: "Hilbert Taihu", desc: "Space-filling Hilbert curve folding march duration into a Taihu scholar-rock silhouette." },
-      ];
+      const ASIAN_HATE_RUN_IDS = new Set(DATA.asian_hate_run_ids || ["apr_2021_stop_asian_hate", "dec_2026_jacky_cai"]);
+      const params = new URLSearchParams(window.location.search);
+      let activeScope = (params.get("scope") || "").toLowerCase() === "asian_hate" ? "asian_hate" : "all";
 
-      // Update live hero counters
-      const gc = DATA.global_conservation;
-      document.getElementById("stat-surv").textContent = gc.surviving_verified_signs;
-      document.getElementById("stat-tomb").textContent = gc.tombstone_lacunae_total;
-      document.getElementById("stat-runs").textContent = DATA.runs.length;
-      document.getElementById("stat-pairs").textContent = DATA.pairs.length;
+      const LENSES = [
+        { id: "stele", n: "01", title: "Stele Erasure Matrix", desc: "1:1 rubbing plane showing every surviving sign beside 5 vermilion tombstone seal classes." },
+        { id: "strata", n: "02", title: "Strata Fault", desc: "All protest epochs stacked along the shared Brooklyn Bridge spine (Cadman → Foley Sq)." },
+        { id: "luopan", n: "03", title: "Luopan 64-Hexagram", desc: "Geomantic radial compass sorting signs across 6 binary attributes and 24 solar verniers." },
+        { id: "mnemosyne", n: "04", title: "Mnemosyne Homography", desc: "Cross-camera SIFT+RANSAC rays linking identical physical signs across different feeds." },
+        { id: "bisheng", n: "05", title: "Bisheng Galley Proof", desc: "Locked movable-type chase displaying verbatim EN/ZH slogans and occluded character voids." },
+        { id: "alluvial", n: "06", title: "Alluvial Flux", desc: "Citation rivers flowing from each march through slogan families into broadcast vs. ghost sinks." },
+        { id: "multiplane", n: "07", title: "Multiplane Platter", desc: "Seven exploded 1/Z depth platters with interactive horizontal parallax scrubbing." },
+        { id: "zone", n: "08", title: "Zone Densitometry", desc: "Ansel Adams Zone 0–X luminance columns paired with Five-Ink calligraphy bands." },
+        { id: "hilbert", n: "09", title: "Hilbert Taihu", desc: "Space-filling Hilbert curve folding march duration into a Taihu scholar-rock silhouette." },
+        { id: "polar_chord", n: "10", title: "Polar Chord Astrolabe", desc: "Circular ring of corridor arcs connected by Bezier provenance chords to slogan families." },
+        { id: "adjacency_mirror", n: "11", title: "Adjacency Mirror", desc: "Bilateral co-occurrence matrix mirrored across a 45° crimson waterline exposing ghost erasure." },
+        { id: "jingluo_meridian", n: "12", title: "Jingluo Meridian", desc: "Civic circulation channels tracing victim names & slogans through acupoints and Stasis Voids." },
+        { id: "ortho_contour", n: "13", title: "Ortho Contour Map", desc: "Zero-perspective topographic elevation isolines across Brooklyn Bridge spine × CIE L* Zone." },
+        { id: "shanmian_fan", n: "14", title: "Shanmian Folding Fan", desc: "Traditional 140° annular folding fan with curved corridor staves and torn-rib lacuna fissures." },
+        { id: "weiqi_liberty", n: "15", title: "Weiqi Liberty Board", desc: "19×19 Go lattice measuring surviving sign liberties vs. encircling ghost/tombstone captures." },
+      ];
 
       const RUN_MAP = new Map(DATA.runs.map((r) => [r.run_id, r]));
       const modalBackdrop = document.getElementById("modal-backdrop");
       const modalSheet = document.getElementById("modal-sheet");
+      const btnScopeAll = document.getElementById("hero-scope-all");
+      const btnScopeAh = document.getElementById("hero-scope-ah");
 
       function closeModal() {
         modalBackdrop.classList.add("hidden");
@@ -895,7 +1019,7 @@
             Zone ${card.sensitometry.zone_0_10} ·
             Channel: ${esc(card.source_channel)}
           </div>
-          <a class="cta-btn cta-primary" href="scion_observatory/index.html?run=${encodeURIComponent(card.run_id)}&select=${encodeURIComponent(card.uid)}">
+          <a class="cta-btn cta-primary" href="scion_observatory/index.html?scope=${encodeURIComponent(activeScope)}&run=${encodeURIComponent(card.run_id)}&select=${encodeURIComponent(card.uid)}">
             Inspect Full Forensics in Observatory →
           </a>
         `;
@@ -916,110 +1040,160 @@
             <video src="${esc(fromRoot(film.src))}" controls autoplay playsinline></video>
           </div>
           <div class="modal-meta">${esc(film.description)} · ${film.size_mb ?? "—"} MB MP4</div>
-          <a class="cta-btn cta-secondary" href="scion_observatory/index.html#cinema">Open Full 11-Film Screening Room →</a>
+          <a class="cta-btn cta-secondary" href="scion_observatory/index.html?scope=${encodeURIComponent(activeScope)}#cinema">Open Full Screening Room →</a>
         `;
         modalBackdrop.classList.remove("hidden");
         document.getElementById("m-close").addEventListener("click", closeModal);
       }
 
-      // 1. Render Swipeable SignCard Strip (2 diverse cards per corridor = 12 cards)
-      const strip = document.getElementById("sign-strip");
-      const picks = [];
-      for (const run of DATA.runs) {
-        const rc = DATA.cards.filter((c) => c.run_id === run.run_id && c.card_path && c.paleography.verbatim_text && !c.paleography.verbatim_text.includes("[?]"));
-        const pool = rc.length >= 2 ? rc : DATA.cards.filter((c) => c.run_id === run.run_id && c.card_path);
-        const first = pool.find((c) => c.paired_card_uids.length > 0) || pool[0];
-        const second = pool.find((c) => c !== first && c.paleography.is_handmade) || pool[1];
-        if (first) picks.push(first);
-        if (second) picks.push(second);
+      function renderHub() {
+        const isAh = activeScope === "asian_hate";
+        btnScopeAll.classList.toggle("active", !isAh);
+        btnScopeAll.setAttribute("aria-pressed", String(!isAh));
+        btnScopeAh.classList.toggle("active", isAh);
+        btnScopeAh.setAttribute("aria-pressed", String(isAh));
+
+        const scopedRuns = isAh ? DATA.runs.filter((r) => ASIAN_HATE_RUN_IDS.has(r.run_id)) : DATA.runs;
+        const scopedCards = isAh ? DATA.cards.filter((c) => ASIAN_HATE_RUN_IDS.has(c.run_id)) : DATA.cards;
+        const scopedPairs = isAh ? DATA.pairs.filter((p) => ASIAN_HATE_RUN_IDS.has(p.run_id)) : DATA.pairs;
+        const cons = isAh && DATA.asian_hate_conservation ? DATA.asian_hate_conservation : DATA.global_conservation;
+        const scopedFilms = isAh
+          ? DATA.films.filter((f) => f.scope === "asian_hate" || ASIAN_HATE_RUN_IDS.has(f.run_id))
+          : DATA.films;
+
+        // Update hero counters & CTAs
+        document.getElementById("stat-surv").textContent = cons.surviving_verified_signs;
+        document.getElementById("stat-tomb").textContent = cons.tombstone_lacunae_total;
+        document.getElementById("stat-runs").textContent = scopedRuns.length;
+        document.getElementById("stat-pairs").textContent = scopedPairs.length;
+
+        const ctaObs = document.getElementById("cta-open-obs");
+        const ctaCin = document.getElementById("cta-open-cinema");
+        const docCin = document.getElementById("doc-cinema-link");
+        ctaObs.href = `scion_observatory/index.html?scope=${encodeURIComponent(activeScope)}`;
+        ctaCin.href = `scion_observatory/index.html?scope=${encodeURIComponent(activeScope)}#cinema`;
+        ctaCin.textContent = `▶ Watch the Films (${scopedFilms.length} Cuts)`;
+        docCin.href = `scion_observatory/index.html?scope=${encodeURIComponent(activeScope)}#cinema`;
+        docCin.textContent = `🎬 Full ${scopedFilms.length}-Film Screening Room →`;
+
+        document.getElementById("corridors-heading").textContent = isAh
+          ? "Asian Hate Bridge Twin: Apr 2021 ↔ Dec 2026 (Same Promenade, 5.7 Years Apart)"
+          : `All ${DATA.runs.length} NYC Protest Corridors (2020–2026)`;
+
+        // 1. Render Swipeable SignCard Strip
+        const strip = document.getElementById("sign-strip");
+        strip.innerHTML = "";
+        const picks = [];
+        const perRun = isAh ? 5 : 2;
+        for (const run of scopedRuns) {
+          const rc = scopedCards.filter((c) => c.run_id === run.run_id && c.card_path && c.paleography.verbatim_text && !c.paleography.verbatim_text.includes("[?]"));
+          const pool = rc.length >= perRun ? rc : scopedCards.filter((c) => c.run_id === run.run_id && c.card_path);
+          for (let i = 0; i < Math.min(perRun, pool.length); i++) picks.push(pool[i]);
+        }
+
+        picks.forEach((card) => {
+          const run = RUN_MAP.get(card.run_id);
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "sign-tile";
+          btn.innerHTML = `
+            <div class="sign-tile-img"><img src="${esc(fromRoot(card.card_path))}" alt="${esc(card.card_id)}" loading="lazy" /></div>
+            <div class="sign-tile-body">
+              <div class="sign-tile-meta"><span>${esc(run ? run.short_label : card.run_id)}</span><span>${esc(card.card_id)}</span></div>
+              <div class="sign-tile-text">${esc(card.paleography.verbatim_text || card.paleography.english_translation)}</div>
+            </div>
+          `;
+          btn.addEventListener("click", () => openCardModal(card, "card"));
+          strip.appendChild(btn);
+        });
+
+        // 2. Render Protest Corridor Cards
+        const cGrid = document.getElementById("corridor-grid");
+        cGrid.innerHTML = "";
+        scopedRuns.forEach((run) => {
+          const c = run.conservation;
+          const f = run.farocki_seam;
+          const essayFilm = DATA.films.find((fm) => fm.run_id === run.run_id && fm.category === "Protest Essay Film");
+          const scionUrl = PER_RUN_SCION_LINK[run.run_id] || `scion_observatory/index.html?scope=${encodeURIComponent(activeScope)}&run=${encodeURIComponent(run.run_id)}`;
+
+          const card = document.createElement("article");
+          card.className = "corridor-card";
+          card.innerHTML = `
+            <div class="cc-top">
+              <span class="cc-date">${esc(run.exact_date)}</span>
+              <span class="cc-cons">${c.surviving_verified_signs}+${c.tombstone_lacunae_total}==${c.canonical_ingest_total}</span>
+            </div>
+            <h3 class="cc-title">${esc(run.short_label)}</h3>
+            <div class="cc-route">${esc(run.route)}</div>
+            <div class="cc-metrics">
+              <span class="cc-chip ghost">Ghost Erasure: ${f.ghost_ratio_pct}%</span>
+              <span class="cc-chip">${f.confirmed_pairs} SIFT Pairs</span>
+            </div>
+            <div class="cc-actions">
+              <a class="cc-btn primary" href="scion_observatory/index.html?scope=${encodeURIComponent(activeScope)}&run=${encodeURIComponent(run.run_id)}">Open in Observatory →</a>
+              <a class="cc-btn" href="${esc(scionUrl)}">Per-Run SCIONs</a>
+              ${
+                essayFilm
+                  ? `<button class="cc-btn video" type="button" data-film="${esc(essayFilm.id)}">▶ Essay Cut</button>`
+                  : `<a class="cc-btn video" href="scion_observatory/index.html?scope=${encodeURIComponent(activeScope)}#cinema">▶ Cinema</a>`
+              }
+            </div>
+          `;
+          const vBtn = card.querySelector("button[data-film]");
+          if (vBtn && essayFilm) {
+            vBtn.addEventListener("click", () => openVideoModal(essayFilm));
+          }
+          cGrid.appendChild(card);
+        });
+
+        // 3. Render ALL 15 SCION Lenses Quick-Access (deep-linking active scope)
+        const lGrid = document.getElementById("lens-grid");
+        lGrid.innerHTML = "";
+        LENSES.forEach((l) => {
+          const a = document.createElement("a");
+          a.className = "lens-card";
+          a.href = `scion_observatory/index.html?scope=${encodeURIComponent(activeScope)}&lens=${encodeURIComponent(l.id)}`;
+          a.innerHTML = `
+            <span class="lens-num">${esc(l.n)}</span>
+            <div>
+              <div class="lens-card-title">${esc(l.title)}</div>
+              <div class="lens-card-desc">${esc(l.desc)}</div>
+            </div>
+          `;
+          lGrid.appendChild(a);
+        });
+
+        // 4. Render SCION Operator Films & Asian Hate Twin Film
+        const fGrid = document.getElementById("film-grid");
+        fGrid.innerHTML = "";
+        const featured = isAh
+          ? scopedFilms
+          : scopedFilms.filter((f) => f.category === "SCION Operator Film" || f.category === "Asian Hate Twin Film");
+        featured.forEach((film) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "film-tile";
+          btn.innerHTML = `
+            <span class="film-cat">${esc(film.category)}</span>
+            <span class="film-title">${esc(film.title)}</span>
+            <span class="film-desc">${esc(film.description)}</span>
+            <span class="film-play">▶ Play Film (${film.duration_sec ? Math.round(film.duration_sec) + "s" : "MP4"})</span>
+          `;
+          btn.addEventListener("click", () => openVideoModal(film));
+          fGrid.appendChild(btn);
+        });
       }
 
-      picks.forEach((card) => {
-        const run = RUN_MAP.get(card.run_id);
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "sign-tile";
-        btn.innerHTML = `
-          <div class="sign-tile-img"><img src="${esc(fromRoot(card.card_path))}" alt="${esc(card.card_id)}" loading="lazy" /></div>
-          <div class="sign-tile-body">
-            <div class="sign-tile-meta"><span>${esc(run ? run.short_label : card.run_id)}</span><span>${esc(card.card_id)}</span></div>
-            <div class="sign-tile-text">${esc(card.paleography.verbatim_text || card.paleography.english_translation)}</div>
-          </div>
-        `;
-        btn.addEventListener("click", () => openCardModal(card, "card"));
-        strip.appendChild(btn);
+      btnScopeAll.addEventListener("click", () => {
+        activeScope = "all";
+        renderHub();
+      });
+      btnScopeAh.addEventListener("click", () => {
+        activeScope = "asian_hate";
+        renderHub();
       });
 
-      // 2. Render All 6 Protest Corridor Cards
-      const cGrid = document.getElementById("corridor-grid");
-      DATA.runs.forEach((run) => {
-        const c = run.conservation;
-        const f = run.farocki_seam;
-        const essayFilm = DATA.films.find((fm) => fm.run_id === run.run_id && fm.category === "Protest Essay Film");
-        const scionUrl = PER_RUN_SCION_LINK[run.run_id] || `scion_observatory/index.html?run=${encodeURIComponent(run.run_id)}`;
-
-        const card = document.createElement("article");
-        card.className = "corridor-card";
-        card.innerHTML = `
-          <div class="cc-top">
-            <span class="cc-date">${esc(run.exact_date)}</span>
-            <span class="cc-cons">${c.surviving_verified_signs}+${c.tombstone_lacunae_total}==${c.canonical_ingest_total}</span>
-          </div>
-          <h3 class="cc-title">${esc(run.short_label)}</h3>
-          <div class="cc-route">${esc(run.route)}</div>
-          <div class="cc-metrics">
-            <span class="cc-chip ghost">Ghost Erasure: ${f.ghost_ratio_pct}%</span>
-            <span class="cc-chip">${f.confirmed_pairs} SIFT Pairs</span>
-          </div>
-          <div class="cc-actions">
-            <a class="cc-btn primary" href="scion_observatory/index.html?run=${encodeURIComponent(run.run_id)}">Open in Observatory →</a>
-            <a class="cc-btn" href="${esc(scionUrl)}">Per-Run SCIONs</a>
-            ${
-              essayFilm
-                ? `<button class="cc-btn video" type="button" data-film="${esc(essayFilm.id)}">▶ Essay Cut</button>`
-                : `<a class="cc-btn video" href="scion_observatory/index.html#cinema">▶ Cinema</a>`
-            }
-          </div>
-        `;
-        const vBtn = card.querySelector("button[data-film]");
-        if (vBtn && essayFilm) {
-          vBtn.addEventListener("click", () => openVideoModal(essayFilm));
-        }
-        cGrid.appendChild(card);
-      });
-
-      // 3. Render 9 SCION Lenses Quick-Access
-      const lGrid = document.getElementById("lens-grid");
-      LENSES.forEach((l) => {
-        const a = document.createElement("a");
-        a.className = "lens-card";
-        a.href = `scion_observatory/index.html?lens=${encodeURIComponent(l.id)}`;
-        a.innerHTML = `
-          <span class="lens-num">${esc(l.n)}</span>
-          <div>
-            <div class="lens-card-title">${esc(l.title)}</div>
-            <div class="lens-card-desc">${esc(l.desc)}</div>
-          </div>
-        `;
-        lGrid.appendChild(a);
-      });
-
-      // 4. Render Featured SCION Operator Films
-      const fGrid = document.getElementById("film-grid");
-      const featured = DATA.films.filter((f) => f.category === "SCION Operator Film").slice(0, 5);
-      featured.forEach((film) => {
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "film-tile";
-        btn.innerHTML = `
-          <span class="film-cat">${esc(film.category)}</span>
-          <span class="film-title">${esc(film.title)}</span>
-          <span class="film-desc">${esc(film.description)}</span>
-          <span class="film-play">▶ Play Film (${film.duration_sec ? Math.round(film.duration_sec) + "s" : "MP4"})</span>
-        `;
-        btn.addEventListener("click", () => openVideoModal(film));
-        fGrid.appendChild(btn);
-      });
+      renderHub();
     })();
   </script>
 </body>

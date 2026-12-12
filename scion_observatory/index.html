@@ -3,20 +3,20 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>山海 SCION Observatory — What Held Up Counter-Archive</title>
+  <title>山海 SCION Observatory — 15 Interactive Lenses · What Held Up Counter-Archive</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='3' fill='%23B22222'/%3E%3Ctext x='16' y='21' text-anchor='middle' fill='%23F4F1EA' font-family='serif' font-size='14' font-weight='700'%3E%E5%B1%B1%E6%B5%B7%3C/text%3E%3C/svg%3E" />
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
   <div id="app" class="observatory-shell">
-    <!-- TOP BAR (52px) -->
+    <!-- TOP BAR -->
     <header class="topbar" role="banner">
       <div class="brand">
         <a class="home-link" href="../index.html" title="Back to What Held Up Landing Hub">← Home</a>
         <span class="brand-seal" aria-hidden="true">山海</span>
         <div class="brand-titles">
           <span class="brand-name">SCION OBSERVATORY</span>
-          <span class="brand-sub">WHAT HELD UP · COUNTER-ARCHIVE</span>
+          <span class="brand-sub">15 INTERACTIVE LENSES · COUNTER-ARCHIVE</span>
         </div>
       </div>
 
@@ -49,14 +49,24 @@
       </div>
     </header>
 
-    <!-- DEDICATED CORRIDOR / EPOCH BAR (34px — fits 6+ corridors cleanly) -->
-    <nav class="corridor-bar" aria-label="Protest Corridor Selector">
-      <span class="corridor-bar-label">CORRIDORS</span>
+    <!-- DUAL SCOPE + CORRIDOR BAR -->
+    <nav class="corridor-bar" aria-label="Scope and Protest Corridor Selector">
+      <div class="scope-toggle" role="group" aria-label="Archive Scope Mode">
+        <button id="btn-scope-all" class="scope-seg active" data-scope="all" type="button" aria-pressed="true">
+          <span>ALL PROTESTS</span>
+          <span class="scope-count" id="scope-count-all">6 · 906</span>
+        </button>
+        <button id="btn-scope-asian-hate" class="scope-seg" data-scope="asian_hate" type="button" aria-pressed="false">
+          <span>ASIAN HATE ONLY</span>
+          <span class="scope-count" id="scope-count-ah">2021+2026 · 320</span>
+        </button>
+      </div>
+      <div class="corridor-divider" aria-hidden="true"></div>
       <div class="corridor-pills" id="corridor-pills"></div>
     </nav>
 
-    <!-- MOBILE HORIZONTAL LENS STRIP (replaces left rail on <=900px) -->
-    <nav class="mobile-lens-strip" id="mobile-lens-strip" aria-label="SCION Lenses">
+    <!-- MOBILE HORIZONTAL LENS STRIP (ALL 15 SCION LENSES + CINEMA) -->
+    <nav class="mobile-lens-strip" id="mobile-lens-strip" aria-label="All 15 SCION Lenses">
       <button class="m-lens-pill active" data-lens="stele" type="button">Stele Matrix</button>
       <button class="m-lens-pill" data-lens="strata" type="button">Strata Fault</button>
       <button class="m-lens-pill" data-lens="luopan" type="button">Luopan 64</button>
@@ -66,15 +76,21 @@
       <button class="m-lens-pill" data-lens="multiplane" type="button">Multiplane</button>
       <button class="m-lens-pill" data-lens="zone" type="button">Zone L*</button>
       <button class="m-lens-pill" data-lens="hilbert" type="button">Hilbert Taihu</button>
+      <button class="m-lens-pill m-lens-new" data-lens="polar_chord" type="button">Polar Chord</button>
+      <button class="m-lens-pill m-lens-new" data-lens="adjacency_mirror" type="button">Adjacency Mirror</button>
+      <button class="m-lens-pill m-lens-new" data-lens="jingluo_meridian" type="button">Jingluo Meridian</button>
+      <button class="m-lens-pill m-lens-new" data-lens="ortho_contour" type="button">Ortho Contour</button>
+      <button class="m-lens-pill m-lens-new" data-lens="shanmian_fan" type="button">Shanmian Fan</button>
+      <button class="m-lens-pill m-lens-new" data-lens="weiqi_liberty" type="button">Weiqi Liberty</button>
       <button class="m-lens-pill" data-lens="cinema" type="button">▶ Cinema</button>
     </nav>
 
     <!-- MAIN 3-ZONE WORKSPACE -->
     <div class="workspace">
-      <!-- LEFT RAIL (224px) -->
-      <aside class="left-rail" aria-label="SCION Analytical Lenses">
+      <!-- LEFT RAIL (232px) -->
+      <aside class="left-rail" aria-label="All 15 SCION Analytical Lenses">
         <div class="rail-section">
-          <div class="rail-heading">TIER 1 · EPIGRAPHIC</div>
+          <div class="rail-heading">TIER 1 · EPIGRAPHIC (4)</div>
           <button class="lens-btn" data-lens="mnemosyne" type="button">
             <kbd>1</kbd>
             <div class="lens-meta">
@@ -106,7 +122,7 @@
         </div>
 
         <div class="rail-section">
-          <div class="rail-heading">TIER 2 · COMPARATIVE</div>
+          <div class="rail-heading">TIER 2 · COMPARATIVE (5)</div>
           <button class="lens-btn" data-lens="strata" type="button">
             <kbd>5</kbd>
             <div class="lens-meta">
@@ -145,6 +161,52 @@
         </div>
 
         <div class="rail-section">
+          <div class="rail-heading">TIER 3 · TOPOLOGICAL (6)</div>
+          <button class="lens-btn" data-lens="polar_chord" type="button">
+            <kbd>Q</kbd>
+            <div class="lens-meta">
+              <span class="lens-name">Polar Chord Astrolabe</span>
+              <span class="lens-desc">Corridor × theme Bezier chords</span>
+            </div>
+          </button>
+          <button class="lens-btn" data-lens="adjacency_mirror" type="button">
+            <kbd>W</kbd>
+            <div class="lens-meta">
+              <span class="lens-name">Adjacency Mirror</span>
+              <span class="lens-desc">Bilateral co-occurrence matrix</span>
+            </div>
+          </button>
+          <button class="lens-btn" data-lens="jingluo_meridian" type="button">
+            <kbd>E</kbd>
+            <div class="lens-meta">
+              <span class="lens-name">Jingluo Meridian</span>
+              <span class="lens-desc">Victim-name acupoint circulation</span>
+            </div>
+          </button>
+          <button class="lens-btn" data-lens="ortho_contour" type="button">
+            <kbd>A</kbd>
+            <div class="lens-meta">
+              <span class="lens-name">Ortho Contour Map</span>
+              <span class="lens-desc">Spine × Zone L* elevation isolines</span>
+            </div>
+          </button>
+          <button class="lens-btn" data-lens="shanmian_fan" type="button">
+            <kbd>S</kbd>
+            <div class="lens-meta">
+              <span class="lens-name">Shanmian Folding Fan</span>
+              <span class="lens-desc">140° annular ribs &amp; torn fissures</span>
+            </div>
+          </button>
+          <button class="lens-btn" data-lens="weiqi_liberty" type="button">
+            <kbd>D</kbd>
+            <div class="lens-meta">
+              <span class="lens-name">Weiqi Liberty Board</span>
+              <span class="lens-desc">19×19 Go stones &amp; encirclement</span>
+            </div>
+          </button>
+        </div>
+
+        <div class="rail-section">
           <div class="rail-heading">CINEMA ARCHIVE</div>
           <button class="lens-btn" data-lens="cinema" type="button">
             <kbd>0</kbd>
@@ -168,11 +230,20 @@
       <main class="center-col" role="main">
         <!-- DISMISSIBLE 1-LINE ONBOARDING HINT -->
         <div class="onboarding-hint" id="onboarding-hint" role="note">
-          <span>Tap any sign or seal to inspect · Toggle <strong>Filter</strong> to reveal broadcast erasure · Switch corridors &amp; lenses to compare</span>
+          <span>Tap any sign or seal to inspect · Drag to pan, pinch to zoom · Toggle <strong>Filter</strong> for broadcast erasure</span>
           <button id="btn-dismiss-hint" class="hint-close" type="button" aria-label="Dismiss hint">×</button>
         </div>
 
-        <!-- GLOBAL FAROCKI SEAM BAR (44px) -->
+        <!-- MOBILE STAGE HEADER: Diagram | Card Wall + Live Conservation Pill -->
+        <div class="mobile-stage-header" id="mobile-stage-header">
+          <div class="stage-mode-toggle" role="group" aria-label="View Mode">
+            <button id="btn-mode-diagram" class="mode-seg active" data-mode="diagram" type="button" aria-pressed="true">Diagram</button>
+            <button id="btn-mode-cardwall" class="mode-seg" data-mode="cardwall" type="button" aria-pressed="false">Card Wall</button>
+          </div>
+          <span class="mobile-cons-pill" id="mobile-cons-pill">458+448==906</span>
+        </div>
+
+        <!-- GLOBAL FAROCKI SEAM BAR -->
         <div class="seam-bar" id="seam-bar" role="region" aria-label="Search, Faceted Filters, and Bridge Spine Scrubber">
           <div class="search-wrap">
             <span class="search-icon" aria-hidden="true">/</span>
@@ -220,14 +291,20 @@
             <button id="btn-zoom-out" type="button" title="Zoom Out (-)">−</button>
             <span id="zoom-readout">100%</span>
             <button id="btn-zoom-in" type="button" title="Zoom In (+)">+</button>
-            <button id="btn-zoom-reset" type="button" title="Reset View (H)">Reset</button>
+            <button id="btn-zoom-reset" type="button" title="Reset View (H)">Fit</button>
           </div>
 
           <!-- Hover Tooltip -->
           <div id="stage-tooltip" class="stage-tooltip hidden" role="tooltip"></div>
         </section>
 
-        <!-- CINEMA SCREENING ROOM (10th View) -->
+        <!-- MOBILE / VISUAL CARD WALL STAGE -->
+        <section id="card-wall-stage" class="card-wall-stage hidden" role="tabpanel" aria-label="Visual SignCard Wall">
+          <div class="card-wall-meta" id="card-wall-meta">Showing 0 SignCards</div>
+          <div class="card-wall-grid" id="card-wall-grid"></div>
+        </section>
+
+        <!-- CINEMA SCREENING ROOM -->
         <section id="cinema-stage" class="cinema-stage hidden" role="tabpanel" aria-label="Cinema Screening Room">
           <div class="cinema-main">
             <div class="cinema-player-frame">
@@ -243,7 +320,7 @@
             </div>
           </div>
           <aside class="cinema-playlist" aria-label="Film chapters">
-            <div class="playlist-header">SCREENING REELS &amp; ESSAY CUTS</div>
+            <div class="playlist-header" id="cinema-playlist-header">SCREENING REELS &amp; ESSAY CUTS</div>
             <div id="cinema-list" class="cinema-list"></div>
           </aside>
         </section>
@@ -263,12 +340,11 @@
     <footer class="status-footer" role="contentinfo">
       <div class="footer-left" id="footer-telemetry">Initializing SCION Observatory…</div>
       <div class="footer-right">
-        <span><kbd>1</kbd>–<kbd>9</kbd> Lenses</span>
+        <span><kbd>1</kbd>–<kbd>9</kbd> <kbd>Q</kbd><kbd>W</kbd><kbd>E</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> 15 Lenses</span>
         <span><kbd>0</kbd> Cinema</span>
-        <span><kbd>F</kbd> Broadcast Filter</span>
+        <span><kbd>F</kbd> Filter</span>
         <span><kbd>T</kbd> Xuan/Stone</span>
         <span><kbd>/</kbd> Search</span>
-        <span><kbd>R</kbd> Rubbing</span>
         <span><kbd>Esc</kbd> Close</span>
       </div>
     </footer>
@@ -276,6 +352,7 @@
 
   <!-- Zero-CORS Observatory Data Bundle -->
   <script src="./data/observatory_bundle.js"></script>
+  <script src="./lenses_tier3.js"></script>
   <script src="./app.js"></script>
 </body>
 </html>

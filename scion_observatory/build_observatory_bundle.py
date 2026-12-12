@@ -103,12 +103,60 @@ CANONICAL_RUN_SPECS = [
     },
 ]
 
+ASIAN_HATE_RUN_IDS = {"apr_2021_stop_asian_hate", "dec_2026_jacky_cai"}
+
 CANONICAL_FILMS = [
+    {
+        "id": "asian_hate_twin",
+        "title": "Asian Hate Bridge Twin · 2021 #StopAsianHate ↔ 2026 Jacky Liang",
+        "category": "Asian Hate Twin Film",
+        "run_id": "ASIAN_HATE",
+        "scope": "asian_hate",
+        "rel_path": "mountains_and_sea_build/films/op_series/asian_hate_2021_2026_twin_film.mp4",
+        "description": "Same Brooklyn Bridge wooden promenade 5.7 years apart: reverse-direction comparative essay.",
+    },
+    {
+        "id": "op01_manifold",
+        "title": "SCION OP-01 · Ten-Thousand-Li Manifold",
+        "category": "SCION Operator Film",
+        "run_id": "ALL",
+        "scope": "all",
+        "rel_path": "mountains_and_sea_build/films/op_series/op01_ten_thousand_li_manifold.mp4",
+        "description": "Continuous orthographic relief where protest sign density carves Northern Song mountain ridges.",
+    },
+    {
+        "id": "op02_longmai",
+        "title": "SCION OP-02 · Longmai Cleavage Strata",
+        "category": "SCION Operator Film",
+        "run_id": "ALL",
+        "scope": "all",
+        "rel_path": "mountains_and_sea_build/films/op_series/op02_longmai_cleavage_strata.mp4",
+        "description": "Geological dragon-vein strata cleavage across 6 NYC protest corridors.",
+    },
+    {
+        "id": "op03_watershed",
+        "title": "SCION OP-03 · Causal Watershed Flux",
+        "category": "SCION Operator Film",
+        "run_id": "ALL",
+        "scope": "all",
+        "rel_path": "mountains_and_sea_build/films/op_series/op03_causal_watershed_flux.mp4",
+        "description": "Monotonic slogan watershed rivers separating broadcast survivors from ghost signs.",
+    },
+    {
+        "id": "op04_helical",
+        "title": "SCION OP-04 · Helical Scroll Torsion",
+        "category": "SCION Operator Film",
+        "run_id": "ALL",
+        "scope": "all",
+        "rel_path": "mountains_and_sea_build/films/op_series/op04_helical_scroll_torsion.mp4",
+        "description": "Helical handscroll torsion unrolling the Brooklyn Bridge spine from Cadman Plaza to Foley Square.",
+    },
     {
         "id": "op05_liubai",
         "title": "SCION OP-05 · Liubai Lacuna Sanctuary",
         "category": "SCION Operator Film",
         "run_id": "dec_2026_jacky_cai",
+        "scope": "asian_hate",
         "rel_path": "mountains_and_sea_build/films/tier1/op05_liubai_lacuna_sanctuary.mp4",
         "description": "Counter-archival tombstone geometry and negative-space dramaturgy.",
     },
@@ -117,6 +165,7 @@ CANONICAL_FILMS = [
         "title": "SCION OP-06 · San Yuan Epoch Cadence",
         "category": "SCION Operator Film",
         "run_id": "ALL",
+        "scope": "all",
         "rel_path": "mountains_and_sea_build/films/tier1/op06_san_yuan_epoch_cadence.mp4",
         "description": "Continuous oblique handscroll cadence across Three Distances.",
     },
@@ -125,14 +174,34 @@ CANONICAL_FILMS = [
         "title": "SCION OP-07 · Gaoyuan Escarpment Mass",
         "category": "SCION Operator Film",
         "run_id": "dec_2026_jacky_cai",
+        "scope": "asian_hate",
         "rel_path": "mountains_and_sea_build/films/tier1/op07_gaoyuan_escarpment_mass.mp4",
         "description": "Northern Song vertical monolith escarpment and human-scale traversal.",
     },
     {
+        "id": "op08_pingyuan",
+        "title": "SCION OP-08 · Pingyuan Estuary Dispersal",
+        "category": "SCION Operator Film",
+        "run_id": "ALL",
+        "scope": "all",
+        "rel_path": "mountains_and_sea_build/films/op_series/op08_pingyuan_estuary_dispersal.mp4",
+        "description": "Receding planar marshes and cross-corridor slogan echoes along the East River.",
+    },
+    {
+        "id": "op09_morton",
+        "title": "SCION OP-09 · Morton Octree Excavation",
+        "category": "SCION Operator Film",
+        "run_id": "ALL",
+        "scope": "all",
+        "rel_path": "mountains_and_sea_build/films/op_series/op09_morton_octree_excavation.mp4",
+        "description": "Space-filling Morton octree excavation of epigraphic tombstones and Farocki broadcast erasures.",
+    },
+    {
         "id": "shenyuan_film",
-        "title": "Mountains & Sea · Shenyuan Film",
+        "title": "SCION OP-10 · Mountains & Sea Shenyuan Film",
         "category": "SCION Operator Film",
         "run_id": "dec_2026_jacky_cai",
+        "scope": "asian_hate",
         "rel_path": "archive/cuts/mountains_and_sea_shenyuan_film.mp4",
         "description": "Deep-distance counter-forensic montage.",
     },
@@ -141,6 +210,7 @@ CANONICAL_FILMS = [
         "title": "SCION Tier-2 Showcase (5 Vector Engines)",
         "category": "SCION Operator Film",
         "run_id": "ALL",
+        "scope": "all",
         "rel_path": "mountains_and_sea_build/tier2_suite/tier2_scion_showcase_film.mp4",
         "description": "Multiplane, Zone, Hilbert, Strata, and Alluvial vector reel.",
     },
@@ -149,6 +219,7 @@ CANONICAL_FILMS = [
         "title": "What Held Up · Dec 2026 Jacky Liang Essay Cut",
         "category": "Protest Essay Film",
         "run_id": "dec_2026_jacky_cai",
+        "scope": "asian_hate",
         "rel_path": "archive/cuts/what_held_up_essay_film.mp4",
         "description": "Synchronized street-walk audio + operational SignCard masks.",
     },
@@ -157,6 +228,7 @@ CANONICAL_FILMS = [
         "title": "Apr 4, 2021 #StopAsianHate Reverse Bridge Essay Cut",
         "category": "Protest Essay Film",
         "run_id": "apr_2021_stop_asian_hate",
+        "scope": "asian_hate",
         "rel_path": "runs/2021_0404_brooklyn_bridge/essay_cut_2021.mp4",
         "description": "Reverse-direction Brooklyn Bridge corridor essay assembly.",
     },
@@ -165,6 +237,7 @@ CANONICAL_FILMS = [
         "title": "Jan 2026 Foley Square Anti-ICE Essay Cut",
         "category": "Protest Essay Film",
         "run_id": "jan_2026_foley_ice",
+        "scope": "all",
         "rel_path": "runs/2026_01_foley_square_ice/essay_cut_ice_2026.mp4",
         "description": "Foley Square anti-ICE demonstration counter-archive cut.",
     },
@@ -173,6 +246,7 @@ CANONICAL_FILMS = [
         "title": "Jun 2020 Brooklyn Bridge George Floyd Essay Cut",
         "category": "Protest Essay Film",
         "run_id": "jun_2020_floyd_bb",
+        "scope": "all",
         "rel_path": "runs/2020_06_brooklyn_bridge_floyd/essay_cut_floyd_2020.mp4",
         "description": "June 2020 Brooklyn Bridge George Floyd counter-archive essay cut.",
     },
@@ -181,6 +255,7 @@ CANONICAL_FILMS = [
         "title": "Oct 2023 Brooklyn Bridge Gaza Ceasefire Essay Cut",
         "category": "Protest Essay Film",
         "run_id": "oct_2023_gaza_bb",
+        "scope": "all",
         "rel_path": "runs/2023_brooklyn_bridge_gaza/essay_cut.mp4",
         "description": "Nocturnal kinetic stringer & broadcast Gaza Ceasefire march essay cut.",
     },
@@ -189,6 +264,7 @@ CANONICAL_FILMS = [
         "title": "Jan 5, 2020 'No Hate, No Fear' Solidarity Essay Cut",
         "category": "Protest Essay Film",
         "run_id": "oct_2023_antihate_bb",
+        "scope": "all",
         "rel_path": "runs/2023_brooklyn_bridge_antihate/essay_cut.mp4",
         "description": "Broadcast-only & AP Wire Jewish solidarity march counter-archive cut.",
     },
@@ -556,7 +632,7 @@ def build_bundle() -> Dict[str, Any]:
     # Sort runs chronologically
     runs_out.sort(key=lambda r: (r["epoch_year"], r["exact_date"], r["run_id"]))
 
-    # Discover films (canonical + auto-discovered essay cuts)
+    # Discover films (canonical + auto-discovered op_series & essay cuts)
     films_out: List[Dict[str, Any]] = []
     seen_films: set[Path] = set()
 
@@ -570,11 +646,49 @@ def build_bundle() -> Dict[str, Any]:
                 "title": fspec["title"],
                 "category": fspec["category"],
                 "run_id": fspec["run_id"],
+                "scope": fspec.get("scope") or ("asian_hate" if fspec["run_id"] in ASIAN_HATE_RUN_IDS else "all"),
                 "src": rel_src,
                 "description": fspec["description"],
                 "duration_sec": probe_video_duration(fp),
                 "size_mb": round(fp.stat().st_size / (1024 * 1024), 2),
             })
+
+    # Auto-discover any extra mountains_and_sea_build/films/op_series/*.mp4
+    op_series_dir = REPO_ROOT / "mountains_and_sea_build" / "films" / "op_series"
+    if op_series_dir.exists():
+        for fp in sorted(op_series_dir.glob("*.mp4")):
+            rfp = fp.resolve()
+            if rfp not in seen_films and rfp.is_file():
+                seen_films.add(rfp)
+                rel_src = os.path.relpath(rfp, OBSERVATORY_DIR.resolve()).replace(os.sep, "/")
+                stem = fp.stem
+                is_ah = "asian_hate" in stem.lower() or "jacky" in stem.lower()
+                m_op = re.match(r"op(\d+)", stem.lower())
+                if is_ah:
+                    title = "Asian Hate Bridge Twin · 2021 #StopAsianHate ↔ 2026 Jacky Liang"
+                    cat = "Asian Hate Twin Film"
+                    desc = "Same Brooklyn Bridge wooden promenade 5.7 years apart: reverse-direction comparative essay."
+                elif m_op:
+                    op_num = m_op.group(1)
+                    pretty = stem[m_op.end():].replace("_", " ").strip().title()
+                    title = f"SCION OP-{op_num} · {pretty}" if pretty else f"SCION OP-{op_num}"
+                    cat = "SCION Operator Film"
+                    desc = f"Animated SCION Operator Film ({stem})."
+                else:
+                    title = stem.replace("_", " ").title()
+                    cat = "SCION Operator Film"
+                    desc = f"SCION counter-archive film ({stem})."
+                films_out.append({
+                    "id": stem,
+                    "title": title,
+                    "category": cat,
+                    "run_id": "ASIAN_HATE" if is_ah else "ALL",
+                    "scope": "asian_hate" if is_ah else "all",
+                    "src": rel_src,
+                    "description": desc,
+                    "duration_sec": probe_video_duration(rfp),
+                    "size_mb": round(rfp.stat().st_size / (1024 * 1024), 2),
+                })
 
     # Auto-discover additional runs/*/essay_cut*.mp4 or runs/*/*.mp4
     runs_dir = REPO_ROOT / "runs"
@@ -596,6 +710,7 @@ def build_bundle() -> Dict[str, Any]:
                     "title": f"{folder.replace('_', ' ').title()} · Essay Cut",
                     "category": "Protest Essay Film",
                     "run_id": matched_run_id,
+                    "scope": "asian_hate" if matched_run_id in ASIAN_HATE_RUN_IDS else "all",
                     "src": rel_src,
                     "description": f"Counter-archive protest essay film for {folder}.",
                     "duration_sec": probe_video_duration(rfp),
@@ -613,9 +728,21 @@ def build_bundle() -> Dict[str, Any]:
     g_bcast = sum(1 for c in cards_out if c["survived_to_broadcast_or_thumbnail"])
     g_ghost_pct = round(100.0 * g_ghosts / g_surv, 1) if g_surv else 0.0
 
+    # Asian Hate Only (2021 + 2026 Bridge Twin) conservation
+    ah_runs = [r for r in runs_out if r["run_id"] in ASIAN_HATE_RUN_IDS]
+    ah_cards = [c for c in cards_out if c["run_id"] in ASIAN_HATE_RUN_IDS]
+    ah_surv = sum(r["conservation"]["surviving_verified_signs"] for r in ah_runs)
+    ah_tomb = sum(r["conservation"]["tombstone_lacunae_total"] for r in ah_runs)
+    ah_total = sum(r["conservation"]["canonical_ingest_total"] for r in ah_runs)
+    assert ah_surv + ah_tomb == ah_total, f"Asian Hate conservation failure: {ah_surv} + {ah_tomb} != {ah_total}"
+    ah_ghosts = sum(1 for c in ah_cards if c["is_ghost_sign"])
+    ah_bcast = sum(1 for c in ah_cards if c["survived_to_broadcast_or_thumbnail"])
+    ah_ghost_pct = round(100.0 * ah_ghosts / ah_surv, 1) if ah_surv else 0.0
+
     bundle = {
-        "schema_version": "SCION-OBSERVATORY-BUNDLE-1.0",
+        "schema_version": "SCION-OBSERVATORY-BUNDLE-2.0",
         "generated_at": datetime.now(timezone.utc).isoformat(),
+        "asian_hate_run_ids": sorted(ASIAN_HATE_RUN_IDS),
         "global_conservation": {
             "runs_loaded": len(runs_out),
             "canonical_ingest_total": g_total,
@@ -625,6 +752,16 @@ def build_bundle() -> Dict[str, Any]:
             "ghost_signs_total": g_ghosts,
             "broadcast_survivors_total": g_bcast,
             "overall_ghost_ratio_pct": g_ghost_pct,
+        },
+        "asian_hate_conservation": {
+            "runs_loaded": len(ah_runs),
+            "canonical_ingest_total": ah_total,
+            "surviving_verified_signs": ah_surv,
+            "tombstone_lacunae_total": ah_tomb,
+            "conservation_identity_holds": True,
+            "ghost_signs_total": ah_ghosts,
+            "broadcast_survivors_total": ah_bcast,
+            "overall_ghost_ratio_pct": ah_ghost_pct,
         },
         "route_landmarks": ROUTE_LANDMARKS,
         "tombstone_legend": TOMBSTONE_LEGEND,
