@@ -1,0 +1,315 @@
+{
+  "schema_version": "SCION-OBSERVATORY-BUNDLE-1.0",
+  "generated_at": "2026-12-12T00:59:15.652000+00:00",
+  "global_conservation": {
+    "runs_loaded": 6,
+    "canonical_ingest_total": 906,
+    "surviving_verified_signs": 458,
+    "tombstone_lacunae_total": 448,
+    "conservation_identity_holds": true,
+    "ghost_signs_total": 296,
+    "broadcast_survivors_total": 162,
+    "overall_ghost_ratio_pct": 64.6
+  },
+  "runs": [
+    {
+      "run_id": "oct_2023_antihate_bb",
+      "short_label": "2020 Jan Anti-Hate",
+      "title": "Jan 5, 2020 Brooklyn Bridge 'No Hate, No Fear' Anti-Hate & Jewish Solidarity March",
+      "exact_date": "2020-01-05",
+      "epoch_year": 2020,
+      "route": "Foley Square (s=0.0) -> Brooklyn Bridge Promenade -> Cadman Plaza (s=1.0)",
+      "is_bridge_corridor": true,
+      "anchor_video_id": "Pzu6E1ju4FE",
+      "anchor_duration_sec": 195,
+      "peak_broadcast_views": 2060,
+      "conservation": {
+        "canonical_ingest_total": 124,
+        "surviving_verified_signs": 44,
+        "tombstone_lacunae_total": 80,
+        "conservation_identity_holds": true,
+        "tombstone_breakdown": {
+          "CIVIL_CONTRACT_BIOMETRIC_QUARANTINE": 8,
+          "BROADCAST_CHYRON_FRAMING_OVERLAY": 35,
+          "CIVIC_INFRASTRUCTURE_NON_PROTEST_SIGN": 6,
+          "PURE_FLAG_WITHOUT_TEXT": 6,
+          "OCCLUDED_OR_MOTION_BLUR_TOMBSTONE": 25
+        }
+      },
+      "farocki_seam": {
+        "ghost_signs": 9,
+        "broadcast_survivors": 35,
+        "ghost_ratio_pct": 0.0,
+        "confirmed_pairs": 10
+      }
+    },
+    {
+      "run_id": "jun_2020_floyd_bb",
+      "short_label": "2020 Floyd",
+      "title": "June 2020 George Floyd Brooklyn Bridge Crossings",
+      "exact_date": "2020-06-21",
+      "epoch_year": 2020,
+      "route": "Brooklyn / Cadman Plaza (s=0.0) -> Brooklyn Bridge Promenade -> City Hall / Foley Square (s=1.0)",
+      "is_bridge_corridor": true,
+      "anchor_video_id": "8y9osVz-_QI",
+      "anchor_duration_sec": 2329,
+      "peak_broadcast_views": 39398,
+      "conservation": {
+        "canonical_ingest_total": 174,
+        "surviving_verified_signs": 56,
+        "tombstone_lacunae_total": 118,
+        "conservation_identity_holds": true,
+        "tombstone_breakdown": {
+          "CIVIL_CONTRACT_BIOMETRIC_QUARANTINE": 2,
+          "BROADCAST_CHYRON_FRAMING_OVERLAY": 45,
+          "CIVIC_INFRASTRUCTURE_NON_PROTEST_SIGN": 39,
+          "PURE_FLAG_WITHOUT_TEXT": 4,
+          "OCCLUDED_OR_MOTION_BLUR_TOMBSTONE": 28
+        }
+      },
+      "farocki_seam": {
+        "ghost_signs": 44,
+        "broadcast_survivors": 12,
+        "ghost_ratio_pct": 94.3,
+        "confirmed_pairs": 8
+      }
+    },
+    {
+      "run_id": "apr_2021_stop_asian_hate",
+      "short_label": "2021 #StopAsianHate",
+      "title": "April 4, 2021 Reverse Brooklyn Bridge #StopAsianHate March",
+      "exact_date": "2021-04-04",
+      "epoch_year": 2021,
+      "route": "Foley Square (s=1.0) -> Brooklyn Bridge Promenade -> Cadman Plaza (s=0.0)",
+      "is_bridge_corridor": true,
+      "anchor_video_id": "Jlr18H-ktR8",
+      "anchor_duration_sec": 2657,
+      "peak_broadcast_views": 2577,
+      "conservation": {
+        "canonical_ingest_total": 146,
+        "surviving_verified_signs": 101,
+        "tombstone_lacunae_total": 45,
+        "conservation_identity_holds": true,
+        "tombstone_breakdown": {
+          "CIVIL_CONTRACT_BIOMETRIC_QUARANTINE": 3,
+          "BROADCAST_CHYRON_FRAMING_OVERLAY": 9,
+          "CIVIC_INFRASTRUCTURE_NON_PROTEST_SIGN": 2,
+          "PURE_FLAG_WITHOUT_TEXT": 11,
+          "OCCLUDED_OR_MOTION_BLUR_TOMBSTONE": 20
+        }
+      },
+      "farocki_seam": {
+        "ghost_signs": 88,
+        "broadcast_survivors": 13,
+        "ghost_ratio_pct": 98.1,
+        "confirmed_pairs": 10
+      }
+    },
+    {
+      "run_id": "oct_2023_gaza_bb",
+      "short_label": "2023 Gaza",
+      "title": "Oct–Dec 2023 Brooklyn Bridge Gaza Ceasefire March",
+      "exact_date": "2023-10-28",
+      "epoch_year": 2023,
+      "route": "Brooklyn / Barclays -> Brooklyn Bridge Promenade (s=0.0->1.0) -> Foley Square / City Hall",
+      "is_bridge_corridor": true,
+      "anchor_video_id": "qC8WDjOnIfo",
+      "anchor_duration_sec": 448,
+      "peak_broadcast_views": 126368,
+      "conservation": {
+        "canonical_ingest_total": 120,
+        "surviving_verified_signs": 31,
+        "tombstone_lacunae_total": 89,
+        "conservation_identity_holds": true,
+        "tombstone_breakdown": {
+          "CIVIL_CONTRACT_BIOMETRIC_QUARANTINE": 8,
+          "BROADCAST_CHYRON_FRAMING_OVERLAY": 35,
+          "CIVIC_INFRASTRUCTURE_NON_PROTEST_SIGN": 9,
+          "PURE_FLAG_WITHOUT_TEXT": 16,
+          "OCCLUDED_OR_MOTION_BLUR_TOMBSTONE": 21
+        }
+      },
+      "farocki_seam": {
+        "ghost_signs": 4,
+        "broadcast_survivors": 27,
+        "ghost_ratio_pct": 66.7,
+        "confirmed_pairs": 2
+      }
+    },
+    {
+      "run_id": "jan_2026_foley_ice",
+      "short_label": "Jan 2026 ICE",
+      "title": "Foley Square NYC Anti-ICE Rallies for Renee Nicole Good & Alex Pretti",
+      "exact_date": "2026-01-08 / 2026-01-30",
+      "epoch_year": 2026,
+      "route": "Foley Square / Federal Plaza -> Lower Manhattan",
+      "is_bridge_corridor": false,
+      "anchor_video_id": "LHc-RmcH8DQ",
+      "anchor_duration_sec": 0,
+      "peak_broadcast_views": 26448,
+      "conservation": {
+        "canonical_ingest_total": 168,
+        "surviving_verified_signs": 126,
+        "tombstone_lacunae_total": 42,
+        "conservation_identity_holds": true,
+        "tombstone_breakdown": {
+          "CIVIL_CONTRACT_BIOMETRIC_QUARANTINE": 5,
+          "BROADCAST_CHYRON_FRAMING_OVERLAY": 18,
+          "CIVIC_INFRASTRUCTURE_NON_PROTEST_SIGN": 0,
+          "PURE_FLAG_WITHOUT_TEXT": 4,
+          "OCCLUDED_OR_MOTION_BLUR_TOMBSTONE": 15
+        }
+      },
+      "farocki_seam": {
+        "ghost_signs": 82,
+        "broadcast_survivors": 44,
+        "ghost_ratio_pct": 96.7,
+        "confirmed_pairs": 10
+      }
+    },
+    {
+      "run_id": "dec_2026_jacky_cai",
+      "short_label": "Dec 2026 Jacky",
+      "title": "Dec 5, 2026 Brooklyn Bridge March for Jacky Liang",
+      "exact_date": "2026-12-05",
+      "epoch_year": 2026,
+      "route": "Cadman Plaza (s=0.0) -> Brooklyn Bridge -> Foley Sq (s=1.0)",
+      "is_bridge_corridor": true,
+      "anchor_video_id": "6a6u6p6IvEo",
+      "anchor_duration_sec": 1502,
+      "peak_broadcast_views": 5931901,
+      "conservation": {
+        "canonical_ingest_total": 174,
+        "surviving_verified_signs": 100,
+        "tombstone_lacunae_total": 74,
+        "conservation_identity_holds": true,
+        "tombstone_breakdown": {
+          "CIVIL_CONTRACT_BIOMETRIC_QUARANTINE": 1,
+          "BROADCAST_CHYRON_FRAMING_OVERLAY": 23,
+          "CIVIC_INFRASTRUCTURE_NON_PROTEST_SIGN": 9,
+          "PURE_FLAG_WITHOUT_TEXT": 13,
+          "OCCLUDED_OR_MOTION_BLUR_TOMBSTONE": 28
+        }
+      },
+      "farocki_seam": {
+        "ghost_signs": 69,
+        "broadcast_survivors": 31,
+        "ghost_ratio_pct": 69.0,
+        "confirmed_pairs": 10
+      }
+    }
+  ],
+  "pairs_count": 50,
+  "films": [
+    {
+      "id": "op05_liubai",
+      "title": "SCION OP-05 · Liubai Lacuna Sanctuary",
+      "category": "SCION Operator Film",
+      "run_id": "dec_2026_jacky_cai",
+      "src": "../mountains_and_sea_build/films/tier1/op05_liubai_lacuna_sanctuary.mp4",
+      "description": "Counter-archival tombstone geometry and negative-space dramaturgy.",
+      "duration_sec": 16.0,
+      "size_mb": 11.2
+    },
+    {
+      "id": "op06_sanyuan",
+      "title": "SCION OP-06 · San Yuan Epoch Cadence",
+      "category": "SCION Operator Film",
+      "run_id": "ALL",
+      "src": "../mountains_and_sea_build/films/tier1/op06_san_yuan_epoch_cadence.mp4",
+      "description": "Continuous oblique handscroll cadence across Three Distances.",
+      "duration_sec": 18.0,
+      "size_mb": 28.69
+    },
+    {
+      "id": "op07_gaoyuan",
+      "title": "SCION OP-07 · Gaoyuan Escarpment Mass",
+      "category": "SCION Operator Film",
+      "run_id": "dec_2026_jacky_cai",
+      "src": "../mountains_and_sea_build/films/tier1/op07_gaoyuan_escarpment_mass.mp4",
+      "description": "Northern Song vertical monolith escarpment and human-scale traversal.",
+      "duration_sec": 16.0,
+      "size_mb": 9.11
+    },
+    {
+      "id": "shenyuan_film",
+      "title": "Mountains & Sea · Shenyuan Film",
+      "category": "SCION Operator Film",
+      "run_id": "dec_2026_jacky_cai",
+      "src": "../archive/cuts/mountains_and_sea_shenyuan_film.mp4",
+      "description": "Deep-distance counter-forensic montage.",
+      "duration_sec": 52.0,
+      "size_mb": 28.04
+    },
+    {
+      "id": "tier2_showcase",
+      "title": "SCION Tier-2 Showcase (5 Vector Engines)",
+      "category": "SCION Operator Film",
+      "run_id": "ALL",
+      "src": "../mountains_and_sea_build/tier2_suite/tier2_scion_showcase_film.mp4",
+      "description": "Multiplane, Zone, Hilbert, Strata, and Alluvial vector reel.",
+      "duration_sec": 40.0,
+      "size_mb": 3.67
+    },
+    {
+      "id": "essay_dec_2026",
+      "title": "What Held Up · Dec 2026 Jacky Liang Essay Cut",
+      "category": "Protest Essay Film",
+      "run_id": "dec_2026_jacky_cai",
+      "src": "../archive/cuts/what_held_up_essay_film.mp4",
+      "description": "Synchronized street-walk audio + operational SignCard masks.",
+      "duration_sec": 54.83,
+      "size_mb": 2.99
+    },
+    {
+      "id": "essay_apr_2021",
+      "title": "Apr 4, 2021 #StopAsianHate Reverse Bridge Essay Cut",
+      "category": "Protest Essay Film",
+      "run_id": "apr_2021_stop_asian_hate",
+      "src": "../runs/2021_0404_brooklyn_bridge/essay_cut_2021.mp4",
+      "description": "Reverse-direction Brooklyn Bridge corridor essay assembly.",
+      "duration_sec": 34.5,
+      "size_mb": 2.33
+    },
+    {
+      "id": "essay_jan_2026_ice",
+      "title": "Jan 2026 Foley Square Anti-ICE Essay Cut",
+      "category": "Protest Essay Film",
+      "run_id": "jan_2026_foley_ice",
+      "src": "../runs/2026_01_foley_square_ice/essay_cut_ice_2026.mp4",
+      "description": "Foley Square anti-ICE demonstration counter-archive cut.",
+      "duration_sec": 38.0,
+      "size_mb": 3.22
+    },
+    {
+      "id": "essay_jun_2020_floyd",
+      "title": "Jun 2020 Brooklyn Bridge George Floyd Essay Cut",
+      "category": "Protest Essay Film",
+      "run_id": "jun_2020_floyd_bb",
+      "src": "../runs/2020_06_brooklyn_bridge_floyd/essay_cut_floyd_2020.mp4",
+      "description": "June 2020 Brooklyn Bridge George Floyd counter-archive essay cut.",
+      "duration_sec": 36.0,
+      "size_mb": 2.84
+    },
+    {
+      "id": "essay_oct_2023_gaza",
+      "title": "Oct 2023 Brooklyn Bridge Gaza Ceasefire Essay Cut",
+      "category": "Protest Essay Film",
+      "run_id": "oct_2023_gaza_bb",
+      "src": "../runs/2023_brooklyn_bridge_gaza/essay_cut.mp4",
+      "description": "Nocturnal kinetic stringer & broadcast Gaza Ceasefire march essay cut.",
+      "duration_sec": 30.0,
+      "size_mb": 0.64
+    },
+    {
+      "id": "essay_jan_2020_antihate",
+      "title": "Jan 5, 2020 'No Hate, No Fear' Solidarity Essay Cut",
+      "category": "Protest Essay Film",
+      "run_id": "oct_2023_antihate_bb",
+      "src": "../runs/2023_brooklyn_bridge_antihate/essay_cut.mp4",
+      "description": "Broadcast-only & AP Wire Jewish solidarity march counter-archive cut.",
+      "duration_sec": 30.0,
+      "size_mb": 0.69
+    }
+  ]
+}

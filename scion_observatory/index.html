@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>山海 SCION Observatory — What Held Up Counter-Archive</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='3' fill='%23B22222'/%3E%3Ctext x='16' y='21' text-anchor='middle' fill='%23F4F1EA' font-family='serif' font-size='14' font-weight='700'%3E%E5%B1%B1%E6%B5%B7%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div id="app" class="observatory-shell">
+    <!-- TOP BAR (52px) -->
+    <header class="topbar" role="banner">
+      <div class="brand">
+        <span class="brand-seal" aria-hidden="true">山海</span>
+        <div class="brand-titles">
+          <span class="brand-name">SCION OBSERVATORY</span>
+          <span class="brand-sub">WHAT HELD UP · COUNTER-ARCHIVE</span>
+        </div>
+      </div>
+
+      <div class="topbar-right">
+        <div class="conservation-badge" id="conservation-badge" title="Hard 1:1 Epigraphic Conservation Contract">
+          <span class="badge-dot" id="conservation-dot"></span>
+          <span id="conservation-text">CONSERVATION: —</span>
+        </div>
+        <div class="farocki-telemetry-pill hidden" id="farocki-telemetry-pill" aria-live="polite"></div>
+
+        <button id="btn-broadcast-filter" class="action-btn filter-btn" type="button" aria-pressed="false" title="Toggle Farocki Broadcast-Filter Erasure Overlay (F)">
+          <span class="btn-indicator"></span>
+          <span>FILTER</span>
+          <kbd>F</kbd>
+        </button>
+
+        <button id="btn-canvas-tone" class="action-btn" type="button" aria-pressed="false" title="Toggle Xuan Paper / Lithic Stone Surface (T)">
+          <span id="canvas-tone-label">XUAN</span>
+          <kbd>T</kbd>
+        </button>
+
+        <button id="btn-export-svg" class="action-btn export-btn" type="button" title="Export Lossless Native Vector SVG">
+          <span>EXPORT &lt;SVG&gt;</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- DEDICATED CORRIDOR / EPOCH BAR (34px — fits 6+ corridors cleanly) -->
+    <nav class="corridor-bar" aria-label="Protest Corridor Selector">
+      <span class="corridor-bar-label">CORRIDORS</span>
+      <div class="corridor-pills" id="corridor-pills"></div>
+    </nav>
+
+    <!-- MAIN 3-ZONE WORKSPACE -->
+    <div class="workspace">
+      <!-- LEFT RAIL (224px) -->
+      <aside class="left-rail" aria-label="SCION Analytical Lenses">
+        <div class="rail-section">
+          <div class="rail-heading">TIER 1 · EPIGRAPHIC</div>
+          <button class="lens-btn" data-lens="mnemosyne" type="button">
+            <kbd>1</kbd>
+            <div class="lens-meta">
+              <span class="lens-name">Mnemosyne Homography</span>
+              <span class="lens-desc">Cross-camera SIFT pair rays</span>
+            </div>
+          </button>
+          <button class="lens-btn" data-lens="luopan" type="button">
+            <kbd>2</kbd>
+            <div class="lens-meta">
+              <span class="lens-name">Luopan 64-Hexagram</span>
+              <span class="lens-desc">Geomantic 6-bit radial dial</span>
+            </div>
+          </button>
+          <button class="lens-btn active" data-lens="stele" type="button">
+            <kbd>3</kbd>
+            <div class="lens-meta">
+              <span class="lens-name">Stele Erasure Matrix</span>
+              <span class="lens-desc">1:1 rubbing &amp; 5 seal classes</span>
+            </div>
+          </button>
+          <button class="lens-btn" data-lens="bisheng" type="button">
+            <kbd>4</kbd>
+            <div class="lens-meta">
+              <span class="lens-name">Bisheng Galley Proof</span>
+              <span class="lens-desc">Movable-type chase &amp; voids</span>
+            </div>
+          </button>
+        </div>
+
+        <div class="rail-section">
+          <div class="rail-heading">TIER 2 · COMPARATIVE</div>
+          <button class="lens-btn" data-lens="strata" type="button">
+            <kbd>5</kbd>
+            <div class="lens-meta">
+              <span class="lens-name">Strata Fault</span>
+              <span class="lens-desc">Multi-epoch bridge trench</span>
+            </div>
+          </button>
+          <button class="lens-btn" data-lens="alluvial" type="button">
+            <kbd>6</kbd>
+            <div class="lens-meta">
+              <span class="lens-name">Alluvial Flux</span>
+              <span class="lens-desc">Slogan citation rivers</span>
+            </div>
+          </button>
+          <button class="lens-btn" data-lens="multiplane" type="button">
+            <kbd>7</kbd>
+            <div class="lens-meta">
+              <span class="lens-name">Multiplane Platter</span>
+              <span class="lens-desc">7-band 1/Z parallax depth</span>
+            </div>
+          </button>
+          <button class="lens-btn" data-lens="zone" type="button">
+            <kbd>8</kbd>
+            <div class="lens-meta">
+              <span class="lens-name">Zone Densitometry</span>
+              <span class="lens-desc">Zone 0–X CIE L* columns</span>
+            </div>
+          </button>
+          <button class="lens-btn" data-lens="hilbert" type="button">
+            <kbd>9</kbd>
+            <div class="lens-meta">
+              <span class="lens-name">Hilbert Taihu</span>
+              <span class="lens-desc">Space-filling scholar-rock</span>
+            </div>
+          </button>
+        </div>
+
+        <div class="rail-section">
+          <div class="rail-heading">CINEMA ARCHIVE</div>
+          <button class="lens-btn" data-lens="cinema" type="button">
+            <kbd>0</kbd>
+            <div class="lens-meta">
+              <span class="lens-name">Screening Room</span>
+              <span class="lens-desc" id="rail-film-count">Rendered SCION films</span>
+            </div>
+          </button>
+        </div>
+
+        <div class="rail-legend" id="rail-legend">
+          <div class="rail-heading">EPIGRAPHIC KEY</div>
+          <div class="legend-row"><span class="swatch swatch-jade"></span> Broadcast Survivor</div>
+          <div class="legend-row"><span class="swatch swatch-ochre"></span> Handmade Punctum</div>
+          <div class="legend-row"><span class="swatch swatch-cobalt"></span> Bilingual / ZH Script</div>
+          <div class="legend-row"><span class="swatch swatch-cinnabar"></span> Erasure Seal / SIFT Ray</div>
+        </div>
+      </aside>
+
+      <!-- CENTER COLUMN -->
+      <main class="center-col" role="main">
+        <!-- GLOBAL FAROCKI SEAM BAR (44px) -->
+        <div class="seam-bar" id="seam-bar" role="region" aria-label="Search, Faceted Filters, and Bridge Spine Scrubber">
+          <div class="search-wrap">
+            <span class="search-icon" aria-hidden="true">/</span>
+            <input
+              id="global-search"
+              type="search"
+              placeholder="Search EN/ZH text, ID, channel, substrate..."
+              aria-label="Search signs by verbatim text, translation, ID, or channel"
+            />
+          </div>
+
+          <div class="facet-group" role="group" aria-label="Faceted filters">
+            <button class="facet-pill" data-facet="handmade" type="button" aria-pressed="false">Handmade</button>
+            <button class="facet-pill" data-facet="bilingual" type="button" aria-pressed="false">ZH/Bi</button>
+            <button class="facet-pill" data-facet="paired" type="button" aria-pressed="false">Pairs</button>
+            <button class="facet-pill" data-facet="survivor" type="button" aria-pressed="false">Survivor</button>
+            <button class="facet-pill" data-facet="ghost" type="button" aria-pressed="false">Ghost</button>
+            <select id="tombstone-select" class="tombstone-select" aria-label="Filter by Tombstone Class">
+              <option value="ALL">Tombstones: All</option>
+              <option value="CIVIL_CONTRACT_BIOMETRIC_QUARANTINE">Biometric Quarantine</option>
+              <option value="BROADCAST_CHYRON_FRAMING_OVERLAY">Broadcast Chyron</option>
+              <option value="CIVIC_INFRASTRUCTURE_NON_PROTEST_SIGN">Civic Infrastructure</option>
+              <option value="PURE_FLAG_WITHOUT_TEXT">Pure Flag (No Text)</option>
+              <option value="OCCLUDED_OR_MOTION_BLUR_TOMBSTONE">Occluded / Blur</option>
+            </select>
+            <button id="btn-reset-filters" class="facet-reset hidden" type="button" title="Clear all active filters">Reset</button>
+          </div>
+
+          <div class="spine-control" title="Filter signs along the Brooklyn Bridge route spine (0.00 Cadman Plaza to 1.00 Foley Square)">
+            <button id="btn-spine-toggle" class="facet-pill spine-toggle" type="button" aria-pressed="false">Spine s</button>
+            <input id="spine-slider" type="range" min="0" max="1" step="0.01" value="0.50" aria-label="Brooklyn Bridge Route Spine Position" />
+            <span id="spine-readout" class="spine-readout">0.50</span>
+          </div>
+        </div>
+
+        <!-- SVG VIEWPORT STAGE -->
+        <section id="svg-stage-wrap" class="svg-stage-wrap surface-stone" role="tabpanel" aria-label="Interactive SCION Vector Stage">
+          <svg id="stage-svg" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1200 760" preserveAspectRatio="xMidYMid meet"></svg>
+
+          <!-- Lens Sub-Controls HUD (top-right inside stage) -->
+          <div id="lens-subcontrols" class="lens-subcontrols"></div>
+
+          <!-- Pan/Zoom HUD (bottom-left inside stage) -->
+          <div class="panzoom-hud" aria-label="Viewport zoom controls">
+            <button id="btn-zoom-out" type="button" title="Zoom Out (-)">−</button>
+            <span id="zoom-readout">100%</span>
+            <button id="btn-zoom-in" type="button" title="Zoom In (+)">+</button>
+            <button id="btn-zoom-reset" type="button" title="Reset View (H)">Reset</button>
+          </div>
+
+          <!-- Hover Tooltip -->
+          <div id="stage-tooltip" class="stage-tooltip hidden" role="tooltip"></div>
+        </section>
+
+        <!-- CINEMA SCREENING ROOM (10th View) -->
+        <section id="cinema-stage" class="cinema-stage hidden" role="tabpanel" aria-label="Cinema Screening Room">
+          <div class="cinema-main">
+            <div class="cinema-player-frame">
+              <video id="cinema-video" controls preload="metadata" playsinline></video>
+            </div>
+            <div class="cinema-meta-bar">
+              <div>
+                <div class="cinema-category" id="cinema-category">SCION OPERATOR FILM</div>
+                <h2 class="cinema-title" id="cinema-title">—</h2>
+                <p class="cinema-desc" id="cinema-desc">—</p>
+              </div>
+              <div class="cinema-stats" id="cinema-stats"></div>
+            </div>
+          </div>
+          <aside class="cinema-playlist" aria-label="Film chapters">
+            <div class="playlist-header">SCREENING REELS &amp; ESSAY CUTS</div>
+            <div id="cinema-list" class="cinema-list"></div>
+          </aside>
+        </section>
+      </main>
+
+      <!-- RIGHT FORENSIC INSPECTOR DRAWER (360px, collapsible) -->
+      <aside id="inspector-drawer" class="inspector-drawer collapsed" aria-label="Forensic SignCard Inspector">
+        <div class="inspector-empty" id="inspector-empty">
+          <div class="empty-seal">印</div>
+          <p>Click any SignCard, Tombstone seal, or SIFT ray to open the Forensic Inspector.</p>
+        </div>
+        <div class="inspector-content hidden" id="inspector-content"></div>
+      </aside>
+    </div>
+
+    <!-- STATUS FOOTER (28px) -->
+    <footer class="status-footer" role="contentinfo">
+      <div class="footer-left" id="footer-telemetry">Initializing SCION Observatory…</div>
+      <div class="footer-right">
+        <span><kbd>1</kbd>–<kbd>9</kbd> Lenses</span>
+        <span><kbd>0</kbd> Cinema</span>
+        <span><kbd>F</kbd> Broadcast Filter</span>
+        <span><kbd>T</kbd> Xuan/Stone</span>
+        <span><kbd>/</kbd> Search</span>
+        <span><kbd>R</kbd> Rubbing</span>
+        <span><kbd>Esc</kbd> Close</span>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Zero-CORS Observatory Data Bundle -->
+  <script src="./data/observatory_bundle.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

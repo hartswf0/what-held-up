@@ -1,0 +1,31 @@
+# OS & Python artifacts
+.DS_Store
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+*.log
+
+# Ephemeral scratch & temporary salvage directories
+scratch/
+runs/**/_tmp/
+_tmp/
+
+# Raw source video (643 MB) — re-downloadable via yt-dlp (6a6u6p6IvEo)
+20261205,*.mp4
+*.mkv
+*.webm
+
+# Heavy (>8 MB) animated cinema renders (reproducible via pipeline/ scripts; hero plates are tracked)
+archive/cuts/mountains_and_sea_shenyuan_film.mp4
+mountains_and_sea_build/films/tier1/*.mp4
+
+# Large external style-reference images inside MOUNTAINS AND SEA/ (keep all .md SCION specs)
+MOUNTAINS AND SEA/**/*.png
+MOUNTAINS AND SEA/**/*.jpg
+MOUNTAINS AND SEA/**/*.jpeg
+MOUNTAINS AND SEA/**/*.webp
+MOUNTAINS AND SEA/*.png
+MOUNTAINS AND SEA/*.jpg
+MOUNTAINS AND SEA/*.jpeg
+MOUNTAINS AND SEA/*.webp

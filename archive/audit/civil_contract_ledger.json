@@ -1,0 +1,15 @@
+{
+  "total_cards_audited": 174,
+  "bystander_border_faces_excised": 49,
+  "cards_with_printed_memorial_portrait_flagged_for_critic": [
+    "SC_0085",
+    "SC_0091",
+    "SC_0092",
+    "SC_0094",
+    "SC_0095",
+    "SC_0096",
+    "SC_0175",
+    "SC_0177"
+  ],
+  "exterior_polygon_zeroing_enforced": true
+}

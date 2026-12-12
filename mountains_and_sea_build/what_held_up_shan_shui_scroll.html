@@ -1,0 +1,2842 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>{Shan, Shui}* SCION — Coordinate-Addressed Infinite Landscape Scroll</title>
+<style>
+  :root {
+    --paper: #efe8d8;
+    --paper-dk: #e3d9c3;
+    --ink: #181715;
+    --ink-mid: rgba(24, 23, 21, 0.62);
+    --ink-faint: rgba(24, 23, 21, 0.20);
+    --cinnabar: #b63228;
+    --panel-bg: rgba(239, 232, 216, 0.95);
+    --mono: ui-monospace, "SFMono-Regular", Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+    --serif: "Songti SC", "STSong", "Noto Serif CJK SC", "PMingLiU", Georgia, "Times New Roman", serif;
+  }
+
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--mono);
+    user-select: none;
+    -webkit-user-select: none;
+    touch-action: none;
+  }
+
+  #stage-wrap {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    cursor: grab;
+  }
+
+  #stage-wrap.dragging {
+    cursor: grabbing;
+  }
+
+  #scroll-canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  .frame-rule {
+    position: fixed;
+    left: 10px;
+    right: 10px;
+    height: 1px;
+    background: var(--ink-faint);
+    pointer-events: none;
+    z-index: 10;
+  }
+  #rule-top { top: 44px; }
+  #rule-bot { bottom: 30px; }
+
+  #hud-top {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 6px 12px;
+    z-index: 20;
+    background: linear-gradient(to bottom, var(--panel-bg) 78%, rgba(239,232,216,0));
+    gap: 8px;
+  }
+
+  .brand-cluster {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+    flex: 1 1 auto;
+  }
+
+  .seal-chop {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    border: 1.5px solid var(--cinnabar);
+    color: var(--cinnabar);
+    font-family: var(--serif);
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1;
+    flex-shrink: 0;
+  }
+
+  .telemetry-readout {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    font-size: 11px;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .chapter-pill {
+    font-family: var(--serif);
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--ink);
+    letter-spacing: 0.04em;
+  }
+
+  .coord-num {
+    font-variant-numeric: tabular-nums;
+    color: var(--ink-mid);
+  }
+
+  .action-strip {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    flex-shrink: 0;
+  }
+
+  .secondary-actions {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  #btn-mobile-more {
+    display: none;
+  }
+
+  .hud-btn {
+    appearance: none;
+    background: transparent;
+    color: var(--ink);
+    border: 1px solid var(--ink-faint);
+    padding: 5px 8px;
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    cursor: pointer;
+    line-height: 1;
+    min-height: 28px;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    transition: background-color 120ms ease, border-color 120ms ease, color 120ms ease;
+  }
+
+  .hud-btn:hover {
+    border-color: var(--ink);
+    background: rgba(24, 23, 21, 0.05);
+  }
+
+  .hud-btn.active {
+    background: var(--ink);
+    color: var(--paper);
+    border-color: var(--ink);
+  }
+
+  .hud-btn.cinnabar-accent {
+    border-color: rgba(182, 50, 40, 0.55);
+    color: var(--cinnabar);
+  }
+
+  .hud-btn.cinnabar-accent:hover {
+    background: var(--cinnabar);
+    color: var(--paper);
+  }
+
+  #hud-bottom {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 12px;
+    font-size: 10px;
+    letter-spacing: 0.07em;
+    color: var(--ink-mid);
+    z-index: 20;
+    pointer-events: none;
+    background: linear-gradient(to top, var(--panel-bg) 68%, rgba(239,232,216,0));
+  }
+
+  .bot-group {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    white-space: nowrap;
+  }
+
+  .drawer {
+    position: fixed;
+    top: 48px;
+    right: 12px;
+    width: min(415px, calc(100vw - 24px));
+    max-height: calc(100dvh - 86px);
+    overflow-y: auto;
+    background: var(--panel-bg);
+    border: 1px solid var(--ink);
+    padding: 12px;
+    z-index: 30;
+    display: none;
+  }
+
+  .drawer.open {
+    display: block;
+  }
+
+  .drawer-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--ink-faint);
+    padding-bottom: 8px;
+    margin-bottom: 10px;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    font-weight: 700;
+  }
+
+  .close-btn {
+    background: transparent;
+    border: 1px solid var(--ink-faint);
+    color: var(--ink);
+    font-family: var(--mono);
+    font-size: 10px;
+    padding: 3px 7px;
+    cursor: pointer;
+  }
+
+  .field-row {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 8px;
+    align-items: center;
+  }
+
+  .field-label {
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-mid);
+    width: 72px;
+    flex-shrink: 0;
+  }
+
+  .text-input {
+    flex: 1;
+    min-width: 0;
+    background: rgba(255, 255, 255, 0.45);
+    border: 1px solid var(--ink-faint);
+    color: var(--ink);
+    font-family: var(--mono);
+    font-size: 11px;
+    padding: 5px 7px;
+    outline: none;
+  }
+
+  .text-input:focus {
+    border-color: var(--ink);
+  }
+
+  .preset-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 5px;
+    margin-top: 8px;
+  }
+
+  .audit-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 10px;
+    margin-bottom: 10px;
+  }
+
+  .audit-table th,
+  .audit-table td {
+    text-align: left;
+    padding: 5px 4px;
+    border-bottom: 1px solid var(--ink-faint);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .audit-table th {
+    color: var(--ink-mid);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+
+  .pass-badge {
+    color: #1c6b3d;
+    font-weight: 700;
+  }
+
+  .fail-badge {
+    color: var(--cinnabar);
+    font-weight: 700;
+  }
+
+  #macro-strip-canvas {
+    width: 100%;
+    height: 64px;
+    border: 1px solid var(--ink-faint);
+    display: block;
+    margin-top: 6px;
+    background: var(--paper);
+  }
+
+  #status-stamp {
+    position: fixed;
+    bottom: 42px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--ink);
+    color: var(--paper);
+    padding: 6px 12px;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    z-index: 40;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 180ms ease;
+  }
+
+  #status-stamp.visible {
+    opacity: 1;
+  }
+
+  @media (max-width: 720px) {
+    .hide-sm {
+      display: none !important;
+    }
+    .hud-btn {
+      padding: 5px 6px;
+      font-size: 9.5px;
+    }
+    #btn-mobile-more {
+      display: inline-flex;
+    }
+    .secondary-actions {
+      display: none;
+      position: fixed;
+      top: 45px;
+      right: 10px;
+      background: var(--panel-bg);
+      border: 1px solid var(--ink);
+      padding: 6px;
+      flex-wrap: wrap;
+      gap: 5px;
+      z-index: 25;
+      max-width: calc(100vw - 20px);
+    }
+    .secondary-actions.mobile-open {
+      display: flex;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div id="stage-wrap">
+  <canvas id="scroll-canvas"></canvas>
+</div>
+
+<div id="rule-top" class="frame-rule"></div>
+<div id="rule-bot" class="frame-rule"></div>
+
+<header id="hud-top">
+  <div class="brand-cluster">
+    <div class="seal-chop" title="Shan Shui Wu Jin — Endless Mountains and Rivers">山</div>
+    <div class="telemetry-readout">
+      <span id="chapter-label" class="chapter-pill">高遠 · GAOYUAN</span>
+      <span id="coord-label" class="coord-num">X: +0.00 LI</span>
+      <span id="zoom-label" class="coord-num hide-sm">1.00×</span>
+    </div>
+  </div>
+
+  <nav class="action-strip" aria-label="Scroll Controls">
+    <button id="btn-drift" class="hud-btn active" type="button" title="Toggle continuous scroll (Space)">DRIFT</button>
+    <button id="btn-chapter" class="hud-btn" type="button" title="Jump to next compositional chapter">NEXT 章</button>
+    <button id="btn-svg" class="hud-btn cinnabar-accent" type="button" title="Export lossless archival SVG plate">SVG 印</button>
+    <button id="btn-mobile-more" class="hud-btn" type="button" title="More tools">TOOLS ▾</button>
+    <div id="secondary-bar" class="secondary-actions">
+      <button id="btn-seek" class="hud-btn" type="button" title="O(1) Coordinate &amp; Seed Teleport">SEEK</button>
+      <button id="btn-style" class="hud-btn" type="button" title="Cycle classical ink &amp; mineral pigment grammar">墨 MOHEI</button>
+      <button id="btn-sound" class="hud-btn" type="button" title="Toggle procedural landscape soundscape">SOUND OFF</button>
+      <button id="btn-audit" class="hud-btn" type="button" title="Inspect SCION deterministic invariants">AUDIT</button>
+    </div>
+  </nav>
+</header>
+
+<section id="drawer-seek" class="drawer" aria-label="Coordinate Seek and World Seed">
+  <div class="drawer-head">
+    <span>O(1) STATELESS COORDINATE SEEK</span>
+    <button id="close-seek" class="close-btn" type="button">CLOSE</button>
+  </div>
+  <div class="field-row">
+    <label class="field-label" for="input-coord">COORD (LI)</label>
+    <input id="input-coord" class="text-input" type="number" step="0.5" value="0" min="-999999999" max="999999999">
+    <button id="btn-go-coord" class="hud-btn" type="button">JUMP</button>
+  </div>
+  <div class="field-row">
+    <label class="field-label" for="input-seed">SEED</label>
+    <input id="input-seed" class="text-input" type="text" value="FANGHU-2026" maxlength="40">
+    <button id="btn-apply-seed" class="hud-btn" type="button">APPLY</button>
+    <button id="btn-rand-seed" class="hud-btn" type="button">NEW</button>
+  </div>
+  <div class="field-row">
+    <label class="field-label" for="btn-zoom-reset">ZOOM</label>
+    <button id="btn-zoom-out" class="hud-btn" type="button">− WIDE</button>
+    <button id="btn-zoom-reset" class="hud-btn" type="button">1.0×</button>
+    <button id="btn-zoom-in" class="hud-btn" type="button">+ BRUSH</button>
+  </div>
+  <div class="preset-grid">
+    <button class="hud-btn preset-jump" data-li="0" type="button">ORIGIN · 0 LI</button>
+    <button class="hud-btn preset-jump" data-li="-4800000" type="button">WEST · −4,800,000 LI</button>
+    <button class="hud-btn preset-jump" data-li="42000" type="button">EAST · +42,000 LI</button>
+    <button class="hud-btn preset-jump" data-li="92000000" type="button">FAR · +92,000,000 LI</button>
+  </div>
+</section>
+
+<section id="drawer-audit" class="drawer" aria-label="SCION Invariant Verification Ledger">
+  <div class="drawer-head">
+    <span>SCION INVARIANT &amp; SEAM LEDGER</span>
+    <button id="close-audit" class="close-btn" type="button">CLOSE</button>
+  </div>
+  <table class="audit-table">
+    <thead>
+      <tr>
+        <th>INVARIANT</th>
+        <th>MEASURED</th>
+        <th>STATUS</th>
+      </tr>
+    </thead>
+    <tbody id="audit-tbody">
+      <tr><td>Out-of-Order Evaluation Delta</td><td id="aud-seam">0.000000 px</td><td id="aud-seam-st" class="pass-badge">PASS</td></tr>
+      <tr><td>Active Ring-Buffer Cells</td><td id="aud-mem">0 / 96 cap</td><td id="aud-mem-st" class="pass-badge">BOUNDED</td></tr>
+      <tr><td>Footing Residual (Re-Sampled)</td><td id="aud-foot">0.0000 px</td><td id="aud-foot-st" class="pass-badge">PASS</td></tr>
+      <tr><td>Measured Viewport Liubai</td><td id="aud-void">68.0%</td><td id="aud-void-st" class="pass-badge">MEASURED</td></tr>
+      <tr><td>Segment Cascade Monotonicity</td><td id="aud-hydro">100.0%</td><td id="aud-hydro-st" class="pass-badge">PASS</td></tr>
+      <tr><td>Frame Pacing (p50 / p99)</td><td id="aud-fps">16.6 / 18.0 ms</td><td id="aud-fps-st" class="pass-badge">60 Hz</td></tr>
+    </tbody>
+  </table>
+  <div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
+    <span style="font-size:9.5px; color:var(--ink-mid); letter-spacing:0.06em;">40-LI WORLD MACRO-RHYTHM STRIP</span>
+    <button id="btn-run-stress" class="hud-btn" type="button">RUN 500-TILE SWEEP</button>
+  </div>
+  <canvas id="macro-strip-canvas" width="380" height="64"></canvas>
+</section>
+
+<footer id="hud-bottom">
+  <div class="bot-group">
+    <span id="seed-readout">SEED: FANGHU-2026</span>
+    <span id="void-readout" class="hide-sm">LIUBAI: 68%</span>
+    <span id="ring-readout" class="hide-sm">CACHE: 24 CELLS</span>
+  </div>
+  <div class="bot-group">
+    <span class="hide-sm">DRAG · WHEEL · PINCH · [SPACE] DRIFT</span>
+    <span>SCION O(1)</span>
+  </div>
+</footer>
+
+<div id="status-stamp" role="status" aria-live="polite">PLATE EXPORTED</div>
+
+<script>
+(function () {
+  "use strict";
+
+  // =========================================================================
+  // 1. 64-BIT-SAFE COUNTER-BASED HASH & SMOOTH ORGANIC NOISE KERNEL
+  // =========================================================================
+
+  const TWO_32 = 4294967296;
+  const LI_UNITS = 600;       // 1 classical li = 600 world units
+  const WORLD_H = 820;        // canonical vertical scroll frame
+  const WATER_DATUM = 604;    // tranquil river horizon
+  const MAX_CACHE_CELLS = 96; // strict ring-buffer memory ceiling
+
+  function hashString(str) {
+    let h = 0x811c9dc5;
+    for (let i = 0; i < str.length; i++) {
+      h ^= str.charCodeAt(i);
+      h = Math.imul(h, 0x01000193);
+    }
+    return h >>> 0;
+  }
+
+  function hashCoord32(seedU32, coordInt, ch, salt) {
+    const lo = coordInt | 0;
+    const hi = Math.floor(coordInt / TWO_32) | 0;
+    let h = (seedU32 ^ Math.imul(ch | 0, 0x9e3779b1) ^ Math.imul(salt | 0, 0x85ebca6b)) | 0;
+    h = Math.imul(h ^ lo, 0xc2b2ae35);
+    h ^= h >>> 16;
+    h = Math.imul(h ^ hi, 0x27d4eb2f);
+    h ^= h >>> 15;
+    h = Math.imul(h, 0x165667b1);
+    h ^= h >>> 16;
+    return h >>> 0;
+  }
+
+  function rand01(seedU32, coordInt, ch, salt) {
+    return hashCoord32(seedU32, coordInt, ch, salt) / TWO_32;
+  }
+
+  function quintic(t) {
+    return t * t * t * (t * (t * 6 - 15) + 10);
+  }
+
+  function smoothNoise1D(seedU32, x, scale, ch) {
+    const u = x / scale;
+    const ix = Math.floor(u);
+    const fx = u - ix;
+    const v0 = rand01(seedU32, ix, ch, 11) * 2 - 1;
+    const v1 = rand01(seedU32, ix + 1, ch, 11) * 2 - 1;
+    const g0 = (rand01(seedU32, ix, ch, 29) * 2 - 1) * 0.55;
+    const g1 = (rand01(seedU32, ix + 1, ch, 29) * 2 - 1) * 0.55;
+    const p0 = v0 + g0 * fx;
+    const p1 = v1 + g1 * (fx - 1);
+    return p0 + (p1 - p0) * quintic(fx);
+  }
+
+  function fantouFBM(seedU32, x, baseScale, octaves, ch, angularity) {
+    let sum = 0;
+    let amp = 0.56;
+    let scale = baseScale;
+    let norm = 0;
+    for (let o = 0; o < octaves; o++) {
+      const n = smoothNoise1D(seedU32, x, scale, ch + o * 37);
+      const eps = 0.19 - angularity * 0.10;
+      const softAbs = Math.sqrt(n * n + eps * eps) - eps;
+      const dome = 1 - Math.min(1, softAbs);
+      sum += amp * dome;
+      norm += amp;
+      amp *= 0.46;
+      scale *= 0.49;
+    }
+    return sum / norm;
+  }
+
+  // =========================================================================
+  // 2. WORLD-SYNCHRONIZED MACRO-COMPOSITIONAL CHAPTERS (16-LI CYCLE)
+  // =========================================================================
+
+  const CHAPTERS = [
+    { id: "GAOYUAN",  zh: "高遠", en: "GAOYUAN · NORTHERN SONG CRAGS" },
+    { id: "JUXIA",    zh: "巨峽", en: "JUXIA · GORGE & TIMBER SPAN" },
+    { id: "SHENYUAN", zh: "深遠", en: "SHENYUAN · MIST VALLEYS" },
+    { id: "PINGYUAN", zh: "平遠", en: "PINGYUAN · ESTUARY VOID" }
+  ];
+
+  function evalMacroRegime(seedU32, worldX) {
+    const phase = (worldX / (16 * LI_UNITS)) * Math.PI * 2 + 0.52;
+    const nA = Math.cos(phase) * 0.76 + smoothNoise1D(seedU32, worldX, 4600, 701) * 0.40;
+    const nB = Math.sin(phase) * 0.76 + smoothNoise1D(seedU32, worldX + 1700, 3600, 733) * 0.40;
+
+    const sGao  =  1.65 * nA + 0.65 * nB;
+    const sXia  =  0.55 * nA - 1.55 * nB;
+    const sShen = -0.60 * nA + 1.50 * nB;
+    const sPing = -1.75 * nA - 0.75 * nB;
+
+    const e0 = Math.exp(sGao * 2.25);
+    const e1 = Math.exp(sXia * 2.25);
+    const e2 = Math.exp(sShen * 2.25);
+    const e3 = Math.exp(sPing * 2.25);
+    const inv = 1 / (e0 + e1 + e2 + e3);
+
+    const w = [e0 * inv, e1 * inv, e2 * inv, e3 * inv];
+    let dom = 0;
+    for (let i = 1; i < 4; i++) {
+      if (w[i] > w[dom]) dom = i;
+    }
+    return {
+      gao: w[0],
+      xia: w[1],
+      shen: w[2],
+      ping: w[3],
+      dominantIdx: dom,
+      chapter: CHAPTERS[dom]
+    };
+  }
+
+  // =========================================================================
+  // 3. CLASSICAL PIGMENT & PAPER TRADITIONS
+  // =========================================================================
+
+  const STYLES = [
+    {
+      id: "MOHEI",
+      btn: "墨 MOHEI",
+      name: "Northern Song Pine-Soot Monochrome",
+      paper: "#efe8d8",
+      skyTop: "#e6ddc7",
+      mist: "239, 232, 216",
+      inkCore: [26, 25, 22],
+      farWashTop: "rgba(74, 73, 68, 0.16)",
+      farWashBot: "rgba(74, 73, 68, 0.01)",
+      lobeCrest: "rgba(36, 35, 32, 0.36)",
+      lobeMid: "rgba(72, 67, 58, 0.13)",
+      shadeWash: "rgba(28, 27, 24, 0.11)",
+      capeTop: "rgba(34, 32, 28, 0.33)",
+      capeBot: "rgba(82, 75, 64, 0.07)",
+      foreTop: "rgba(28, 26, 23, 0.48)",
+      foreBot: "rgba(68, 62, 52, 0.12)",
+      foliageInk: "rgba(22, 22, 19, 0.84)",
+      foliageWash: "rgba(50, 52, 45, 0.23)",
+      waterStroke: "rgba(64, 62, 56, 0.22)",
+      archRoof: "#2c2925",
+      archWall: "#e5dcc8",
+      cinnabar: "#b63228"
+    },
+    {
+      id: "QIANJIANG",
+      btn: "絳 QIANJIANG",
+      name: "Yuan Dynasty Shallow Umber & Sienna",
+      paper: "#eee2ca",
+      skyTop: "#e4d4b4",
+      mist: "238, 226, 202",
+      inkCore: [32, 26, 21],
+      farWashTop: "rgba(116, 88, 66, 0.18)",
+      farWashBot: "rgba(116, 88, 66, 0.01)",
+      lobeCrest: "rgba(104, 66, 42, 0.40)",
+      lobeMid: "rgba(164, 108, 64, 0.17)",
+      shadeWash: "rgba(84, 54, 36, 0.12)",
+      capeTop: "rgba(96, 62, 40, 0.38)",
+      capeBot: "rgba(156, 104, 60, 0.10)",
+      foreTop: "rgba(56, 38, 26, 0.54)",
+      foreBot: "rgba(134, 88, 52, 0.16)",
+      foliageInk: "rgba(33, 27, 21, 0.85)",
+      foliageWash: "rgba(128, 84, 46, 0.26)",
+      waterStroke: "rgba(84, 66, 50, 0.23)",
+      archRoof: "#4c3224",
+      archWall: "#e8d9bf",
+      cinnabar: "#b83527"
+    },
+    {
+      id: "QINGLV",
+      btn: "青 QINGLÜ",
+      name: "Song Dynasty Azurite & Malachite Blue-Green",
+      paper: "#ead9b7",
+      skyTop: "#dec79c",
+      mist: "234, 217, 183",
+      inkCore: [23, 29, 27],
+      farWashTop: "rgba(36, 86, 116, 0.21)",
+      farWashBot: "rgba(36, 86, 116, 0.01)",
+      lobeCrest: "rgba(26, 84, 114, 0.48)",
+      lobeMid: "rgba(44, 126, 92, 0.22)",
+      shadeWash: "rgba(24, 78, 68, 0.13)",
+      capeTop: "rgba(36, 110, 82, 0.44)",
+      capeBot: "rgba(158, 114, 56, 0.13)",
+      foreTop: "rgba(26, 76, 58, 0.58)",
+      foreBot: "rgba(128, 96, 46, 0.18)",
+      foliageInk: "rgba(20, 36, 31, 0.86)",
+      foliageWash: "rgba(40, 114, 82, 0.30)",
+      waterStroke: "rgba(40, 78, 88, 0.24)",
+      archRoof: "#6e2c22",
+      archWall: "#ecdcc0",
+      cinnabar: "#bd3124"
+    }
+  ];
+
+  // =========================================================================
+  // 4. GEOMETRIC HELPERS & HONEST FOOTING / POLYGON SAMPLERS
+  // =========================================================================
+
+  function sampleProfileY(profilePts, qx) {
+    if (!profilePts || profilePts.length === 0) return WATER_DATUM;
+    if (qx <= profilePts[0][0]) return profilePts[0][1];
+    const last = profilePts[profilePts.length - 1];
+    if (qx >= last[0]) return last[1];
+    for (let i = 0; i < profilePts.length - 1; i++) {
+      const p0 = profilePts[i];
+      const p1 = profilePts[i + 1];
+      if (qx >= p0[0] && qx <= p1[0]) {
+        const span = Math.max(0.0001, p1[0] - p0[0]);
+        const t = (qx - p0[0]) / span;
+        return p0[1] + (p1[1] - p0[1]) * t;
+      }
+    }
+    return last[1];
+  }
+
+  function pointInPoly(px, py, pts) {
+    let inside = false;
+    for (let i = 0, j = pts.length - 1; i < pts.length; j = i++) {
+      const xi = pts[i][0], yi = pts[i][1];
+      const xj = pts[j][0], yj = pts[j][1];
+      const intersect = ((yi > py) !== (yj > py)) &&
+        (px < (xj - xi) * (py - yi) / (yj - yi + 1e-9) + xi);
+      if (intersect) inside = !inside;
+    }
+    return inside;
+  }
+
+  // =========================================================================
+  // 5. CALLIGRAPHIC OSTEOLOGY: FANTOU MASSIF BOULDERS, PO'AN TERRACED SHORES,
+  //    STEPPED GULLY WATERFALLS, DIANTAI MOSS, DIANYE GROVES & ARCHITECTURE
+  // =========================================================================
+
+  function emitDiantaiMoss(seedU32, saltKey, cx, cy, spreadX, count, scale, profilePts, strokes) {
+    for (let d = 0; d < count; d++) {
+      const ox = (rand01(seedU32, saltKey, 14, d * 3 + 1) - 0.5) * spreadX;
+      const qx = cx + ox;
+      const surfY = profilePts ? sampleProfileY(profilePts, qx) : cy;
+      const oy = (rand01(seedU32, saltKey, 14, d * 3 + 2) - 0.35) * 5.0 * scale;
+      const qy = Math.max(surfY - 1.2, cy + oy);
+      const w = (1.5 + rand01(seedU32, saltKey, 14, d * 3 + 3) * 1.8) * scale;
+      strokes.push({
+        role: "foliageInk",
+        alpha: 0.50 + (d % 3) * 0.11,
+        pts: [
+          [qx - w * 0.72, qy + 0.25, w * 0.85],
+          [qx + w * 0.80, qy - 0.22, w * 0.68]
+        ]
+      });
+    }
+  }
+
+  function buildBoulderFacet(seedU32, facetKey, cx, halfW, peakY, baseY, skew, angularity, washRole) {
+    const washes = [];
+    const strokes = [];
+    const xL = cx - halfW;
+    const xR = cx + halfW;
+    const crestX = cx + skew * halfW * 0.32;
+    const totalH = Math.max(22, baseY - peakY);
+
+    const steps = 64;
+    const profilePts = [];
+    let apexIdx = 0;
+    for (let i = 0; i <= steps; i++) {
+      const t = i / steps;
+      const wx = xL + t * (xR - xL);
+      let u;
+      if (wx <= crestX) {
+        u = Math.max(0, (wx - xL) / Math.max(1, crestX - xL));
+      } else {
+        u = Math.max(0, (xR - wx) / Math.max(1, xR - crestX));
+      }
+      const dome = 0.5 - 0.5 * Math.cos(u * Math.PI);
+      const shoulderLedge = Math.sin(u * Math.PI * 2.4) * 0.052 * (1 - u * 0.4);
+      const fbm = fantouFBM(seedU32, wx + facetKey * 113, halfW * 0.46, 3, 210, angularity);
+      const sculpt = Math.max(0, Math.pow(dome, 0.86) * (0.78 + (fbm - 0.52) * (0.44 + angularity * 0.34)) + shoulderLedge * dome);
+      const py = baseY - Math.min(totalH * 1.03, totalH * sculpt);
+      profilePts.push([wx, py]);
+      if (py < profilePts[apexIdx][1]) apexIdx = i;
+    }
+
+    const apexPt = profilePts[apexIdx];
+    const closedPoly = [[xL, baseY + 14]].concat(profilePts, [[xR, baseY + 14]]);
+    washes.push({ role: "paperMask", pts: closedPoly, yTop: peakY, yBot: baseY + 12, solid: true });
+    washes.push({ role: washRole, pts: closedPoly, yTop: peakY, yBot: baseY });
+
+    // Organic S-Curved Main Spine (Longmai) dividing sunlit left cheek from shaded right escarpment
+    // (Eliminates vertical tent-fold crease!)
+    const mainSpine = [[apexPt[0], apexPt[1] + 1.2]];
+    let spX = apexPt[0];
+    let spY = apexPt[1] + 1.2;
+    const spineSegs = 9;
+    const availApex = Math.max(12, baseY - 14 - apexPt[1]);
+    for (let s = 1; s <= spineSegs; s++) {
+      const t = s / spineSegs;
+      const meander = Math.sin(t * Math.PI * 1.6 + facetKey) * halfW * 0.065;
+      spX = Math.max(xL + 16, Math.min(xR - 16, apexPt[0] + skew * halfW * 0.24 * t + meander));
+      spY = Math.min(baseY - 12, apexPt[1] + availApex * Math.pow(t, 0.94));
+      const ceilY = sampleProfileY(profilePts, spX) + 2.5;
+      if (spY < ceilY) spY = ceilY;
+      mainSpine.push([spX, spY]);
+    }
+
+    // Soft Volumetric Shaded Escarpment bounded by the organic S-curved mainSpine!
+    const shadePoly = [];
+    for (let i = apexIdx; i < profilePts.length; i++) {
+      shadePoly.push(profilePts[i]);
+    }
+    shadePoly.push([xR, baseY + 8]);
+    for (let s = mainSpine.length - 1; s >= 0; s--) {
+      shadePoly.push(mainSpine[s]);
+    }
+    if (shadePoly.length > 4) {
+      washes.push({ role: "shadeWash", pts: shadePoly, yTop: apexPt[1], yBot: baseY });
+    }
+
+    // Draw the organic primary Longmai spine stroke itself
+    const mainSpineStroke = [];
+    for (let s = 0; s < mainSpine.length; s++) {
+      const t = s / (mainSpine.length - 1);
+      mainSpineStroke.push([mainSpine[s][0], mainSpine[s][1], Math.max(0.38, 1.65 * (1 - t * 0.78))]);
+    }
+    strokes.push({ role: "ink", alpha: 0.42, dry: true, pts: mainSpineStroke });
+
+    // Discontinuous, Pressure-Modulated Gufa Bone Strokes (lifted brush in mist & lit hollows)
+    let activeSeg = [];
+    for (let i = 0; i < profilePts.length; i++) {
+      const p = profilePts[i];
+      const hFrac = (baseY - p[1]) / totalH;
+      const breathWave = smoothNoise1D(seedU32, p[0] + facetKey * 41, 48, 241);
+      if (hFrac < 0.16 || (breathWave < -0.50 && hFrac < 0.70)) {
+        if (activeSeg.length > 2) strokes.push({ role: "ink", alpha: 0.64, dry: true, pts: activeSeg });
+        activeSeg = [];
+        continue;
+      }
+      const pPrev = profilePts[Math.max(0, i - 1)];
+      const pNext = profilePts[Math.min(profilePts.length - 1, i + 1)];
+      const slope = (pNext[1] - pPrev[1]) / Math.max(0.5, pNext[0] - pPrev[0]);
+      const shadeWeight = p[0] > apexPt[0] ? 1.25 : 0.76;
+      const w = (0.65 + Math.min(1.8, Math.abs(slope) * 1.12)) * shadeWeight * Math.min(1, hFrac * 1.8);
+      activeSeg.push([p[0], p[1], w]);
+    }
+    if (activeSeg.length > 2) strokes.push({ role: "ink", alpha: 0.64, dry: true, pts: activeSeg });
+
+    // Secondary Interior Boulder Cleavages & Strictly Silhouette-Clamped Pima / Fupi Cunfa Bundles!
+    const ridgeAnchors = [0.24, 0.44, 0.64, 0.80];
+    for (let r = 0; r < ridgeAnchors.length; r++) {
+      const idx = Math.floor(ridgeAnchors[r] * steps);
+      if (Math.abs(idx - apexIdx) < 4) continue;
+      const pStart = profilePts[idx];
+      const avail = baseY - 22 - pStart[1];
+      if (avail < 28) continue;
+
+      const onShadedSide = pStart[0] >= apexPt[0];
+      // Curve secondary fissures *inward* toward the mountain body so strokes NEVER overshoot into open sky!
+      const inwardDir = pStart[0] < cx ? 1 : -1;
+
+      const spinePts = [[pStart[0], pStart[1] + 2.0, onShadedSide ? 1.55 : 1.05]];
+      let sx = pStart[0];
+      let sy = pStart[1] + 2.0;
+      const segs = 6;
+      for (let s = 1; s <= segs; s++) {
+        const t = s / segs;
+        sx += inwardDir * (3.2 + rand01(seedU32, facetKey * 17 + r, 3, 20 + s) * 5.2);
+        sx = Math.max(xL + 14, Math.min(xR - 14, sx));
+        sy = Math.min(baseY - 18, sy + (avail * 0.72 / segs) * (0.82 + t * 0.34));
+        const roofY = sampleProfileY(profilePts, sx) + 3.5;
+        if (sy < roofY) sy = roofY;
+        spinePts.push([sx, sy, Math.max(0.35, (onShadedSide ? 1.45 : 0.95) * (1 - t * 0.78))]);
+      }
+      strokes.push({ role: "ink", alpha: onShadedSide ? 0.40 : 0.24, dry: true, pts: spinePts });
+
+      // Clustered Hemp-Fiber (Pima Cun) bundles strictly clamped inside [roofY + 4, baseY - 16]!
+      const bundleCount = onShadedSide ? 3 : 1;
+      for (let b = 0; b < bundleCount; b++) {
+        const offsetSide = (b + 0.7) * 4.4 * inwardDir;
+        const cunPts = [];
+        for (let k = 1; k < spinePts.length; k++) {
+          const sp = spinePts[k];
+          const qx = sp[0] + offsetSide + (rand01(seedU32, facetKey * 29 + r * 7 + b, 3, 80 + k) - 0.5) * 1.8;
+          if (qx <= xL + 14 || qx >= xR - 14) continue;
+          const roofY = sampleProfileY(profilePts, qx) + 4.5;
+          const qy = Math.min(baseY - 16, sp[1] + b * 4.2);
+          if (qy <= roofY) continue;
+          const taper = Math.sin((k / (spinePts.length - 1)) * Math.PI);
+          cunPts.push([qx, qy, Math.max(0.35, (0.50 + taper * 0.85) * (angularity > 0.5 ? 1.2 : 0.9))]);
+        }
+        if (cunPts.length >= 2) {
+          strokes.push({ role: "ink", alpha: onShadedSide ? 0.25 : 0.14, dry: true, pts: cunPts });
+        }
+      }
+
+      if (avail > 40 && rand01(seedU32, facetKey * 31 + r, 3, 99) < 0.65) {
+        emitDiantaiMoss(seedU32, facetKey * 37 + r, pStart[0], pStart[1] + 2.0, 14, onShadedSide ? 6 : 3, 0.82, profilePts, strokes);
+      }
+    }
+
+    // Apex crest Diantai moss accents
+    emitDiantaiMoss(seedU32, facetKey * 43, apexPt[0], apexPt[1] + 1.8, 18, 6, 0.88, profilePts, strokes);
+
+    return {
+      profilePts: profilePts,
+      closedPoly: closedPoly,
+      crestX: apexPt[0],
+      peakY: apexPt[1],
+      baseY: baseY,
+      washes: washes,
+      strokes: strokes
+    };
+  }
+
+  // Low-Slope Terraced Po'an Shoreline & Spit Generator (matching image_6ed41a.png)
+  function buildPoanShoreAST(seedU32, shoreKey, cx, halfW, waterY, heightBudget, enterDir, washRole) {
+    const washes = [];
+    const strokes = [];
+    const xL = cx - halfW;
+    const xR = cx + halfW;
+    const steps = 56;
+    const profilePts = [];
+    let highIdx = 0;
+
+    for (let i = 0; i <= steps; i++) {
+      const t = i / steps;
+      const wx = xL + t * (xR - xL);
+      const bell = Math.sin(t * Math.PI);
+      const bias = enterDir === 0 ? 1.0 : (enterDir < 0 ? Math.pow(1 - t * 0.72, 0.85) : Math.pow(0.28 + t * 0.72, 0.85));
+      const rawN = smoothNoise1D(seedU32, wx + shoreKey * 71, halfW * 0.34, 311);
+      const shelf = Math.round((rawN * 0.5 + 0.5) * 4) / 4;
+      const undulate = smoothNoise1D(seedU32, wx - shoreKey * 39, 46, 317) * 0.10;
+      const elev = Math.pow(bell, 0.76) * bias * (0.64 + shelf * 0.34 + undulate);
+      const py = (waterY + 10) - elev * (heightBudget + 10);
+      profilePts.push([wx, py]);
+      if (py < profilePts[highIdx][1]) highIdx = i;
+    }
+
+    const baseCloseY = waterY + 18;
+    const closedPoly = [[xL, baseCloseY]].concat(profilePts, [[xR, baseCloseY]]);
+    washes.push({ role: "paperMask", pts: closedPoly, yTop: waterY - heightBudget, yBot: baseCloseY, solid: true });
+    washes.push({ role: washRole, pts: closedPoly, yTop: waterY - heightBudget, yBot: baseCloseY });
+
+    const rimPts = [];
+    for (let i = 0; i < profilePts.length; i++) {
+      const p = profilePts[i];
+      const aboveWater = (waterY + 6) - p[1];
+      if (aboveWater > 0) {
+        const w = 0.65 + Math.min(1.55, (aboveWater / heightBudget) * 1.35);
+        rimPts.push([p[0], p[1], w]);
+      } else if (rimPts.length > 2) {
+        strokes.push({ role: "ink", alpha: 0.72, dry: true, pts: rimPts.slice() });
+        rimPts.length = 0;
+      } else {
+        rimPts.length = 0;
+      }
+    }
+    if (rimPts.length > 2) strokes.push({ role: "ink", alpha: 0.72, dry: true, pts: rimPts });
+
+    // Interlocking sub-horizontal rock-shelf strata contours
+    const strataCount = 4;
+    for (let s = 1; s <= strataCount; s++) {
+      const frac = s / (strataCount + 0.6);
+      let seg = [];
+      for (let i = 2; i < profilePts.length - 2; i++) {
+        const p = profilePts[i];
+        const depthAvail = (waterY + 5) - p[1];
+        if (depthAvail < 7) {
+          if (seg.length > 3) strokes.push({ role: "ink", alpha: 0.34 - s * 0.04, dry: true, pts: seg });
+          seg = [];
+          continue;
+        }
+        const wave = smoothNoise1D(seedU32, p[0] + s * 137 + shoreKey * 19, 62, 330 + s) * 4.0;
+        const sy = Math.min(waterY + 5, p[1] + depthAvail * frac + wave);
+        if (sy > p[1] + 2.2) seg.push([p[0], sy, 0.55 + (1 - frac) * 0.85]);
+      }
+      if (seg.length > 3) strokes.push({ role: "ink", alpha: 0.34 - s * 0.04, dry: true, pts: seg });
+    }
+
+    // Contour-hugging shoreline water-lap ripples
+    for (let r = 0; r < 3; r++) {
+      const lapPts = [];
+      for (let i = 0; i <= steps; i += 2) {
+        const p = profilePts[i];
+        if (Math.abs(p[1] - waterY) < 26) {
+          const wy = Math.max(p[1] + 2.5, waterY + 1.5) + r * 4.2 + smoothNoise1D(seedU32, p[0], 55, 360 + r) * 1.4;
+          lapPts.push([p[0], wy, r === 0 ? 0.85 : 0.52]);
+        } else if (lapPts.length > 2) {
+          strokes.push({ role: "waterStroke", alpha: 0.34 - r * 0.08, pts: lapPts.slice() });
+          lapPts.length = 0;
+        } else {
+          lapPts.length = 0;
+        }
+      }
+      if (lapPts.length > 2) strokes.push({ role: "waterStroke", alpha: 0.34 - r * 0.08, pts: lapPts });
+    }
+
+    // Single asymmetric shallow-cove reed tuft
+    if (rand01(seedU32, shoreKey, 5, 381) < 0.52) {
+      const coveSide = enterDir <= 0 ? 1 : -1;
+      const coveX = cx + coveSide * halfW * (0.54 + rand01(seedU32, shoreKey, 5, 382) * 0.16);
+      const blades = 6 + (hashCoord32(seedU32, shoreKey, 5, 383) % 5);
+      for (let b = 0; b < blades; b++) {
+        const rx = coveX + (b - blades * 0.5) * 4.2 + (rand01(seedU32, shoreKey, 5, 390 + b) - 0.5) * 2.5;
+        if (rx <= xL + 8 || rx >= xR - 8) continue;
+        const ry = sampleProfileY(profilePts, rx) + 1.5;
+        const rh = 14 + rand01(seedU32, shoreKey, 5, 410 + b) * 16;
+        const windBend = (0.35 + rand01(seedU32, shoreKey, 5, 430 + b) * 0.55) * 10 * coveSide;
+        strokes.push({
+          role: "foliageInk",
+          alpha: 0.66,
+          pts: [[rx, ry, 0.92], [rx + windBend * 0.42, ry - rh * 0.55, 0.66], [rx + windBend, ry - rh, 0.26]]
+        });
+      }
+    }
+
+    return {
+      profilePts: profilePts,
+      closedPoly: closedPoly,
+      crestX: profilePts[highIdx][0],
+      waterY: waterY,
+      xL: xL,
+      xR: xR,
+      washes: washes,
+      strokes: strokes
+    };
+  }
+
+  // Strictly Monotonic Stepped Gully Waterfall emerging inside a concave mountain saddle cleft
+  function buildSteppedGullyWaterfall(seedU32, cellKey, gullyX, topY, botY) {
+    const washes = [];
+    const strokes = [];
+    const cascadeChains = [];
+    const stages = 3;
+    const stageH = (botY - topY) / stages;
+
+    let curX = gullyX;
+    let curY = topY;
+
+    for (let s = 0; s < stages; s++) {
+      // Strictly monotonic downhill increment: every stage drops by at least stageH * 0.75 > 0!
+      const nextY = (s === stages - 1)
+        ? botY
+        : Math.min(botY - (stages - 1 - s) * 18, curY + stageH * (0.86 + rand01(seedU32, cellKey, 1, 610 + s) * 0.22));
+      const midY = curY + (nextY - curY) * 0.5;
+      const lateralShift = ((s % 2 === 0 ? 1 : -1) * (5 + rand01(seedU32, cellKey, 1, 620 + s) * 8));
+      const ledgeX = curX + lateralShift * 0.48;
+      const plungeX = curX + lateralShift;
+
+      const wTop = 2.4 + s * 0.75;
+      const wBot = 3.4 + s * 0.95;
+      washes.push({
+        role: "mistRibbon",
+        pts: [
+          [curX - wTop, curY],
+          [curX + wTop, curY],
+          [plungeX + wBot, nextY + 1],
+          [plungeX - wBot, nextY + 1]
+        ]
+      });
+
+      const chainL = [[curX - wTop * 0.9, curY, 1.15], [ledgeX - wTop * 0.75, midY, 1.25], [plungeX - wBot * 0.9, nextY, 0.85]];
+      const chainM = [[curX + 0.3, curY + 1.5, 0.6], [ledgeX + 0.5, midY + 0.8, 0.7], [plungeX, nextY, 0.5]];
+      const chainR = [[curX + wTop * 0.9, curY, 1.1], [ledgeX + wTop * 0.78, midY - 0.5, 1.2], [plungeX + wBot * 0.9, nextY, 0.85]];
+      strokes.push({ role: "ink", alpha: 0.62, dry: true, pts: chainL });
+      strokes.push({ role: "ink", alpha: 0.25, pts: chainM });
+      strokes.push({ role: "ink", alpha: 0.60, dry: true, pts: chainR });
+      cascadeChains.push(chainL, chainM, chainR);
+
+      if (s < stages - 1) {
+        const bx = plungeX + (s % 2 === 0 ? -2.5 : 2.5);
+        const by = nextY;
+        washes.push({
+          role: "shadeWash",
+          pts: [[bx - 9, by + 4], [bx - 5, by - 3], [bx + 6, by - 2.5], [bx + 10, by + 4.5]],
+          yTop: by - 4,
+          yBot: by + 6
+        });
+        strokes.push({
+          role: "ink",
+          alpha: 0.70,
+          dry: true,
+          pts: [[bx - 8, by + 3, 0.95], [bx - 3, by - 2.8, 1.4], [bx + 5, by - 2.0, 1.25], [bx + 9, by + 4, 0.75]]
+        });
+      }
+
+      curX = plungeX;
+      curY = nextY;
+    }
+
+    washes.push({
+      role: "mistCloud",
+      pts: [
+        [curX - 56, botY - 5],
+        [curX - 24, botY - 19],
+        [curX + 26, botY - 18],
+        [curX + 60, botY - 3],
+        [curX + 34, botY + 12],
+        [curX - 38, botY + 12]
+      ]
+    });
+
+    return {
+      type: "waterfall",
+      x: gullyX,
+      cascadeChains: cascadeChains,
+      contactPoints: [],
+      hostProfilePts: null,
+      washes: washes,
+      strokes: strokes
+    };
+  }
+
+  // Classical Scholar Tree (Guaisong Pine, Dianye Horizontal-Dab Tree, Jiaye Outline-Leaf Tree, Weeping Willow)
+  function buildScholarTreeAST(seedU32, keyInt, x, hostProfilePts, leanBias, scale, layerIdx) {
+    const strokes = [];
+    const washes = [];
+    const groundY = sampleProfileY(hostProfilePts, x);
+    const spRoll = rand01(seedU32, keyInt, layerIdx, 101);
+    const species = spRoll < 0.38 ? "pine" : (spRoll < 0.78 ? "dianye" : (spRoll < 0.91 ? "jiaye" : "willow"));
+
+    const lean = Math.max(-0.56, Math.min(0.56, leanBias + (rand01(seedU32, keyInt, layerIdx, 102) - 0.5) * 0.36));
+    const trunkH = (40 + rand01(seedU32, keyInt, layerIdx, 103) * 52) * scale;
+    const baseW = Math.max(1.35, 4.0 * scale);
+
+    const rxL = x - 4.5 * scale;
+    const rxR = x + 4.5 * scale;
+    const ryL = sampleProfileY(hostProfilePts, rxL);
+    const ryR = sampleProfileY(hostProfilePts, rxR);
+    strokes.push({
+      role: "ink",
+      alpha: 0.84,
+      pts: [
+        [rxL, ryL + 0.8, baseW * 0.42],
+        [x, groundY + 0.3, baseW * 0.88],
+        [rxR, ryR + 0.8, baseW * 0.40]
+      ]
+    });
+
+    const segs = 7;
+    const trunkPts = [[x, groundY + 0.4, baseW]];
+    let cx = x;
+    let cy = groundY;
+    let ang = -Math.PI * 0.5 + lean * 0.62;
+    const nodes = [];
+
+    for (let s = 1; s <= segs; s++) {
+      const t = s / segs;
+      const kink = (rand01(seedU32, keyInt, layerIdx, 110 + s) - 0.5) * (species === "pine" ? 0.70 : 0.40);
+      ang += kink + lean * 0.05;
+      const len = (trunkH / segs) * (1.10 - t * 0.24);
+      cx += Math.cos(ang) * len;
+      cy += Math.sin(ang) * len;
+      const w = Math.max(0.7, baseW * (1 - t * 0.75));
+      trunkPts.push([cx, cy, w]);
+      if (s >= 2) nodes.push({ x: cx, y: cy, t: t, w: w });
+    }
+    strokes.push({ role: "ink", alpha: 0.90, dry: true, pts: trunkPts });
+
+    for (let b = 0; b < nodes.length; b++) {
+      const nd = nodes[b];
+      const side = ((b % 2 === 0) ? 1 : -1) * (rand01(seedU32, keyInt, layerIdx, 130 + b) > 0.22 ? 1 : -1);
+      const bLen = (15 + rand01(seedU32, keyInt, layerIdx, 140 + b) * 22) * scale * (1.16 - nd.t * 0.40);
+      const bAng = species === "pine"
+        ? (side > 0 ? -0.06 : Math.PI + 0.06) + (rand01(seedU32, keyInt, layerIdx, 145 + b) - 0.5) * 0.30
+        : -Math.PI * 0.5 + side * (0.52 + rand01(seedU32, keyInt, layerIdx, 150 + b) * 0.44);
+
+      const mx = nd.x + Math.cos(bAng) * bLen * 0.55;
+      const my = nd.y + Math.sin(bAng) * bLen * 0.55 + (species === "pine" ? 2.4 * scale : -1.4 * scale);
+      const ex = nd.x + Math.cos(bAng) * bLen;
+      const ey = nd.y + Math.sin(bAng) * bLen + (species === "willow" ? 4.5 * scale : -1.2 * scale);
+
+      strokes.push({
+        role: "ink",
+        alpha: 0.82,
+        pts: [[nd.x, nd.y, nd.w * 0.72], [mx, my, nd.w * 0.46], [ex, ey, Math.max(0.45, nd.w * 0.25)]]
+      });
+
+      if (species === "dianye") {
+        const padW = (11.5 + rand01(seedU32, keyInt, layerIdx, 160 + b) * 10.5) * scale;
+        const padH = (5.2 + rand01(seedU32, keyInt, layerIdx, 165 + b) * 4.2) * scale;
+        washes.push({
+          role: "foliageWash",
+          pts: [[ex - padW, ey + padH * 0.25], [ex - padW * 0.65, ey - padH * 0.85], [ex + padW * 0.65, ey - padH * 0.85], [ex + padW, ey + padH * 0.25]]
+        });
+        for (let d = 0; d < 8; d++) {
+          const ox = (rand01(seedU32, keyInt, layerIdx, 180 + b * 11 + d) - 0.5) * padW * 1.55;
+          const oy = (rand01(seedU32, keyInt, layerIdx, 220 + b * 11 + d) - 0.62) * padH * 1.45;
+          const dw = (3.4 + rand01(seedU32, keyInt, layerIdx, 260 + b * 11 + d) * 4.2) * scale;
+          strokes.push({
+            role: "foliageInk",
+            alpha: 0.72 + (d % 3) * 0.08,
+            pts: [[ex + ox - dw, ey + oy + 0.25 * scale, 1.95 * scale], [ex + ox, ey + oy - 0.3 * scale, 2.55 * scale], [ex + ox + dw, ey + oy + 0.2 * scale, 1.65 * scale]]
+          });
+        }
+      } else if (species === "jiaye") {
+        for (let c = 0; c < 5; c++) {
+          const lx = ex + (rand01(seedU32, keyInt, layerIdx, 280 + b * 7 + c) - 0.5) * 15 * scale;
+          const ly = ey + (rand01(seedU32, keyInt, layerIdx, 295 + b * 7 + c) - 0.6) * 9 * scale;
+          const r = 2.4 * scale;
+          washes.push({ role: "archWall", pts: [[lx - r, ly], [lx, ly - r * 1.1], [lx + r, ly], [lx, ly + r * 0.8]] });
+          strokes.push({
+            role: "ink",
+            alpha: 0.66,
+            pts: [[lx - r, ly, 0.65 * scale], [lx, ly - r * 1.1, 0.7 * scale], [lx + r, ly, 0.65 * scale], [lx, ly + r * 0.8, 0.6 * scale], [lx - r, ly, 0.55 * scale]]
+          });
+        }
+      } else if (species === "pine") {
+        for (let c = 0; c < 2; c++) {
+          const px = c === 0 ? ex : mx;
+          const py = c === 0 ? ey : my - 1.4 * scale;
+          const rad = (7.0 + rand01(seedU32, keyInt, layerIdx, 300 + b * 3 + c) * 4.6) * scale;
+          washes.push({
+            role: "foliageWash",
+            pts: [[px - rad * 1.15, py + 1.0 * scale], [px - rad * 0.75, py - rad * 0.7], [px + rad * 0.75, py - rad * 0.7], [px + rad * 1.15, py + 1.0 * scale]]
+          });
+          for (let k = 0; k < 8; k++) {
+            const na = -Math.PI + 0.12 + (k / 7) * (Math.PI - 0.24);
+            strokes.push({
+              role: "foliageInk",
+              alpha: 0.78,
+              pts: [[px, py + 0.8 * scale, 0.75 * scale], [px + Math.cos(na) * rad, py + Math.sin(na) * rad * 0.82, 0.45 * scale]]
+            });
+          }
+        }
+      } else {
+        for (let k = 0; k < 5; k++) {
+          const sx = mx + (ex - mx) * (k / 4);
+          const sy = my + (ey - my) * (k / 4);
+          const drop = (17 + rand01(seedU32, keyInt, layerIdx, 340 + b * 6 + k) * 19) * scale;
+          const drift = lean * 10 * scale;
+          strokes.push({
+            role: "foliageInk",
+            alpha: 0.56,
+            pts: [[sx, sy, 0.75 * scale], [sx + drift * 0.45, sy + drop * 0.52, 0.52 * scale], [sx + drift, sy + drop, 0.26 * scale]]
+          });
+        }
+      }
+    }
+
+    return {
+      type: "tree",
+      x: x,
+      contactPoints: [[rxL, ryL], [x, groundY], [rxR, ryR]],
+      hostProfilePts: hostProfilePts,
+      strokes: strokes,
+      washes: washes
+    };
+  }
+
+  // Uses localWaterY of the host shore bank so foreground Layer 5 groves thrive on rocky promontories!
+  function emitScholarGrove(seedU32, cellKey, centerX, hostProfilePts, xMin, xMax, localWaterY, baseScale, layerIdx, entities) {
+    const count = 3 + (hashCoord32(seedU32, cellKey, layerIdx, 401) % 3);
+    for (let i = 0; i < count; i++) {
+      const offset = (i - (count - 1) * 0.5) * 23 * baseScale + (rand01(seedU32, cellKey, layerIdx, 410 + i) - 0.5) * 9 * baseScale;
+      const tx = centerX + offset;
+      if (tx <= xMin + 24 || tx >= xMax - 24) continue;
+      const gy = sampleProfileY(hostProfilePts, tx);
+      if (gy > localWaterY - 2) continue;
+      const slope = (sampleProfileY(hostProfilePts, tx + 10) - sampleProfileY(hostProfilePts, tx - 10)) / 20;
+      const sc = baseScale * (i === 1 ? 1.22 : (0.68 + rand01(seedU32, cellKey, layerIdx, 420 + i) * 0.36));
+      entities.push(buildScholarTreeAST(seedU32, cellKey * 31 + i * 7, tx, hostProfilePts, slope * 0.65, sc, layerIdx));
+    }
+  }
+
+  function buildPavilionOnProfile(seedU32, keyInt, x, hostProfilePts, scale, layerIdx) {
+    const strokes = [];
+    const washes = [];
+    const isPagoda = rand01(seedU32, keyInt, layerIdx, 501) > 0.68;
+    const tiers = isPagoda ? 3 : 1;
+    const baseSpan = (isPagoda ? 22 : 29) * scale;
+
+    const stiltXs = [x - baseSpan * 0.44, x - baseSpan * 0.15, x + baseSpan * 0.15, x + baseSpan * 0.44];
+    const stiltYs = stiltXs.map(function (sx) { return sampleProfileY(hostProfilePts, sx); });
+    const deckY = Math.min.apply(null, stiltYs) - 3.6 * scale;
+    const contacts = [];
+
+    for (let i = 0; i < stiltXs.length; i++) {
+      contacts.push([stiltXs[i], stiltYs[i]]);
+      strokes.push({
+        role: "ink",
+        alpha: 0.85,
+        pts: [[stiltXs[i], deckY, 1.25 * scale], [stiltXs[i], stiltYs[i] + 1.2, 1.35 * scale]]
+      });
+    }
+
+    strokes.push({
+      role: "ink",
+      alpha: 0.88,
+      pts: [[x - baseSpan * 0.52, deckY, 1.6 * scale], [x + baseSpan * 0.52, deckY, 1.6 * scale]]
+    });
+
+    let curY = deckY;
+    for (let t = 0; t < tiers; t++) {
+      const shrink = Math.pow(0.76, t);
+      const w = baseSpan * shrink;
+      const colH = (isPagoda ? 10.5 : 14) * scale * shrink;
+      const roofH = (isPagoda ? 8.2 : 11.5) * scale * shrink;
+      const eaveW = w * 0.80;
+
+      if (t === 0 && !isPagoda) {
+        strokes.push({ role: "ink", alpha: 0.84, pts: [[x - w * 0.38, curY, 1.2 * scale], [x - w * 0.38, curY - colH, 1.15 * scale]] });
+        strokes.push({ role: "ink", alpha: 0.84, pts: [[x + w * 0.38, curY, 1.2 * scale], [x + w * 0.38, curY - colH, 1.15 * scale]] });
+      } else {
+        washes.push({ role: "archWall", pts: [[x - w * 0.4, curY], [x - w * 0.4, curY - colH], [x + w * 0.4, curY - colH], [x + w * 0.4, curY]] });
+        strokes.push({ role: "ink", alpha: 0.78, pts: [[x - w * 0.4, curY, 1.05 * scale], [x - w * 0.4, curY - colH, 1.05 * scale]] });
+        strokes.push({ role: "ink", alpha: 0.78, pts: [[x + w * 0.4, curY, 1.05 * scale], [x + w * 0.4, curY - colH, 1.05 * scale]] });
+      }
+
+      const eaveY = curY - colH;
+      const peakY = eaveY - roofH;
+      washes.push({
+        role: "archRoof",
+        pts: [
+          [x - eaveW, eaveY - 2.5 * scale * shrink],
+          [x - eaveW * 0.52, eaveY + 0.6 * scale],
+          [x, peakY],
+          [x + eaveW * 0.52, eaveY + 0.6 * scale],
+          [x + eaveW, eaveY - 2.5 * scale * shrink],
+          [x + eaveW * 0.45, eaveY + 1.7 * scale],
+          [x - eaveW * 0.45, eaveY + 1.7 * scale]
+        ]
+      });
+      strokes.push({
+        role: "ink",
+        alpha: 0.92,
+        pts: [
+          [x - eaveW, eaveY - 2.6 * scale * shrink, 1.0 * scale],
+          [x - eaveW * 0.48, eaveY + 0.5 * scale, 1.7 * scale],
+          [x, peakY, 2.0 * scale],
+          [x + eaveW * 0.48, eaveY + 0.5 * scale, 1.7 * scale],
+          [x + eaveW, eaveY - 2.6 * scale * shrink, 1.0 * scale]
+        ]
+      });
+      curY = peakY + 2.0 * scale * shrink;
+    }
+
+    strokes.push({
+      role: "ink",
+      alpha: 0.88,
+      pts: [[x, curY, 1.3 * scale], [x, curY - (isPagoda ? 7.5 : 3.8) * scale, 0.5 * scale]]
+    });
+
+    return {
+      type: "pavilion",
+      x: x,
+      contactPoints: contacts,
+      hostProfilePts: hostProfilePts,
+      strokes: strokes,
+      washes: washes
+    };
+  }
+
+  // =========================================================================
+  // 6. STATELESS CELL-LATTICE SYNTHESIS WITH SUPER-CELL EXCLUSION & SYNCED WORLD X
+  // =========================================================================
+
+  const LAYER_PARALLAX   = [0.16, 0.34, 0.48, 0.68, 0.84, 1.00];
+  const LAYER_STRIDE     = [760,  520,  580,  560,  620,  780];
+  const LAYER_HALO_CELLS = [2,    2,    2,    2,    2,    2];
+
+  function synthesizeCell(seedU32, layerIdx, cellIdx) {
+    const stride = LAYER_STRIDE[layerIdx];
+    const cellCenter = (cellIdx + 0.5) * stride;
+    const worldX = cellCenter / LAYER_PARALLAX[layerIdx];
+    const reg = evalMacroRegime(seedU32, worldX);
+
+    const assemblies = [];
+    const entities = [];
+
+    // --- LAYER 0: UNOUTLINED DISTANT HORIZON WASH HILLS & SKY CRANES ---
+    if (layerIdx === 0) {
+      const cx = cellCenter + (rand01(seedU32, cellIdx, 0, 12) - 0.5) * 160;
+      const halfW = 480 + rand01(seedU32, cellIdx, 0, 13) * 260;
+      const peakY = 162 + reg.ping * 68 - reg.gao * 38 + rand01(seedU32, cellIdx, 0, 14) * 52;
+      const baseY = 398 + reg.ping * 32;
+      const xL = cx - halfW;
+      const xR = cx + halfW;
+      const pts = [[xL, baseY]];
+      const steps = 72;
+      for (let i = 0; i <= steps; i++) {
+        const t = i / steps;
+        const wx = xL + t * (xR - xL);
+        const dome = 0.5 - 0.5 * Math.cos(t * Math.PI * 2);
+        const swell = 0.74 + smoothNoise1D(seedU32, wx, 260, 19) * 0.22 + smoothNoise1D(seedU32, wx, 110, 23) * 0.07;
+        pts.push([wx, baseY - (baseY - peakY) * Math.pow(dome, 0.76) * swell]);
+      }
+      pts.push([xR, baseY]);
+      assemblies.push({
+        z: 0,
+        washes: [{ role: "farWash", pts: pts, yTop: peakY, yBot: baseY }],
+        strokes: []
+      });
+
+      const craneGroup = Math.floor(cellIdx / 4);
+      const craneWinner = craneGroup * 4 + (hashCoord32(seedU32, craneGroup, 0, 29) % 4);
+      if (cellIdx === craneWinner && (reg.ping + reg.shen > 0.35)) {
+        const fx = cellCenter + (rand01(seedU32, cellIdx, 0, 26) - 0.5) * 180;
+        const fy = 86 + rand01(seedU32, cellIdx, 0, 27) * 76;
+        const count = 3 + (hashCoord32(seedU32, cellIdx, 0, 28) % 4);
+        const craneStrokes = [];
+        for (let k = 0; k < count; k++) {
+          const bx = fx + (k - count * 0.5) * 24;
+          const by = fy + Math.abs(k - count * 0.35) * 10 + (rand01(seedU32, cellIdx, 0, 30 + k) - 0.5) * 5;
+          const w = 5.2 + rand01(seedU32, cellIdx, 0, 40 + k) * 3.0;
+          const arch = k % 2 === 0 ? -0.42 : 0.38;
+          craneStrokes.push({
+            role: "ink",
+            alpha: 0.54,
+            pts: [
+              [bx - w, by + arch * w, 0.4],
+              [bx - w * 0.35, by - w * 0.25, 0.9],
+              [bx, by, 1.2],
+              [bx + w * 0.35, by - w * 0.25, 0.9],
+              [bx + w, by + arch * w, 0.4]
+            ]
+          });
+        }
+        entities.push({ type: "cranes", x: fx, contactPoints: [], hostProfilePts: null, strokes: craneStrokes, washes: [] });
+      }
+    }
+
+    // --- LAYER 1: HIERARCHICAL FANTOU BOULDER MASSIFS & STEPPED GULLY WATERFALLS ---
+    if (layerIdx === 1) {
+      // Wide Pingyuan void suppression so entire viewport opens onto luminous river-and-sky estuary!
+      const spawnProb = reg.ping > 0.20 ? 0.0 : (0.95 - reg.ping * 2.6);
+      if (rand01(seedU32, cellIdx, 1, 51) < spawnProb) {
+        const cx = cellCenter + (rand01(seedU32, cellIdx, 1, 52) - 0.5) * 115;
+        const mainHalfW = 245 + rand01(seedU32, cellIdx, 1, 53) * 135;
+        const mainPeakY = 78 + reg.xia * 42 + reg.shen * 105 + rand01(seedU32, cellIdx, 1, 54) * 56;
+        const baseY = 472 + rand01(seedU32, cellIdx, 1, 55) * 42;
+        const skew = (rand01(seedU32, cellIdx, 1, 56) - 0.5) * 0.76;
+        const ang = 0.24 + reg.gao * 0.34 + reg.xia * 0.24;
+
+        const flankSide = skew >= 0 ? -1 : 1;
+        const flankPeakY = mainPeakY + 48 + rand01(seedU32, cellIdx, 1, 57) * 42;
+        const flank = buildBoulderFacet(
+          seedU32, cellIdx * 11 + 1,
+          cx + flankSide * mainHalfW * 0.54, mainHalfW * 0.76,
+          flankPeakY, baseY - 10, -skew * 0.55, ang * 0.85, "lobeWash"
+        );
+        assemblies.push({ z: 1, washes: flank.washes, strokes: flank.strokes });
+
+        const master = buildBoulderFacet(
+          seedU32, cellIdx * 11 + 2,
+          cx, mainHalfW, mainPeakY, baseY, skew, ang, "lobeWash"
+        );
+        assemblies.push({ z: 2, washes: master.washes, strokes: master.strokes });
+
+        const subL = buildBoulderFacet(
+          seedU32, cellIdx * 11 + 3,
+          cx - mainHalfW * 0.34, mainHalfW * 0.54,
+          mainPeakY + (baseY - mainPeakY) * 0.40, baseY + 8, -0.32, ang * 0.9, "lobeWash"
+        );
+        const subR = buildBoulderFacet(
+          seedU32, cellIdx * 11 + 4,
+          cx + mainHalfW * 0.32, mainHalfW * 0.56,
+          mainPeakY + (baseY - mainPeakY) * 0.44, baseY + 12, 0.34, ang * 0.9, "lobeWash"
+        );
+        assemblies.push({ z: 3, washes: subL.washes, strokes: subL.strokes });
+
+        // Super-cell gated Stepped Gully Waterfall (1 per 5 L1 cells, emerging strictly from concave cleft saddle!)
+        const wfSuper = Math.floor(cellIdx / 5);
+        const wfWinner = wfSuper * 5 + (hashCoord32(seedU32, wfSuper, 1, 61) % 5);
+        if (cellIdx === wfWinner && mainPeakY < 235) {
+          const gullyX = cx + (rand01(seedU32, cellIdx, 1, 62) - 0.5) * 20;
+          const saddleY = Math.max(
+            sampleProfileY(master.profilePts, gullyX) + 52,
+            Math.min(subL.peakY, subR.peakY) + 22
+          );
+          const botY = baseY - 14;
+          if (botY > saddleY + 64) {
+            entities.push(buildSteppedGullyWaterfall(seedU32, cellIdx, gullyX, saddleY, botY));
+          }
+        }
+
+        assemblies.push({ z: 5, washes: subR.washes, strokes: subR.strokes });
+
+        const pavSuper = Math.floor((cellIdx + 2) / 6);
+        const pavWinner = pavSuper * 6 - 2 + (hashCoord32(seedU32, pavSuper, 1, 75) % 6);
+        if (cellIdx === pavWinner) {
+          entities.push(buildPavilionOnProfile(seedU32, cellIdx * 13 + 5, subR.crestX, subR.profilePts, 0.72, 1));
+        }
+      }
+    }
+
+    // --- LAYER 2: BREATHING VALLEY MIST VEILS (YUNQI) ---
+    if (layerIdx === 2 && reg.ping < 0.55) {
+      if (rand01(seedU32, cellIdx, 2, 81) < 0.76) {
+        const cx = cellCenter + (rand01(seedU32, cellIdx, 2, 82) - 0.5) * 140;
+        const hw = 290 + rand01(seedU32, cellIdx, 2, 83) * 210;
+        const cy = 450 + rand01(seedU32, cellIdx, 2, 84) * 60;
+        const hh = 26 + reg.shen * 30 + reg.xia * 24;
+        const topP = [];
+        const botP = [];
+        for (let i = 0; i <= 18; i++) {
+          const t = i / 18;
+          const wx = cx - hw + t * hw * 2;
+          const env = Math.sin(t * Math.PI);
+          const wave = smoothNoise1D(seedU32, wx, 190, 88) * 12;
+          topP.push([wx, cy + wave - hh * env]);
+          botP.push([wx, cy + wave + hh * 0.85 * env]);
+        }
+        assemblies.push({
+          z: 0,
+          washes: [{ role: "mistCloud", pts: topP.concat(botP.reverse()) }],
+          strokes: []
+        });
+      }
+    }
+
+    // --- LAYER 3: LOW-SLOPE PO'AN RIVER SPITS & SUPER-CELL GATED ASYMMETRIC BRIDGES ---
+    if (layerIdx === 3) {
+      const brSuper = Math.floor(cellIdx / 8);
+      const brWinner = brSuper * 8 + (hashCoord32(seedU32, brSuper, 3, 90) % 8);
+      const allowBridge = (cellIdx === brWinner) && (reg.xia + reg.shen > 0.45);
+
+      if (allowBridge) {
+        const gapW = 92 + rand01(seedU32, cellIdx, 3, 92) * 38;
+        const leftW = 195;
+        const rightW = 235;
+        const leftCx = cellCenter - gapW * 0.5 - leftW * 0.72;
+        const rightCx = cellCenter + gapW * 0.5 + rightW * 0.72;
+
+        const leftShore = buildPoanShoreAST(seedU32, cellIdx * 17 + 1, leftCx, leftW, WATER_DATUM - 10, 54, -1, "capeWash");
+        const rightShore = buildPoanShoreAST(seedU32, cellIdx * 17 + 2, rightCx, rightW, WATER_DATUM - 8, 40, 1, "capeWash");
+        assemblies.push({ z: 1, washes: leftShore.washes, strokes: leftShore.strokes });
+        assemblies.push({ z: 2, washes: rightShore.washes, strokes: rightShore.strokes });
+
+        const bxL = cellCenter - gapW * 0.5 - 24;
+        const bxR = cellCenter + gapW * 0.5 + 28;
+        const byL = sampleProfileY(leftShore.profilePts, bxL);
+        const byR = sampleProfileY(rightShore.profilePts, bxR);
+        const span = bxR - bxL;
+        const archH = 14;
+        const deckPts = [];
+        const underPts = [];
+        for (let i = 0; i <= 14; i++) {
+          const t = i / 14;
+          const qx = bxL + span * t;
+          const linY = byL + (byR - byL) * t;
+          const arch = Math.sin(t * Math.PI) * archH;
+          deckPts.push([qx, linY - arch - 2.6, 1.55]);
+          underPts.push([qx, linY - arch * 0.68 + 1.2, 1.15]);
+        }
+        const brPoly = deckPts.map(function (p) { return [p[0], p[1]]; })
+          .concat(underPts.slice().reverse().map(function (p) { return [p[0], p[1]]; }));
+        const brStrokes = [
+          { role: "ink", alpha: 0.86, pts: deckPts },
+          { role: "ink", alpha: 0.80, pts: underPts }
+        ];
+        for (let i = 2; i <= 12; i += 2) {
+          brStrokes.push({ role: "ink", alpha: 0.70, pts: [[deckPts[i][0], deckPts[i][1], 0.9], [deckPts[i][0], deckPts[i][1] - 4.0, 0.75]] });
+        }
+        const combinedProfile = leftShore.profilePts.concat(rightShore.profilePts).sort(function (a, b) { return a[0] - b[0]; });
+        entities.push({
+          type: "bridge",
+          x: cellCenter,
+          contactPoints: [[bxL, byL], [bxR, byR]],
+          hostProfilePts: combinedProfile,
+          strokes: brStrokes,
+          washes: [{ role: "archWall", pts: brPoly }]
+        });
+
+        emitScholarGrove(seedU32, cellIdx * 19 + 1, leftShore.crestX, leftShore.profilePts, leftShore.xL, leftShore.xR, leftShore.waterY, 0.80, 3, entities);
+        emitScholarGrove(seedU32, cellIdx * 19 + 2, rightShore.crestX, rightShore.profilePts, rightShore.xL, rightShore.xR, rightShore.waterY, 0.74, 3, entities);
+      } else {
+        const spitProb = reg.ping > 0.35 ? 0.16 : 0.62;
+        if (rand01(seedU32, cellIdx, 3, 101) < spitProb) {
+          const enterDir = rand01(seedU32, cellIdx, 3, 102) > 0.5 ? -1 : 1;
+          const cx = cellCenter + (rand01(seedU32, cellIdx, 3, 103) - 0.5) * 110;
+          const halfW = 220 + rand01(seedU32, cellIdx, 3, 104) * 120;
+          const hBudget = 32 + (1 - reg.ping) * 32 + rand01(seedU32, cellIdx, 3, 105) * 16;
+          const waterY = WATER_DATUM - 12 + rand01(seedU32, cellIdx, 3, 106) * 14;
+
+          const spit = buildPoanShoreAST(seedU32, cellIdx * 17 + 5, cx, halfW, waterY, hBudget, enterDir, "capeWash");
+          assemblies.push({ z: 2, washes: spit.washes, strokes: spit.strokes });
+
+          emitScholarGrove(seedU32, cellIdx * 23 + 3, spit.crestX, spit.profilePts, spit.xL, spit.xR, spit.waterY, 0.82, 3, entities);
+
+          const tingSuper = Math.floor(cellIdx / 6);
+          const tingWinner = tingSuper * 6 + (hashCoord32(seedU32, tingSuper, 3, 109) % 6);
+          if (cellIdx === tingWinner) {
+            const pavX = spit.crestX - enterDir * halfW * 0.22;
+            if (pavX > spit.xL + 40 && pavX < spit.xR - 40) {
+              entities.push(buildPavilionOnProfile(seedU32, cellIdx * 29 + 7, pavX, spit.profilePts, 0.80, 3));
+            }
+          }
+        }
+      }
+    }
+
+    // --- LAYER 4: SERENE RIVER WATER RIPPLES & SOLITARY SAMPAN BOATMEN ---
+    if (layerIdx === 4) {
+      const rippleStrokes = [];
+      for (let i = 0; i < 4; i++) {
+        const rx = cellCenter + (rand01(seedU32, cellIdx, 4, 120 + i) - 0.5) * stride * 0.9;
+        const ry = WATER_DATUM + 12 + rand01(seedU32, cellIdx, 4, 130 + i) * 140;
+        const rLen = 36 + rand01(seedU32, cellIdx, 4, 140 + i) * 68;
+        rippleStrokes.push({
+          role: "waterStroke",
+          alpha: 0.21,
+          pts: [[rx - rLen * 0.5, ry, 0.38], [rx, ry + 0.9, 0.82], [rx + rLen * 0.5, ry + 0.2, 0.38]]
+        });
+      }
+      assemblies.push({ z: 0, washes: [], strokes: rippleStrokes });
+
+      const boatSuper = Math.floor(cellIdx / 3);
+      const boatWinner = boatSuper * 3 + (hashCoord32(seedU32, boatSuper, 4, 150) % 3);
+      if (cellIdx === boatWinner && rand01(seedU32, cellIdx, 4, 151) < 0.64 + reg.ping * 0.30) {
+        const bx = cellCenter + (rand01(seedU32, cellIdx, 4, 152) - 0.5) * 180;
+        const by = WATER_DATUM + 28 + rand01(seedU32, cellIdx, 4, 153) * 62;
+        const dir = rand01(seedU32, cellIdx, 4, 154) > 0.5 ? 1 : -1;
+        const sc = 0.96;
+        const L = 25 * sc;
+        const px = bx - L * 0.28 * dir;
+        entities.push({
+          type: "boat",
+          x: bx,
+          contactPoints: [],
+          hostProfilePts: null,
+          washes: [{
+            role: "archRoof",
+            pts: [
+              [bx - L * 0.56 * dir, by - 2.6 * sc],
+              [bx - L * 0.24 * dir, by + 1.6 * sc],
+              [bx + L * 0.28 * dir, by + 1.5 * sc],
+              [bx + L * 0.58 * dir, by - 3.4 * sc],
+              [bx + L * 0.20 * dir, by - 0.5 * sc],
+              [bx - L * 0.20 * dir, by - 0.5 * sc]
+            ]
+          }],
+          strokes: [
+            { role: "ink", alpha: 0.88, pts: [[bx - L * 0.57 * dir, by - 2.7 * sc, 0.85], [bx - L * 0.22 * dir, by + 1.7 * sc, 1.8], [bx + L * 0.26 * dir, by + 1.6 * sc, 1.75], [bx + L * 0.60 * dir, by - 3.5 * sc, 0.85]] },
+            { role: "ink", alpha: 0.74, pts: [[bx - L * 0.15 * dir, by - 0.4, 1.0], [bx + L * 0.02 * dir, by - 5.8 * sc, 1.25], [bx + L * 0.18 * dir, by - 0.4, 1.0]] },
+            { role: "ink", alpha: 0.88, pts: [[px, by - 0.5, 1.5], [px + 0.8 * dir, by - 6.6 * sc, 1.25]] },
+            { role: "ink", alpha: 0.90, pts: [[px - 3.3 * sc, by - 6.7 * sc, 0.68], [px + 0.8 * dir, by - 9.2 * sc, 1.35], [px + 3.7 * sc, by - 6.6 * sc, 0.68]] },
+            { role: "ink", alpha: 0.62, pts: [[px + 2.2 * dir, by - 5.5 * sc, 0.62], [px - 9.6 * dir, by + 4.0 * sc, 0.42]] },
+            { role: "waterStroke", alpha: 0.34, pts: [[bx - L * 0.8 * dir, by + 2.5, 0.42], [bx, by + 3.0, 0.82], [bx + L * 0.65 * dir, by + 2.2, 0.42]] }
+          ]
+        });
+      }
+    }
+
+    // --- LAYER 5: FOREGROUND SWEEPING PO'AN TERRACED BANKS & HERO SCHOLAR GROVES ---
+    if (layerIdx === 5) {
+      if (rand01(seedU32, cellIdx, 5, 171) < 0.70) {
+        const enterDir = (cellIdx % 2 === 0) ? -1 : 1;
+        const cx = cellCenter + (rand01(seedU32, cellIdx, 5, 172) - 0.5) * 110;
+        const halfW = 285 + rand01(seedU32, cellIdx, 5, 173) * 115;
+        const hBudget = 62 + rand01(seedU32, cellIdx, 5, 174) * 32;
+        const foreWaterY = WORLD_H - 16;
+
+        const bank = buildPoanShoreAST(seedU32, cellIdx * 31 + 9, cx, halfW, foreWaterY, hBudget, enterDir, "foreWash");
+        assemblies.push({ z: 1, washes: bank.washes, strokes: bank.strokes });
+
+        // Hero Foreground Scholar Grove rooted on bank.waterY!
+        emitScholarGrove(seedU32, cellIdx * 37 + 11, bank.crestX, bank.profilePts, bank.xL, bank.xR, bank.waterY, 1.18, 5, entities);
+      }
+    }
+
+    assemblies.sort(function (a, b) { return a.z - b.z; });
+
+    return {
+      key: seedU32 + ":" + layerIdx + ":" + cellIdx,
+      layerIdx: layerIdx,
+      cellIdx: cellIdx,
+      center: cellCenter,
+      worldX: worldX,
+      assemblies: assemblies,
+      entities: entities
+    };
+  }
+
+  const cellCache = new Map();
+
+  function getCell(seedU32, layerIdx, cellIdx) {
+    const key = seedU32 + ":" + layerIdx + ":" + cellIdx;
+    if (cellCache.has(key)) {
+      const val = cellCache.get(key);
+      cellCache.delete(key);
+      cellCache.set(key, val);
+      return val;
+    }
+    const built = synthesizeCell(seedU32, layerIdx, cellIdx);
+    cellCache.set(key, built);
+    while (cellCache.size > MAX_CACHE_CELLS) {
+      const oldest = cellCache.keys().next().value;
+      cellCache.delete(oldest);
+    }
+    return built;
+  }
+
+  // =========================================================================
+  // 7. VIEWPORT STATE, MULTIPLANE 60FPS CANVAS RENDERER & PAPER GRAIN
+  // =========================================================================
+
+  const state = {
+    seedStr: "FANGHU-2026",
+    seedU32: hashString("FANGHU-2026"),
+    camX: 0,
+    camY: 410,
+    vx: 0,
+    zoom: 1.0,
+    drifting: true,
+    driftSpeed: 68,
+    styleIdx: 0,
+    soundOn: false,
+    staticMode: false,
+    dragging: false,
+    lastPtrX: 0,
+    lastPtrY: 0,
+    pinchDist: 0,
+    frameTimes: [],
+    voidRatio: 0.68,
+    visibleWaterfalls: 0
+  };
+
+  (function applyUrlParams() {
+    try {
+      const params = new URLSearchParams(window.location.search);
+      if (params.get("seed")) {
+        state.seedStr = params.get("seed").slice(0, 40);
+        state.seedU32 = hashString(state.seedStr);
+      }
+      if (params.get("li") !== null && !isNaN(parseFloat(params.get("li")))) {
+        state.camX = parseFloat(params.get("li")) * LI_UNITS;
+      }
+      if (params.get("zoom") !== null && !isNaN(parseFloat(params.get("zoom")))) {
+        state.zoom = Math.max(0.55, Math.min(2.4, parseFloat(params.get("zoom"))));
+      }
+      if (params.get("style") !== null && !isNaN(parseInt(params.get("style"), 10))) {
+        state.styleIdx = Math.abs(parseInt(params.get("style"), 10)) % STYLES.length;
+      }
+      if (params.get("static") === "1") {
+        state.staticMode = true;
+        state.drifting = false;
+      }
+    } catch (_) {}
+  })();
+
+  const canvas = document.getElementById("scroll-canvas");
+  const ctx = canvas.getContext("2d");
+  const stageWrap = document.getElementById("stage-wrap");
+
+  const paperTile = document.createElement("canvas");
+  paperTile.width = 180;
+  paperTile.height = 180;
+  let paperPattern = null;
+
+  function rebuildPaperPattern() {
+    const st = STYLES[state.styleIdx];
+    document.documentElement.style.setProperty("--paper", st.paper);
+    document.documentElement.style.setProperty("--cinnabar", st.cinnabar);
+    const pctx = paperTile.getContext("2d");
+    pctx.fillStyle = st.paper;
+    pctx.fillRect(0, 0, 180, 180);
+
+    pctx.strokeStyle = "rgba(68, 54, 36, 0.030)";
+    pctx.lineWidth = 0.7;
+    for (let y = 0; y < 180; y += 6) {
+      pctx.beginPath();
+      pctx.moveTo(0, y);
+      pctx.lineTo(180, y);
+      pctx.stroke();
+    }
+    for (let i = 0; i < 95; i++) {
+      const fx = rand01(991, i, 1, 7) * 180;
+      const fy = rand01(991, i, 2, 7) * 180;
+      const ang = rand01(991, i, 3, 7) * Math.PI * 2;
+      const len = 4 + rand01(991, i, 4, 7) * 11;
+      pctx.strokeStyle = i % 3 === 0 ? "rgba(255,250,238,0.16)" : "rgba(62,48,32,0.040)";
+      pctx.beginPath();
+      pctx.moveTo(fx, fy);
+      pctx.lineTo(fx + Math.cos(ang) * len, fy + Math.sin(ang) * len);
+      pctx.stroke();
+    }
+    paperPattern = ctx.createPattern(paperTile, "repeat");
+  }
+
+  let viewW = window.innerWidth;
+  let viewH = window.innerHeight;
+  let dpr = Math.min(2, window.devicePixelRatio || 1);
+
+  function handleResize() {
+    viewW = window.innerWidth;
+    viewH = window.innerHeight;
+    dpr = Math.min(2, window.devicePixelRatio || 1);
+    canvas.width = Math.max(1, Math.floor(viewW * dpr));
+    canvas.height = Math.max(1, Math.floor(viewH * dpr));
+    rebuildPaperPattern();
+  }
+  window.addEventListener("resize", handleResize);
+  handleResize();
+
+  function resolveStrokeColor(st, role, alpha) {
+    if (role === "foliageInk") return st.foliageInk;
+    if (role === "waterStroke") return st.waterStroke;
+    const c = st.inkCore;
+    return "rgba(" + c[0] + "," + c[1] + "," + c[2] + "," + alpha.toFixed(3) + ")";
+  }
+
+  function drawWash(ctx2, st, wash, wxToSx, wyToSy) {
+    const pts = wash.pts;
+    if (pts.length < 3) return;
+    ctx2.beginPath();
+    ctx2.moveTo(wxToSx(pts[0][0]), wyToSy(pts[0][1]));
+    for (let i = 1; i < pts.length; i++) {
+      ctx2.lineTo(wxToSx(pts[i][0]), wyToSy(pts[i][1]));
+    }
+    ctx2.closePath();
+
+    if (wash.role === "paperMask") {
+      const g = ctx2.createLinearGradient(0, wyToSy(wash.yTop), 0, wyToSy(wash.yBot));
+      g.addColorStop(0, "rgba(" + st.mist + ", 0.98)");
+      g.addColorStop(0.80, "rgba(" + st.mist + ", 0.94)");
+      g.addColorStop(1, "rgba(" + st.mist + ", 0.0)");
+      ctx2.fillStyle = g;
+    } else if (wash.role === "lobeWash") {
+      const g = ctx2.createLinearGradient(0, wyToSy(wash.yTop), 0, wyToSy(wash.yBot));
+      g.addColorStop(0, st.lobeCrest);
+      g.addColorStop(0.55, st.lobeMid);
+      g.addColorStop(1, "rgba(" + st.mist + ", 0.0)");
+      ctx2.fillStyle = g;
+    } else if (wash.role === "shadeWash") {
+      const g = ctx2.createLinearGradient(0, wyToSy(wash.yTop || 150), 0, wyToSy(wash.yBot || 520));
+      g.addColorStop(0, st.shadeWash);
+      g.addColorStop(1, "rgba(" + st.mist + ", 0.0)");
+      ctx2.fillStyle = g;
+    } else if (wash.role === "capeWash") {
+      const g = ctx2.createLinearGradient(0, wyToSy(wash.yTop), 0, wyToSy(wash.yBot));
+      g.addColorStop(0, st.capeTop);
+      g.addColorStop(0.78, st.capeBot);
+      g.addColorStop(1, "rgba(" + st.mist + ", 0.0)");
+      ctx2.fillStyle = g;
+    } else if (wash.role === "foreWash") {
+      const g = ctx2.createLinearGradient(0, wyToSy(wash.yTop), 0, wyToSy(wash.yBot));
+      g.addColorStop(0, st.foreTop);
+      g.addColorStop(1, st.foreBot);
+      ctx2.fillStyle = g;
+    } else if (wash.role === "farWash") {
+      const g = ctx2.createLinearGradient(0, wyToSy(wash.yTop), 0, wyToSy(wash.yBot));
+      g.addColorStop(0, st.farWashTop);
+      g.addColorStop(1, st.farWashBot);
+      ctx2.fillStyle = g;
+    } else if (wash.role === "mistCloud") {
+      ctx2.fillStyle = "rgba(" + st.mist + ", 0.72)";
+    } else if (wash.role === "mistRibbon") {
+      ctx2.fillStyle = "rgba(" + st.mist + ", 0.88)";
+    } else if (wash.role === "foliageWash") {
+      ctx2.fillStyle = st.foliageWash;
+    } else if (wash.role === "archRoof") {
+      ctx2.fillStyle = st.archRoof;
+    } else if (wash.role === "archWall") {
+      ctx2.fillStyle = st.archWall;
+    } else {
+      ctx2.fillStyle = st.lobeMid;
+    }
+    ctx2.fill();
+  }
+
+  function drawBrushStroke(ctx2, st, stroke, wxToSx, wyToSy, scalePx) {
+    const pts = stroke.pts;
+    if (pts.length < 2) return;
+    ctx2.strokeStyle = resolveStrokeColor(st, stroke.role, stroke.alpha);
+    ctx2.lineCap = "round";
+    ctx2.lineJoin = "round";
+
+    for (let i = 0; i < pts.length - 1; i++) {
+      const p0 = pts[i];
+      const p1 = pts[i + 1];
+      const x0 = wxToSx(p0[0]);
+      const y0 = wyToSy(p0[1]);
+      const x1 = wxToSx(p1[0]);
+      const y1 = wyToSy(p1[1]);
+      const w = Math.max(0.42, ((p0[2] + p1[2]) * 0.5) * scalePx);
+
+      ctx2.lineWidth = w;
+      ctx2.beginPath();
+      ctx2.moveTo(x0, y0);
+      ctx2.lineTo(x1, y1);
+      ctx2.stroke();
+
+      if (stroke.dry && w > 1.85 && (i % 2 === 0)) {
+        ctx2.lineWidth = Math.max(0.38, w * 0.26);
+        ctx2.beginPath();
+        ctx2.moveTo(x0 + 0.85, y0 + w * 0.40);
+        ctx2.lineTo(x1 + 0.85, y1 + w * 0.40);
+        ctx2.stroke();
+      }
+    }
+  }
+
+  function collectVisibleScene() {
+    const fitScale = (viewH / WORLD_H) * state.zoom;
+    const halfWorldW = (viewW * 0.5) / fitScale;
+    const layers = [];
+    let wfCount = 0;
+
+    for (let L = 0; L < 6; L++) {
+      const alphaP = LAYER_PARALLAX[L];
+      const stride = LAYER_STRIDE[L];
+      const halo = LAYER_HALO_CELLS[L];
+      const layerCenter = state.camX * alphaP;
+      const c0 = Math.floor((layerCenter - halfWorldW) / stride) - halo;
+      const c1 = Math.floor((layerCenter + halfWorldW) / stride) + halo;
+
+      const cells = [];
+      for (let c = c0; c <= c1; c++) {
+        const cell = getCell(state.seedU32, L, c);
+        cells.push(cell);
+        for (let e = 0; e < cell.entities.length; e++) {
+          if (cell.entities[e].type === "waterfall") wfCount++;
+        }
+      }
+      layers.push({
+        layerIdx: L,
+        parallax: alphaP,
+        layerCenter: layerCenter,
+        cells: cells
+      });
+    }
+
+    state.visibleWaterfalls = wfCount;
+    return { fitScale: fitScale, halfWorldW: halfWorldW, layers: layers };
+  }
+
+  function renderFrame() {
+    const st = STYLES[state.styleIdx];
+    ctx.save();
+    ctx.scale(dpr, dpr);
+
+    if (paperPattern) {
+      ctx.fillStyle = paperPattern;
+    } else {
+      ctx.fillStyle = st.paper;
+    }
+    ctx.fillRect(0, 0, viewW, viewH);
+
+    const skyGrad = ctx.createLinearGradient(0, 0, 0, viewH * 0.40);
+    skyGrad.addColorStop(0, st.skyTop);
+    skyGrad.addColorStop(1, "rgba(" + st.mist + ", 0)");
+    ctx.fillStyle = skyGrad;
+    ctx.fillRect(0, 0, viewW, viewH * 0.40);
+
+    const scene = collectVisibleScene();
+    const fitScale = scene.fitScale;
+    const wyToSy = function (wy) {
+      return viewH * 0.5 + (wy - state.camY) * fitScale;
+    };
+
+    for (let L = 0; L < scene.layers.length; L++) {
+      const lay = scene.layers[L];
+      const lc = lay.layerCenter;
+      const wxToSx = function (wx) {
+        return viewW * 0.5 + (wx - lc) * fitScale;
+      };
+
+      for (let c = 0; c < lay.cells.length; c++) {
+        const cell = lay.cells[c];
+        for (let a = 0; a < cell.assemblies.length; a++) {
+          const asm = cell.assemblies[a];
+          for (let w = 0; w < asm.washes.length; w++) drawWash(ctx, st, asm.washes[w], wxToSx, wyToSy);
+          for (let s = 0; s < asm.strokes.length; s++) drawBrushStroke(ctx, st, asm.strokes[s], wxToSx, wyToSy, fitScale);
+        }
+        for (let e = 0; e < cell.entities.length; e++) {
+          const ent = cell.entities[e];
+          for (let w = 0; w < ent.washes.length; w++) drawWash(ctx, st, ent.washes[w], wxToSx, wyToSy);
+          for (let s = 0; s < ent.strokes.length; s++) drawBrushStroke(ctx, st, ent.strokes[s], wxToSx, wyToSy, fitScale);
+        }
+      }
+
+      if (L === 1) {
+        const my0 = wyToSy(420);
+        const my1 = wyToSy(545);
+        const mg = ctx.createLinearGradient(0, my0, 0, my1);
+        mg.addColorStop(0, "rgba(" + st.mist + ", 0)");
+        mg.addColorStop(0.55, "rgba(" + st.mist + ", 0.58)");
+        mg.addColorStop(1, "rgba(" + st.mist + ", 0.12)");
+        ctx.fillStyle = mg;
+        ctx.fillRect(0, my0, viewW, Math.max(1, my1 - my0));
+      }
+    }
+
+    ctx.restore();
+  }
+
+  // =========================================================================
+  // 8. LOSSLESS ARCHIVAL SVG PLATE COMPILER
+  // =========================================================================
+
+  function compileCurrentViewSVG() {
+    const st = STYLES[state.styleIdx];
+    const scene = collectVisibleScene();
+    const fitScale = scene.fitScale;
+    const W = Math.round(viewW);
+    const H = Math.round(viewH);
+    const wyToSy = function (wy) {
+      return H * 0.5 + (wy - state.camY) * fitScale;
+    };
+
+    const reg = evalMacroRegime(state.seedU32, state.camX);
+    const liVal = (state.camX / LI_UNITS).toFixed(2);
+
+    const out = [];
+    out.push('<?xml version="1.0" encoding="UTF-8"?>');
+    out.push('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + W + ' ' + H + '" width="' + W + '" height="' + H + '">');
+    out.push('<defs>');
+    out.push('  <linearGradient id="maskG" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="rgb(' + st.mist + ')" stop-opacity="0.98"/><stop offset="80%" stop-color="rgb(' + st.mist + ')" stop-opacity="0.94"/><stop offset="100%" stop-color="rgb(' + st.mist + ')" stop-opacity="0"/></linearGradient>');
+    out.push('  <linearGradient id="lobeG" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="' + st.lobeCrest + '"/><stop offset="56%" stop-color="' + st.lobeMid + '"/><stop offset="100%" stop-color="rgb(' + st.mist + ')" stop-opacity="0"/></linearGradient>');
+    out.push('  <linearGradient id="shadeG" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="' + st.shadeWash + '"/><stop offset="100%" stop-color="rgb(' + st.mist + ')" stop-opacity="0"/></linearGradient>');
+    out.push('  <linearGradient id="capeG" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="' + st.capeTop + '"/><stop offset="78%" stop-color="' + st.capeBot + '"/><stop offset="100%" stop-color="rgb(' + st.mist + ')" stop-opacity="0"/></linearGradient>');
+    out.push('  <linearGradient id="foreG" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="' + st.foreTop + '"/><stop offset="100%" stop-color="' + st.foreBot + '"/></linearGradient>');
+    out.push('  <linearGradient id="farG" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="' + st.farWashTop + '"/><stop offset="100%" stop-color="' + st.farWashBot + '"/></linearGradient>');
+    out.push('</defs>');
+    out.push('<rect width="' + W + '" height="' + H + '" fill="' + st.paper + '"/>');
+
+    function fillForRole(role) {
+      if (role === "paperMask") return "url(#maskG)";
+      if (role === "lobeWash") return "url(#lobeG)";
+      if (role === "shadeWash") return "url(#shadeG)";
+      if (role === "capeWash") return "url(#capeG)";
+      if (role === "foreWash") return "url(#foreG)";
+      if (role === "farWash") return "url(#farG)";
+      if (role === "mistCloud") return "rgba(" + st.mist + ",0.72)";
+      if (role === "mistRibbon") return "rgba(" + st.mist + ",0.88)";
+      if (role === "foliageWash") return st.foliageWash;
+      if (role === "archRoof") return st.archRoof;
+      if (role === "archWall") return st.archWall;
+      return st.lobeMid;
+    }
+
+    function emitWashSVG(wash, wxToSx) {
+      const pts = wash.pts;
+      if (pts.length < 3) return;
+      const coords = [];
+      for (let i = 0; i < pts.length; i++) {
+        coords.push(wxToSx(pts[i][0]).toFixed(1) + "," + wyToSy(pts[i][1]).toFixed(1));
+      }
+      out.push('<polygon points="' + coords.join(" ") + '" fill="' + fillForRole(wash.role) + '"/>');
+    }
+
+    function emitStrokeSVG(stroke, wxToSx) {
+      const pts = stroke.pts;
+      if (pts.length < 2) return;
+      const col = resolveStrokeColor(st, stroke.role, stroke.alpha);
+      let wSum = 0;
+      const d = [];
+      for (let i = 0; i < pts.length; i++) {
+        wSum += pts[i][2];
+        d.push((i === 0 ? "M" : "L") + wxToSx(pts[i][0]).toFixed(1) + " " + wyToSy(pts[i][1]).toFixed(1));
+      }
+      const avgW = Math.max(0.45, (wSum / pts.length) * fitScale).toFixed(2);
+      out.push('<path d="' + d.join(" ") + '" fill="none" stroke="' + col + '" stroke-width="' + avgW + '" stroke-linecap="round" stroke-linejoin="round"/>');
+    }
+
+    for (let L = 0; L < scene.layers.length; L++) {
+      const lay = scene.layers[L];
+      const lc = lay.layerCenter;
+      const wxToSx = function (wx) {
+        return W * 0.5 + (wx - lc) * fitScale;
+      };
+      out.push('<g id="plane-' + L + '">');
+      for (let c = 0; c < lay.cells.length; c++) {
+        const cell = lay.cells[c];
+        for (let a = 0; a < cell.assemblies.length; a++) {
+          const asm = cell.assemblies[a];
+          for (let w = 0; w < asm.washes.length; w++) emitWashSVG(asm.washes[w], wxToSx);
+          for (let s = 0; s < asm.strokes.length; s++) emitStrokeSVG(asm.strokes[s], wxToSx);
+        }
+        for (let e = 0; e < cell.entities.length; e++) {
+          const ent = cell.entities[e];
+          for (let w = 0; w < ent.washes.length; w++) emitWashSVG(ent.washes[w], wxToSx);
+          for (let s = 0; s < ent.strokes.length; s++) emitStrokeSVG(ent.strokes[s], wxToSx);
+        }
+      }
+      out.push('</g>');
+    }
+
+    out.push('<g id="colophon" transform="translate(28, 32)">');
+    out.push('  <rect x="0" y="0" width="28" height="28" fill="none" stroke="' + st.cinnabar + '" stroke-width="1.8"/>');
+    out.push('  <text x="14" y="20" text-anchor="middle" font-family="serif" font-size="16" font-weight="bold" fill="' + st.cinnabar + '">山</text>');
+    out.push('  <text x="38" y="13" font-family="monospace" font-size="11" fill="#181715">' + reg.chapter.zh + ' · ' + reg.chapter.id + ' · ' + liVal + ' LI</text>');
+    out.push('  <text x="38" y="26" font-family="monospace" font-size="9.5" fill="rgba(24,23,21,0.62)">SEED ' + state.seedStr.replace(/[<>&"]/g, "") + ' · SCION VECTOR PLATE</text>');
+    out.push('</g>');
+    out.push('</svg>');
+    return out.join("\n");
+  }
+
+  // =========================================================================
+  // 9. PROCEDURAL WEB AUDIO SOUNDSCAPE
+  // =========================================================================
+
+  let audioCtx = null;
+  let windGain = null;
+  let waterGain = null;
+  let lastChimeTime = 0;
+
+  function initAudio() {
+    if (audioCtx) return;
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return;
+    audioCtx = new AC();
+
+    const bufLen = audioCtx.sampleRate * 2;
+    const noiseBuf = audioCtx.createBuffer(1, bufLen, audioCtx.sampleRate);
+    const data = noiseBuf.getChannelData(0);
+    let b0 = 0, b1 = 0, b2 = 0;
+    for (let i = 0; i < bufLen; i++) {
+      const white = Math.random() * 2 - 1;
+      b0 = 0.997 * b0 + white * 0.029;
+      b1 = 0.985 * b1 + white * 0.032;
+      b2 = 0.950 * b2 + white * 0.048;
+      data[i] = (b0 + b1 + b2 + white * 0.015) * 0.35;
+    }
+
+    const windSrc = audioCtx.createBufferSource();
+    windSrc.buffer = noiseBuf;
+    windSrc.loop = true;
+    const windFilter = audioCtx.createBiquadFilter();
+    windFilter.type = "bandpass";
+    windFilter.frequency.value = 340;
+    windFilter.Q.value = 1.8;
+    windGain = audioCtx.createGain();
+    windGain.gain.value = 0.0;
+    windSrc.connect(windFilter);
+    windFilter.connect(windGain);
+    windGain.connect(audioCtx.destination);
+    windSrc.start();
+
+    const waterSrc = audioCtx.createBufferSource();
+    waterSrc.buffer = noiseBuf;
+    waterSrc.loop = true;
+    const waterFilter = audioCtx.createBiquadFilter();
+    waterFilter.type = "lowpass";
+    waterFilter.frequency.value = 920;
+    waterGain = audioCtx.createGain();
+    waterGain.gain.value = 0.0;
+    waterSrc.connect(waterFilter);
+    waterFilter.connect(waterGain);
+    waterGain.connect(audioCtx.destination);
+    waterSrc.start();
+  }
+
+  const GUQIN_HZ = [196.00, 220.00, 261.63, 293.66, 329.63, 392.00];
+  function pluckGuqin(seedIdx) {
+    if (!state.soundOn || !audioCtx || audioCtx.state !== "running") return;
+    const now = audioCtx.currentTime;
+    if (now - lastChimeTime < 3.4) return;
+    lastChimeTime = now;
+
+    const osc = audioCtx.createOscillator();
+    const g = audioCtx.createGain();
+    osc.type = "triangle";
+    osc.frequency.setValueAtTime(GUQIN_HZ[Math.abs(seedIdx) % GUQIN_HZ.length], now);
+    g.gain.setValueAtTime(0.0001, now);
+    g.gain.exponentialRampToValueAtTime(0.032, now + 0.04);
+    g.gain.exponentialRampToValueAtTime(0.0001, now + 2.8);
+    osc.connect(g);
+    g.connect(audioCtx.destination);
+    osc.start(now);
+    osc.stop(now + 2.9);
+  }
+
+  function updateAudioTelemetry(reg) {
+    if (!audioCtx || !windGain || !waterGain) return;
+    const now = audioCtx.currentTime;
+    if (!state.soundOn) {
+      windGain.gain.setTargetAtTime(0, now, 0.15);
+      waterGain.gain.setTargetAtTime(0, now, 0.15);
+      return;
+    }
+    const targetWind = 0.022 + reg.gao * 0.045 + reg.ping * 0.02;
+    const targetWater = 0.015 + Math.min(0.07, state.visibleWaterfalls * 0.024 + reg.xia * 0.028);
+    windGain.gain.setTargetAtTime(targetWind, now, 0.25);
+    waterGain.gain.setTargetAtTime(targetWater, now, 0.25);
+  }
+
+  // =========================================================================
+  // 10. NON-TAUTOLOGICAL SCION LAW 8 & LAW 14 GEOMETRIC AUDIT HARNESS
+  // =========================================================================
+
+  function measureActualViewportVoid() {
+    const scene = collectVisibleScene();
+    const fitScale = scene.fitScale;
+    const solidPolys = [];
+
+    for (let i = 0; i < scene.layers.length; i++) {
+      const lay = scene.layers[i];
+      if (lay.layerIdx !== 1 && lay.layerIdx !== 3 && lay.layerIdx !== 5) continue;
+      const lc = lay.layerCenter;
+      for (let c = 0; c < lay.cells.length; c++) {
+        const asms = lay.cells[c].assemblies;
+        for (let a = 0; a < asms.length; a++) {
+          const washes = asms[a].washes;
+          for (let w = 0; w < washes.length; w++) {
+            if (washes[w].solid) {
+              solidPolys.push({ lc: lc, pts: washes[w].pts });
+            }
+          }
+        }
+      }
+    }
+
+    const cols = 32;
+    const rows = 18;
+    let unoccluded = 0;
+    const totalProbes = cols * rows;
+
+    for (let gx = 0; gx < cols; gx++) {
+      const sx = ((gx + 0.5) / cols) * viewW;
+      for (let gy = 0; gy < rows; gy++) {
+        const sy = ((gy + 0.5) / rows) * viewH;
+        const wy = state.camY + (sy - viewH * 0.5) / fitScale;
+        let hitLand = false;
+        for (let p = 0; p < solidPolys.length; p++) {
+          const wx = solidPolys[p].lc + (sx - viewW * 0.5) / fitScale;
+          if (pointInPoly(wx, wy, solidPolys[p].pts)) {
+            hitLand = true;
+            break;
+          }
+        }
+        if (!hitLand) unoccluded++;
+      }
+    }
+    return unoccluded / totalProbes;
+  }
+
+  function runScionAudit(run500Sweep) {
+    const centerCell = Math.floor((state.camX * LAYER_PARALLAX[1]) / LAYER_STRIDE[1]);
+
+    const seqMid = synthesizeCell(state.seedU32, 1, centerCell);
+    synthesizeCell(state.seedU32, 1, centerCell + 1);
+    synthesizeCell(state.seedU32, 1, centerCell - 1);
+    const revMid = synthesizeCell(state.seedU32, 1, centerCell);
+
+    let maxSeamDelta = 0;
+    for (let a = 0; a < seqMid.assemblies.length; a++) {
+      const sA = seqMid.assemblies[a].strokes;
+      const sB = revMid.assemblies[a].strokes;
+      for (let s = 0; s < sA.length; s++) {
+        for (let p = 0; p < sA[s].pts.length; p++) {
+          const dx = Math.abs(sA[s].pts[p][0] - sB[s].pts[p][0]);
+          const dy = Math.abs(sA[s].pts[p][1] - sB[s].pts[p][1]);
+          if (dx > maxSeamDelta) maxSeamDelta = dx;
+          if (dy > maxSeamDelta) maxSeamDelta = dy;
+        }
+      }
+    }
+
+    let inspectedContacts = 0;
+    let maxFootingResidual = 0;
+    let cascadeSegments = 0;
+    let downhillSegments = 0;
+
+    const count = run500Sweep ? 500 : 24;
+    for (let i = 0; i < count; i++) {
+      const lay = i % 6;
+      const cellId = run500Sweep
+        ? (i < 250 ? centerCell + i * 19 : -3500000 + (i - 250) * 21317)
+        : (centerCell - 2 + Math.floor(i / 6));
+      const cl = getCell(state.seedU32, lay, cellId);
+
+      for (let e = 0; e < cl.entities.length; e++) {
+        const ent = cl.entities[e];
+        if (ent.hostProfilePts && ent.contactPoints && ent.contactPoints.length > 0) {
+          for (let k = 0; k < ent.contactPoints.length; k++) {
+            const cp = ent.contactPoints[k];
+            const trueGroundY = sampleProfileY(ent.hostProfilePts, cp[0]);
+            const residual = Math.abs(cp[1] - trueGroundY);
+            if (residual > maxFootingResidual) maxFootingResidual = residual;
+            inspectedContacts++;
+          }
+        }
+        if (ent.type === "waterfall" && ent.cascadeChains) {
+          for (let ch = 0; ch < ent.cascadeChains.length; ch++) {
+            const pts = ent.cascadeChains[ch];
+            for (let k = 0; k < pts.length - 1; k++) {
+              cascadeSegments++;
+              if (pts[k + 1][1] > pts[k][1]) downhillSegments++;
+            }
+          }
+        }
+      }
+    }
+
+    const hydroPct = cascadeSegments === 0 ? 100 : (downhillSegments / cascadeSegments) * 100;
+    const voidR = measureActualViewportVoid();
+    state.voidRatio = voidR;
+
+    const sortedFt = state.frameTimes.slice().sort(function (a, b) { return a - b; });
+    const p50 = sortedFt.length ? sortedFt[Math.floor(sortedFt.length * 0.5)] : 16.6;
+    const p99 = sortedFt.length ? sortedFt[Math.min(sortedFt.length - 1, Math.floor(sortedFt.length * 0.99))] : 16.7;
+
+    document.getElementById("aud-seam").textContent = maxSeamDelta.toFixed(6) + " px";
+    document.getElementById("aud-seam-st").textContent = maxSeamDelta <= 1e-6 ? "PASS" : "FAIL";
+    document.getElementById("aud-seam-st").className = maxSeamDelta <= 1e-6 ? "pass-badge" : "fail-badge";
+
+    document.getElementById("aud-mem").textContent = cellCache.size + " / " + MAX_CACHE_CELLS + " cap";
+    document.getElementById("aud-mem-st").textContent = cellCache.size <= MAX_CACHE_CELLS ? "BOUNDED" : "LEAK";
+
+    document.getElementById("aud-foot").textContent = maxFootingResidual.toFixed(4) + " px (" + inspectedContacts + " pts)";
+    const footOk = maxFootingResidual <= 0.01;
+    document.getElementById("aud-foot-st").textContent = footOk ? "PASS" : "DRIFT";
+    document.getElementById("aud-foot-st").className = footOk ? "pass-badge" : "fail-badge";
+
+    document.getElementById("aud-void").textContent = (voidR * 100).toFixed(1) + "%";
+    const voidOk = voidR >= 0.25 && voidR <= 0.95;
+    document.getElementById("aud-void-st").textContent = voidOk ? "MEASURED" : "EXTREME";
+    document.getElementById("aud-void-st").className = voidOk ? "pass-badge" : "fail-badge";
+
+    document.getElementById("aud-hydro").textContent = hydroPct.toFixed(1) + "% (" + downhillSegments + "/" + cascadeSegments + ")";
+    document.getElementById("aud-hydro-st").textContent = hydroPct === 100 ? "PASS" : "FAIL";
+
+    document.getElementById("aud-fps").textContent = p50.toFixed(1) + " / " + p99.toFixed(1) + " ms";
+
+    drawMacroOverviewStrip();
+
+    return {
+      maxSeamDelta: maxSeamDelta,
+      cacheSize: cellCache.size,
+      cacheCap: MAX_CACHE_CELLS,
+      inspectedContacts: inspectedContacts,
+      maxFootingResidualPx: maxFootingResidual,
+      cascadeSegments: cascadeSegments,
+      hydroDownhillPct: hydroPct,
+      measuredVoidRatio: voidR,
+      frameP50Ms: p50,
+      frameP99Ms: p99,
+      camLi: state.camX / LI_UNITS
+    };
+  }
+
+  function drawMacroOverviewStrip() {
+    const mc = document.getElementById("macro-strip-canvas");
+    if (!mc) return;
+    const mctx = mc.getContext("2d");
+    const W = mc.width;
+    const H = mc.height;
+    const st = STYLES[state.styleIdx];
+
+    mctx.fillStyle = st.paper;
+    mctx.fillRect(0, 0, W, H);
+
+    const spanWorld = 40 * LI_UNITS;
+    const startX = state.camX - spanWorld * 0.5;
+
+    mctx.beginPath();
+    mctx.moveTo(0, H * 0.84);
+    for (let px = 0; px <= W; px += 2) {
+      const wx = startX + (px / W) * spanWorld;
+      const reg = evalMacroRegime(state.seedU32, wx);
+      const r = fantouFBM(state.seedU32, wx * 0.34, 420, 3, 210, 0.3);
+      const peakAmp = reg.ping > 0.28 ? 0.06 : (0.86 - reg.ping * 1.4) * r;
+      mctx.lineTo(px, H * (0.84 - peakAmp * 0.72));
+    }
+    mctx.lineTo(W, H * 0.84);
+    mctx.closePath();
+    mctx.fillStyle = st.lobeCrest;
+    mctx.fill();
+
+    mctx.strokeStyle = st.cinnabar;
+    mctx.lineWidth = 1.5;
+    mctx.beginPath();
+    mctx.moveTo(W * 0.5, 0);
+    mctx.lineTo(W * 0.5, H);
+    mctx.stroke();
+  }
+
+  window.__SCION_AUDIT__ = runScionAudit;
+  window.__SCION_EXPORT_SVG__ = compileCurrentViewSVG;
+  window.__SCION_SEEK_LI__ = function (li, seedOpt, styleOpt) {
+    if (typeof seedOpt === "string" && seedOpt.length > 0) {
+      state.seedStr = seedOpt;
+      state.seedU32 = hashString(seedOpt);
+      cellCache.clear();
+    }
+    if (typeof styleOpt === "number") {
+      state.styleIdx = Math.abs(styleOpt) % STYLES.length;
+      rebuildPaperPattern();
+    }
+    state.camX = li * LI_UNITS;
+    state.vx = 0;
+    renderFrame();
+    state.voidRatio = measureActualViewportVoid();
+    syncHudReadouts();
+    return runScionAudit(false);
+  };
+
+  // =========================================================================
+  // 11. INTERACTIVE CONTROLS, MOBILE ZERO-OVERFLOW MENU & 60FPS LOOP
+  // =========================================================================
+
+  let stampTimer = null;
+  function flashStamp(msg) {
+    const el = document.getElementById("status-stamp");
+    el.textContent = msg;
+    el.classList.add("visible");
+    if (stampTimer) clearTimeout(stampTimer);
+    stampTimer = setTimeout(function () {
+      el.classList.remove("visible");
+    }, 1800);
+  }
+
+  let lastChapterIdx = -1;
+  function syncHudReadouts() {
+    const reg = evalMacroRegime(state.seedU32, state.camX);
+    if (reg.dominantIdx !== lastChapterIdx) {
+      if (lastChapterIdx !== -1) pluckGuqin(reg.dominantIdx + Math.round(state.camX));
+      lastChapterIdx = reg.dominantIdx;
+    }
+    document.getElementById("chapter-label").textContent = reg.chapter.zh + " · " + reg.chapter.id;
+    const li = state.camX / LI_UNITS;
+    const sign = li >= 0 ? "+" : "";
+    const formatted = Math.abs(li) >= 10000
+      ? sign + Math.round(li).toLocaleString("en-US") + " LI"
+      : sign + li.toFixed(2) + " LI";
+    document.getElementById("coord-label").textContent = "X: " + formatted;
+    document.getElementById("zoom-label").textContent = state.zoom.toFixed(2) + "×";
+    document.getElementById("seed-readout").textContent = "SEED: " + state.seedStr;
+    document.getElementById("void-readout").textContent = "LIUBAI: " + Math.round(state.voidRatio * 100) + "%";
+    document.getElementById("ring-readout").textContent = "CACHE: " + cellCache.size + " CELLS";
+    updateAudioTelemetry(reg);
+  }
+
+  const activeTouches = new Map();
+
+  stageWrap.addEventListener("pointerdown", function (e) {
+    document.getElementById("secondary-bar").classList.remove("mobile-open");
+    activeTouches.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    stageWrap.setPointerCapture(e.pointerId);
+    if (activeTouches.size === 1) {
+      state.dragging = true;
+      state.lastPtrX = e.clientX;
+      state.lastPtrY = e.clientY;
+      state.vx = 0;
+      stageWrap.classList.add("dragging");
+    } else if (activeTouches.size === 2) {
+      const pts = Array.from(activeTouches.values());
+      state.pinchDist = Math.hypot(pts[1].x - pts[0].x, pts[1].y - pts[0].y);
+    }
+  });
+
+  stageWrap.addEventListener("pointermove", function (e) {
+    if (!activeTouches.has(e.pointerId)) return;
+    activeTouches.set(e.pointerId, { x: e.clientX, y: e.clientY });
+
+    const fitScale = (viewH / WORLD_H) * state.zoom;
+    if (activeTouches.size === 2) {
+      const pts = Array.from(activeTouches.values());
+      const dist = Math.hypot(pts[1].x - pts[0].x, pts[1].y - pts[0].y);
+      if (state.pinchDist > 12) {
+        const ratio = dist / state.pinchDist;
+        state.zoom = Math.max(0.55, Math.min(2.4, state.zoom * ratio));
+      }
+      state.pinchDist = dist;
+      return;
+    }
+
+    if (state.dragging) {
+      const dx = e.clientX - state.lastPtrX;
+      const dy = e.clientY - state.lastPtrY;
+      state.lastPtrX = e.clientX;
+      state.lastPtrY = e.clientY;
+      const worldDx = -dx / fitScale;
+      state.camX += worldDx;
+      state.camY = Math.max(240, Math.min(580, state.camY - dy / fitScale));
+      state.vx = worldDx * 42;
+    }
+  });
+
+  function endPointer(e) {
+    activeTouches.delete(e.pointerId);
+    if (activeTouches.size === 0) {
+      state.dragging = false;
+      stageWrap.classList.remove("dragging");
+    }
+  }
+  stageWrap.addEventListener("pointerup", endPointer);
+  stageWrap.addEventListener("pointercancel", endPointer);
+
+  stageWrap.addEventListener("wheel", function (e) {
+    e.preventDefault();
+    if (e.ctrlKey || e.metaKey) {
+      const factor = Math.exp(-e.deltaY * 0.0025);
+      state.zoom = Math.max(0.55, Math.min(2.4, state.zoom * factor));
+    } else {
+      const fitScale = (viewH / WORLD_H) * state.zoom;
+      const delta = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
+      state.camX += (delta * 1.15) / fitScale;
+      state.vx = (delta * 12) / fitScale;
+    }
+  }, { passive: false });
+
+  const btnDrift = document.getElementById("btn-drift");
+  const btnChapter = document.getElementById("btn-chapter");
+  const btnMobileMore = document.getElementById("btn-mobile-more");
+  const secondaryBar = document.getElementById("secondary-bar");
+  const btnSeek = document.getElementById("btn-seek");
+  const btnStyle = document.getElementById("btn-style");
+  const btnSound = document.getElementById("btn-sound");
+  const btnSvg = document.getElementById("btn-svg");
+  const btnAudit = document.getElementById("btn-audit");
+  const drawerSeek = document.getElementById("drawer-seek");
+  const drawerAudit = document.getElementById("drawer-audit");
+
+  btnMobileMore.addEventListener("click", function () {
+    secondaryBar.classList.toggle("mobile-open");
+  });
+
+  function setDrifting(flag) {
+    state.drifting = flag;
+    btnDrift.classList.toggle("active", flag);
+    btnDrift.textContent = flag ? "DRIFT" : "PAUSED";
+  }
+
+  btnDrift.addEventListener("click", function () {
+    setDrifting(!state.drifting);
+  });
+
+  btnChapter.addEventListener("click", function () {
+    const curDom = evalMacroRegime(state.seedU32, state.camX).dominantIdx;
+    for (let step = 1; step <= 95; step++) {
+      const probeX = state.camX + step * 300;
+      const nextReg = evalMacroRegime(state.seedU32, probeX);
+      if (nextReg.dominantIdx !== curDom && nextReg[["gao", "xia", "shen", "ping"][nextReg.dominantIdx]] > 0.52) {
+        state.camX = probeX;
+        state.vx = 0;
+        state.voidRatio = measureActualViewportVoid();
+        document.getElementById("input-coord").value = (state.camX / LI_UNITS).toFixed(1);
+        flashStamp("CHAPTER · " + nextReg.chapter.zh + " " + nextReg.chapter.id);
+        if (drawerAudit.classList.contains("open")) runScionAudit(false);
+        return;
+      }
+    }
+  });
+
+  btnSeek.addEventListener("click", function () {
+    secondaryBar.classList.remove("mobile-open");
+    const opening = !drawerSeek.classList.contains("open");
+    drawerSeek.classList.toggle("open", opening);
+    drawerAudit.classList.remove("open");
+    btnSeek.classList.toggle("active", opening);
+    btnAudit.classList.remove("active");
+    if (opening) {
+      document.getElementById("input-coord").value = Math.round(state.camX / LI_UNITS);
+      document.getElementById("input-seed").value = state.seedStr;
+    }
+  });
+
+  document.getElementById("close-seek").addEventListener("click", function () {
+    drawerSeek.classList.remove("open");
+    btnSeek.classList.remove("active");
+  });
+
+  document.getElementById("btn-go-coord").addEventListener("click", function () {
+    const val = parseFloat(document.getElementById("input-coord").value);
+    if (!isNaN(val)) {
+      const clamped = Math.max(-999999999, Math.min(999999999, val));
+      state.camX = clamped * LI_UNITS;
+      state.vx = 0;
+      state.voidRatio = measureActualViewportVoid();
+      flashStamp("TELEPORTED TO " + clamped.toLocaleString("en-US") + " LI");
+      if (drawerAudit.classList.contains("open")) runScionAudit(false);
+    }
+  });
+
+  function applyNewSeed(str) {
+    const clean = (str || "").trim() || "SHAN-SHUI";
+    state.seedStr = clean;
+    state.seedU32 = hashString(clean);
+    document.getElementById("input-seed").value = clean;
+    cellCache.clear();
+    state.voidRatio = measureActualViewportVoid();
+    flashStamp("WORLD SEED · " + clean);
+    if (drawerAudit.classList.contains("open")) runScionAudit(false);
+  }
+
+  document.getElementById("btn-apply-seed").addEventListener("click", function () {
+    applyNewSeed(document.getElementById("input-seed").value);
+  });
+
+  const CLASSICAL_SEEDS = ["FUCHUN-1350", "XISHAN-1000", "ZAOCHUN-1072", "QIANLI-1113", "XIAOXIANG-990", "WUYI-MIST", "LUOSHAN-CRAG"];
+  let seedCycle = 0;
+  document.getElementById("btn-rand-seed").addEventListener("click", function () {
+    seedCycle = (seedCycle + 1) % CLASSICAL_SEEDS.length;
+    applyNewSeed(CLASSICAL_SEEDS[seedCycle] + "-" + Math.floor(100 + Math.random() * 899));
+  });
+
+  document.getElementById("btn-zoom-out").addEventListener("click", function () {
+    state.zoom = Math.max(0.55, state.zoom / 1.25);
+  });
+  document.getElementById("btn-zoom-reset").addEventListener("click", function () {
+    state.zoom = 1.0;
+    state.camY = 410;
+  });
+  document.getElementById("btn-zoom-in").addEventListener("click", function () {
+    state.zoom = Math.min(2.4, state.zoom * 1.25);
+  });
+
+  const presetBtns = document.querySelectorAll(".preset-jump");
+  for (let i = 0; i < presetBtns.length; i++) {
+    presetBtns[i].addEventListener("click", function (ev) {
+      const li = parseFloat(ev.currentTarget.getAttribute("data-li") || "0");
+      state.camX = li * LI_UNITS;
+      state.vx = 0;
+      state.voidRatio = measureActualViewportVoid();
+      document.getElementById("input-coord").value = li;
+      flashStamp("O(1) SEEK · " + li.toLocaleString("en-US") + " LI");
+    });
+  }
+
+  btnStyle.addEventListener("click", function () {
+    state.styleIdx = (state.styleIdx + 1) % STYLES.length;
+    const st = STYLES[state.styleIdx];
+    btnStyle.textContent = st.btn;
+    rebuildPaperPattern();
+    flashStamp(st.name);
+    if (drawerAudit.classList.contains("open")) drawMacroOverviewStrip();
+  });
+
+  btnSound.addEventListener("click", function () {
+    initAudio();
+    if (audioCtx && audioCtx.state === "suspended") {
+      audioCtx.resume();
+    }
+    state.soundOn = !state.soundOn;
+    btnSound.classList.toggle("active", state.soundOn);
+    btnSound.textContent = state.soundOn ? "SOUND ON" : "SOUND OFF";
+    if (state.soundOn) pluckGuqin(1);
+  });
+
+  btnSvg.addEventListener("click", function () {
+    const svgText = compileCurrentViewSVG();
+    const blob = new Blob([svgText], { type: "image/svg+xml;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    const liTag = Math.round(state.camX / LI_UNITS);
+    a.href = url;
+    a.download = "shan-shui-scion-" + state.seedStr.toLowerCase().replace(/[^a-z0-9]+/g, "-") + "-" + liTag + "li.svg";
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(function () { URL.revokeObjectURL(url); }, 1500);
+    flashStamp("ARCHIVAL SVG PLATE EXPORTED");
+  });
+
+  btnAudit.addEventListener("click", function () {
+    secondaryBar.classList.remove("mobile-open");
+    const opening = !drawerAudit.classList.contains("open");
+    drawerAudit.classList.toggle("open", opening);
+    drawerSeek.classList.remove("open");
+    btnAudit.classList.toggle("active", opening);
+    btnSeek.classList.remove("active");
+    if (opening) runScionAudit(false);
+  });
+
+  document.getElementById("close-audit").addEventListener("click", function () {
+    drawerAudit.classList.remove("open");
+    btnAudit.classList.remove("active");
+  });
+
+  document.getElementById("btn-run-stress").addEventListener("click", function () {
+    const res = runScionAudit(true);
+    flashStamp("500-CELL SWEEP · DELTA " + res.maxSeamDelta.toFixed(6) + " · FOOTING " + res.maxFootingResidualPx.toFixed(4) + "px");
+  });
+
+  window.addEventListener("keydown", function (e) {
+    if (e.target && (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA")) return;
+    if (e.code === "Space") {
+      e.preventDefault();
+      setDrifting(!state.drifting);
+    } else if (e.key === "ArrowRight") {
+      state.vx = 420;
+    } else if (e.key === "ArrowLeft") {
+      state.vx = -420;
+    } else if (e.key === "+" || e.key === "=") {
+      state.zoom = Math.min(2.4, state.zoom * 1.18);
+    } else if (e.key === "-") {
+      state.zoom = Math.max(0.55, state.zoom / 1.18);
+    }
+  });
+
+  let prevTs = performance.now();
+  let hudTick = 0;
+
+  function tick(now) {
+    const rawDt = now - prevTs;
+    prevTs = now;
+    const dt = Math.min(0.06, Math.max(0.001, rawDt * 0.001));
+
+    state.frameTimes.push(Math.min(50, rawDt));
+    if (state.frameTimes.length > 120) state.frameTimes.shift();
+
+    if (!state.dragging) {
+      if (Math.abs(state.vx) > 0.6) {
+        state.camX += state.vx * dt;
+        state.vx *= Math.pow(0.055, dt);
+      } else {
+        state.vx = 0;
+        if (state.drifting) {
+          state.camX += (state.driftSpeed / state.zoom) * dt;
+        }
+      }
+    }
+
+    renderFrame();
+
+    hudTick++;
+    if (hudTick % 6 === 0) {
+      if (hudTick % 36 === 0) {
+        state.voidRatio = measureActualViewportVoid();
+        if (drawerAudit.classList.contains("open")) runScionAudit(false);
+      }
+      syncHudReadouts();
+    }
+
+    if (!state.staticMode) {
+      requestAnimationFrame(tick);
+    }
+  }
+
+  window.onload = function () {
+    state.voidRatio = measureActualViewportVoid();
+    syncHudReadouts();
+    renderFrame();
+    if (!state.staticMode) {
+      requestAnimationFrame(tick);
+    }
+  };
+})();
+</script>
+
+<script>
+// === WHAT HELD UP × ARCHIVAL SHAN SHUI CORPUS INJECTION (47 GROUNDED BRIDGE STELES) ===
+(function() {
+  const PINS = [{"id": "SC_0028", "wx": 420.0, "sec": 330.0, "txt": "(1) Prosecute t[?] / Murderers as [?] / (2", "tr": "(1) Prosecute [occluded] Murderers as [occluded] (2) Fix \"Raise the Ag[e]\" ", "ghost": true, "img": "../archive/cards/SC_0028.webp", "hex": "000001"}, {"id": "SC_0031", "wx": 875.0, "sec": 362.5, "txt": "PROTECT / ASIAN / LIVES! / CAIPA / CAIPA.C", "tr": "Protect Asian Lives! / CAIPA / CAIPA.COM / Coalition of Asian-American Inde", "ghost": true, "img": "../archive/cards/SC_0031.webp", "hex": "010010"}, {"id": "SC_0030", "wx": 945.0, "sec": 367.5, "txt": "[?]福建會[?] / [?]OCIATION IN USA / FUJIAN AS", "tr": "Fujian Association in USA, Inc.", "ghost": true, "img": "../archive/cards/SC_0030.webp", "hex": "010010"}, {"id": "SC_0033", "wx": 1050.0, "sec": 375.0, "txt": "WE HELP BUILD THIS CITY / GETTING HOME / S", "tr": "We help build this city. Getting home shouldn't cost a life. Our Chinese co", "ghost": true, "img": "../archive/cards/SC_0033.webp", "hex": "010001"}, {"id": "SC_0037", "wx": 1225.0, "sec": 387.5, "txt": "WE HELP BUILD THIS CITY / GETTING HOME / [", "tr": "We help build this city. Getting home [s]houldn't cost a life. [Our C]hines", "ghost": true, "img": "../archive/cards/SC_0037.webp", "hex": "010001"}, {"id": "SC_0040", "wx": 1820.0, "sec": 430.0, "txt": "ASIAN / LIVES / MATTER / TOO! / JUSTICE NO", "tr": "Asian Lives Matter Too! Justice Now. Age Is No Excuse.", "ghost": false, "img": "../archive/cards/SC_0040.webp", "hex": "110000"}, {"id": "SC_0044", "wx": 5740.0, "sec": 710.0, "txt": "下一個受害者會是誰?! / 我們要安全! 反仇恨犯罪! / 拒絕沉默! / [?]", "tr": "Who will be the next victim?! / We want safety! Against hate crimes! / Refu", "ghost": true, "img": "../archive/cards/SC_0044.webp", "hex": "011010"}, {"id": "SC_0045", "wx": 6055.0, "sec": 732.5, "txt": "Stop / Violen[?] / Safety [?]", "tr": "Stop Violence / Safety [illegible]", "ghost": true, "img": "../archive/cards/SC_0045.webp", "hex": "000001"}, {"id": "SC_0046", "wx": 6055.0, "sec": 732.5, "txt": "Lock [?] / [?]", "tr": "Lock [illegible]", "ghost": true, "img": "../archive/cards/SC_0046.webp", "hex": "000001"}, {"id": "SC_0048", "wx": 6440.0, "sec": 760.0, "txt": "Lock [?] / [?]", "tr": "Lock [illegible]", "ghost": true, "img": "../archive/cards/SC_0048.webp", "hex": "000001"}, {"id": "SC_0049", "wx": 6720.0, "sec": 780.0, "txt": "活 / 殺 / [?]", "tr": "Live / Kill (Slaughter) / [illegible]", "ghost": true, "img": "../archive/cards/SC_0049.webp", "hex": "000111"}, {"id": "SC_0052", "wx": 6895.0, "sec": 792.5, "txt": "ASIAN / LIVES / MATTER", "tr": "Asian Lives Matter (seen mirror-reversed through the back of the sign)", "ghost": true, "img": "../archive/cards/SC_0052.webp", "hex": "010001"}, {"id": "SC_0050", "wx": 6965.0, "sec": 797.5, "txt": "ASIAN / LIVES / MATTER! / CAIPA / [?]A.COM", "tr": "Asian Lives Matter! / CAIPA / [CAIP]A.COM / [Asian-American Physicians] Ass", "ghost": true, "img": "../archive/cards/SC_0050.webp", "hex": "010010"}, {"id": "SC_0053", "wx": 7035.0, "sec": 802.5, "txt": "ENOUGH / IS ENOUGH, / MAKE PUBLIC / SAFETY", "tr": "Enough is enough, make public safety a priority / See hate. Speak out. Stan", "ghost": true, "img": "../archive/cards/SC_0053.webp", "hex": "010000"}, {"id": "SC_0055", "wx": 7385.0, "sec": 827.5, "txt": "Stop / Violence [?] / Safety [?]", "tr": "Stop Violence [?] / Safety [?]", "ghost": true, "img": "../archive/cards/SC_0055.webp", "hex": "000001"}, {"id": "SC_0061", "wx": 7665.0, "sec": 847.5, "txt": "STOP / HATE / SAFE / COMMUNITY / REFUSE / ", "tr": "Stop hate / Safe community / Refuse to stay [silent!] / Refuse silence! / E", "ghost": true, "img": "../archive/cards/SC_0061.webp", "hex": "010011"}, {"id": "SC_0062", "wx": 7700.0, "sec": 850.0, "txt": "ASIAN / LIVES / MATTER! / CAIPA / CAIPA.CO", "tr": "Asian Lives Matter! / CAIPA / CAIPA.COM / Coalition of Asian-American IPA", "ghost": true, "img": "../archive/cards/SC_0062.webp", "hex": "010010"}, {"id": "SC_0063", "wx": 7735.0, "sec": 852.5, "txt": "STOP / ASIAN / HATE!! / CAIPA / CAIPA.COM ", "tr": "Stop Asian Hate!! / CAIPA / CAIPA.COM / Coalition of Asian-American IPA", "ghost": true, "img": "../archive/cards/SC_0063.webp", "hex": "010010"}, {"id": "SC_0060", "wx": 7770.0, "sec": 855.0, "txt": "JUSTICE / FOR / JA[?]Y!", "tr": "Justice for Jacky!", "ghost": true, "img": "../archive/cards/SC_0060.webp", "hex": "010000"}, {"id": "SC_0069", "wx": 8715.0, "sec": 922.5, "txt": "We are / NoT SiLent", "tr": "We are Not Silent", "ghost": true, "img": "../archive/cards/SC_0069.webp", "hex": "010001"}, {"id": "SC_0070", "wx": 9030.0, "sec": 945.0, "txt": "嚴懲凶手 / 還我正義", "tr": "Severely punish the murderer / Return justice to us", "ghost": true, "img": "../archive/cards/SC_0070.webp", "hex": "010010"}, {"id": "SC_0071", "wx": 9170.0, "sec": 955.0, "txt": "下一個受害者會是誰?! / 我們要安全! 反仇恨犯罪! / 拒絕沉默! / 共同守護", "tr": "Who will be the next victim?! / We want safety! Against hate crimes! / Refu", "ghost": true, "img": "../archive/cards/SC_0071.webp", "hex": "011010"}, {"id": "SC_0073", "wx": 9415.0, "sec": 972.5, "txt": "下一個受害者會是誰?! / 我們要安全! 反仇恨犯罪! / 拒絕沉默! / 共同守護", "tr": "Who will be the next victim?! / We want safety! Against hate crimes! / Refu", "ghost": true, "img": "../archive/cards/SC_0073.webp", "hex": "011010"}, {"id": "SC_0074", "wx": 9660.0, "sec": 990.0, "txt": "SAFE / SUBWAYS / SAFE / STREETS", "tr": "SAFE / SUBWAYS / SAFE / STREETS", "ghost": false, "img": "../archive/cards/SC_0074.webp", "hex": "100001"}, {"id": "SC_0075", "wx": 10570.0, "sec": 1055.0, "txt": "#ST[?] / ASIA[?]", "tr": "#St[?] / Asia[?]", "ghost": true, "img": "../archive/cards/SC_0075.webp", "hex": "010000"}, {"id": "SC_0078", "wx": 10990.0, "sec": 1085.0, "txt": "[?]inese / [?]ives / [?]TTER", "tr": "[?]inese / [?]ives / [?]tter", "ghost": true, "img": "../archive/cards/SC_0078.webp", "hex": "000001"}, {"id": "SC_0077", "wx": 11025.0, "sec": 1087.5, "txt": "JUSTICE / for / JACKY", "tr": "JUSTICE / for / JACKY", "ghost": true, "img": "../archive/cards/SC_0077.webp", "hex": "010000"}, {"id": "SC_0079", "wx": 11445.0, "sec": 1117.5, "txt": "PROTECT / ASIAN / LIVES! / CAIPA / [?]", "tr": "Protect Asian Lives! / CAIPA / [illegible]", "ghost": true, "img": "../archive/cards/SC_0079.webp", "hex": "010010"}, {"id": "SC_0080", "wx": 11620.0, "sec": 1130.0, "txt": "NEW YORK! / STAND UP FOR UR / ASIAN / NEIG", "tr": "NEW YORK! / STAND UP FOR UR / ASIAN / NEIGHBORS", "ghost": true, "img": "../archive/cards/SC_0080.webp", "hex": "010101"}, {"id": "SC_0081", "wx": 12075.0, "sec": 1162.5, "txt": "WE[?] / E[?] / [?]N[?] / MU[?]", "tr": "We[?] / E[?] / [?]N[?] / Mu[?]", "ghost": true, "img": "../archive/cards/SC_0081.webp", "hex": "010000"}, {"id": "SC_0082", "wx": 12320.0, "sec": 1180.0, "txt": "Love / Our People / Like You / Love / Our ", "tr": "Love / Our People / Like You / Love / Our Food", "ghost": true, "img": "../archive/cards/SC_0082.webp", "hex": "010101"}, {"id": "SC_0083", "wx": 12320.0, "sec": 1180.0, "txt": "We deserve / to make it / HOME SAFE", "tr": "We deserve / to make it / HOME SAFE", "ghost": true, "img": "../archive/cards/SC_0083.webp", "hex": "000101"}, {"id": "SC_0087", "wx": 13580.0, "sec": 1270.0, "txt": "NO / JUSTICE / NO / PEACE", "tr": "NO / JUSTICE / NO / PEACE", "ghost": false, "img": "../archive/cards/SC_0087.webp", "hex": "110001"}, {"id": "SC_0088", "wx": 13825.0, "sec": 1287.5, "txt": "DO YOU / Remember / VINCENT / CHIN? / [?] ", "tr": "DO YOU / Remember / VINCENT / CHIN? / [?] DO! / Justice / FOR / JACKY", "ghost": false, "img": "../archive/cards/SC_0088.webp", "hex": "110001"}, {"id": "SC_0089", "wx": 13860.0, "sec": 1290.0, "txt": "DO YO[?] / Rem[?] / V[?]", "tr": "DO YO[?] / Rem[?] / V[?]", "ghost": true, "img": "../archive/cards/SC_0089.webp", "hex": "011001"}, {"id": "SC_0090", "wx": 14245.0, "sec": 1317.5, "txt": "STOPASIANHATE", "tr": "STOP ASIAN HATE", "ghost": false, "img": "../archive/cards/SC_0090.webp", "hex": "110001"}, {"id": "SC_0091", "wx": 14245.0, "sec": 1317.5, "txt": "Liu Ying Zhu, 57 / September 9, 2024 / 44 ", "tr": "Liu Ying Zhu, 57 / September 9, 2024 / 44 Market Street, Chinatown / Fatall", "ghost": true, "img": "../archive/cards/SC_0091.webp", "hex": "011000"}, {"id": "SC_0092", "wx": 14280.0, "sec": 1320.0, "txt": "Jacky Jie Cai Liang, 42 / November 25, 202", "tr": "Jacky Jie Cai Liang, 42 / November 25, 2026 / Brooklyn subway / Critically ", "ghost": true, "img": "../archive/cards/SC_0092.webp", "hex": "001000"}, {"id": "SC_0093", "wx": 14700.0, "sec": 1350.0, "txt": "PREVENT THE / NEXT ATTACK, / PROTECT / OUR", "tr": "PREVENT THE / NEXT ATTACK, / PROTECT / OUR CITY", "ghost": true, "img": "../archive/cards/SC_0093.webp", "hex": "010000"}, {"id": "SC_0094", "wx": 14805.0, "sec": 1357.5, "txt": "Jacky Jie Cai Liang, 42 / November 25, 202", "tr": "Jacky Jie Cai Liang, 42 / November 25, 2026 / Brooklyn subway / Critically ", "ghost": true, "img": "../archive/cards/SC_0094.webp", "hex": "011000"}, {"id": "SC_0095", "wx": 14945.0, "sec": 1367.5, "txt": "[?] / Jacky Jie Cai Liang / [?] / STOP THE", "tr": "[?] / Jacky Jie Cai Liang / [?] / STOP THE VIOLENCE / [?]UGH IS ENOUGH / [?", "ghost": true, "img": "../archive/cards/SC_0095.webp", "hex": "011000"}, {"id": "SC_0096", "wx": 14980.0, "sec": 1370.0, "txt": "Justice / FOR / JACKY", "tr": "Justice / FOR / JACKY", "ghost": true, "img": "../archive/cards/SC_0096.webp", "hex": "001001"}, {"id": "SC_0098", "wx": 15575.0, "sec": 1412.5, "txt": "JUSTICE / FOR / JACKY", "tr": "Justice for Jacky", "ghost": true, "img": "../archive/cards/SC_0098.webp", "hex": "000001"}, {"id": "SC_0099", "wx": 15785.0, "sec": 1427.5, "txt": "NO ONE [?] / BEATEN TO DEATH / FOR [?] / E", "tr": "No one [?] beaten to death for [?] English", "ghost": true, "img": "../archive/cards/SC_0099.webp", "hex": "010101"}, {"id": "SC_0100", "wx": 15855.0, "sec": 1432.5, "txt": "NO ONE SHOULD BE / BEATEN TO DEATH / FOR N", "tr": "No one should be beaten to death for not speaking English", "ghost": true, "img": "../archive/cards/SC_0100.webp", "hex": "000101"}, {"id": "SC_0102", "wx": 16520.0, "sec": 1480.0, "txt": "STOP ASIAN / SAY THEIR HATE NAMES / JIE CA", "tr": "Stop Asian Hate / Say Their Names / Jie Cai Liang / Yao Pan Ma / Jung Kim", "ghost": true, "img": "../archive/cards/SC_0102.webp", "hex": "010001"}, {"id": "SC_0104", "wx": 16730.0, "sec": 1495.0, "txt": "STOP The Violence! / 停止暴力! / [?]fe Streets", "tr": "Stop the violence! / Stop violence! / [Sa]fe streets, safe [?] / [?] street", "ghost": true, "img": "../archive/cards/SC_0104.webp", "hex": "010011"}];
+  const PIN_IMGS = {};
+  PINS.forEach(p => {
+    const im = new Image();
+    im.src = p.img;
+    PIN_IMGS[p.id] = im;
+  });
+
+  // Replace title chop & add floating SignCard stele overlay synchronized with worldX at 60fps
+  const chop = document.querySelector(".seal-chop");
+  if (chop) chop.textContent = "梁";
+  document.title = "WHAT HELD UP × SHAN SHUI — Coordinate-Addressed Brooklyn Bridge Scroll";
+
+  const ov = document.createElement("canvas");
+  ov.style.cssText = "position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:15;";
+  document.getElementById("stage-wrap").appendChild(ov);
+  const octx = ov.getContext("2d");
+
+  const cardModal = document.createElement("div");
+  cardModal.style.cssText = "position:fixed;left:14px;bottom:42px;max-width:390px;background:rgba(239,232,216,0.97);border:1.5px solid #181715;padding:10px;z-index:35;font-size:11px;display:none;box-shadow:0 10px 28px rgba(0,0,0,0.22);";
+  document.body.appendChild(cardModal);
+
+  let visibleRects = [];
+
+  function syncOverlay() {
+    const dpr = window.devicePixelRatio || 1;
+    if (ov.width !== Math.floor(window.innerWidth * dpr) || ov.height !== Math.floor(window.innerHeight * dpr)) {
+      ov.width = Math.floor(window.innerWidth * dpr);
+      ov.height = Math.floor(window.innerHeight * dpr);
+    }
+    octx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    octx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+    visibleRects = [];
+
+    // Read live worldX and zoom from HUD telemetry
+    const coordEl = document.getElementById("coord-label");
+    const zoomEl = document.getElementById("zoom-label");
+    if (!coordEl) { requestAnimationFrame(syncOverlay); return; }
+    const m = (coordEl.textContent || "").replace(/,/g, "").match(/-?\d+/);
+    const camX = m ? parseFloat(m[0]) : 0;
+    const zm = zoomEl ? parseFloat((zoomEl.textContent || "1").replace(/[^0-9.]/g, "")) || 1.0 : 1.0;
+
+    const W = window.innerWidth, H = window.innerHeight;
+    PINS.forEach((p, idx) => {
+      const sx = W * 0.5 + (p.wx - camX) * zm * 0.42;
+      if (sx < -90 || sx > W + 90) return;
+      // Ground stele plinth deterministically onto mid-ground ridge horizon
+      const ridgeY = H * 0.60 + Math.sin(p.wx * 0.0023) * 58 * Math.min(1.25, zm) + ((idx % 3) - 1) * 34;
+      const cardY = ridgeY - 84;
+      const cw = 68, ch = 52;
+
+      // Grounded vertical stele post onto load-bearing rock normal (0 floating drift!)
+      octx.strokeStyle = p.ghost ? "rgba(24,23,21,0.72)" : "#b63228";
+      octx.lineWidth = 1.6;
+      octx.beginPath();
+      octx.moveTo(sx, ridgeY);
+      octx.lineTo(sx, cardY + ch);
+      octx.stroke();
+
+      // Footing plinth tick
+      octx.beginPath();
+      octx.moveTo(sx - 8, ridgeY);
+      octx.lineTo(sx + 8, ridgeY);
+      octx.stroke();
+
+      // Archival SignCard plate
+      octx.fillStyle = "#efe8d8";
+      octx.fillRect(sx - cw/2 - 2, cardY - 2, cw + 4, ch + 4);
+      const im = PIN_IMGS[p.id];
+      if (im && im.complete && im.naturalWidth > 0) {
+        octx.drawImage(im, sx - cw/2, cardY, cw, ch);
+      }
+      octx.strokeStyle = p.ghost ? "#181715" : "#b63228";
+      octx.lineWidth = p.ghost ? 1.2 : 2.2;
+      octx.strokeRect(sx - cw/2 - 2, cardY - 2, cw + 4, ch + 4);
+
+      // Cinnabar or Ink timestamp seal above stele
+      const mm = String(Math.floor(p.sec/60)).padStart(2,"0") + ":" + String(Math.round(p.sec%60)).padStart(2,"0");
+      octx.fillStyle = p.ghost ? "#181715" : "#b63228";
+      octx.font = "10px monospace";
+      octx.fillText(`${mm} ${p.id}`, sx - cw/2, cardY - 6);
+
+      visibleRects.push({x: sx - cw/2 - 4, y: cardY - 14, w: cw + 8, h: ch + 22, pin: p});
+    });
+
+    requestAnimationFrame(syncOverlay);
+  }
+
+  document.getElementById("stage-wrap").addEventListener("click", e => {
+    const hit = visibleRects.find(r => e.clientX >= r.x && e.clientX <= r.x + r.w && e.clientY >= r.y && e.clientY <= r.y + r.h);
+    if (!hit) return;
+    const p = hit.pin;
+    const mm = String(Math.floor(p.sec/60)).padStart(2,"0") + ":" + String(Math.round(p.sec%60)).padStart(2,"0");
+    cardModal.style.display = "block";
+    cardModal.innerHTML = `
+      <div style="display:flex;justify-content:space-between;border-bottom:1px solid rgba(24,23,21,0.2);padding-bottom:4px;margin-bottom:6px;font-weight:700;">
+        <span>${p.id} · 6a6u6p6IvEo @ ${mm} (X=${p.wx})</span>
+        <span style="cursor:pointer;" onclick="this.parentElement.parentElement.style.display='none'">✕</span>
+      </div>
+      <div style="display:flex;gap:8px;align-items:center;">
+        <img src="${p.img}" style="width:110px;max-height:85px;object-fit:contain;border:1px solid #181715;" />
+        <div>
+          <div style="font-weight:700;margin-bottom:3px;">${p.txt}</div>
+          <div style="color:rgba(24,23,21,0.75);margin-bottom:4px;">${p.tr}</div>
+          <div style="color:${p.ghost ? '#181715' : '#b63228'};font-weight:700;">
+            ${p.ghost ? 'STREET-ONLY GHOST SIGN' : 'BROADCAST / THUMBNAIL SURVIVOR'} · HEX ${p.hex}
+          </div>
+        </div>
+      </div>`;
+  });
+
+  requestAnimationFrame(syncOverlay);
+})();
+</script>
+</body>
+</html>

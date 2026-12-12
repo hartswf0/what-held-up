@@ -1,0 +1,74 @@
+{
+  "audit_notes": {
+    "critical_finding_1_date_separation": "Raw search results in BB_BLM_2020 spanned six different calendar dates (June 1, June 4, June 7, June 9, June 21, 2020, and May 25, 2021). Cross-camera physical cardboard triangulation (PHYSICAL_INSTANCE) requires exact same-day lock; longitudinal comparison across dates must only compare substrate/slogan distributions.",
+    "critical_finding_2_placard_vs_kinetic_smoke": "Visual thumbnail/frame audit showed Channel 5's 'LA Riots' (6kqOnZaL3Tg) centers on kinetic vehicle fires and graffiti with low planar placard density, whereas daytime marches (April 4, 2021 Brooklyn Bridge, Jan 8/30, 2026 Foley Square, June 2020 Brooklyn Bridge, and Channel 5's Boyle Heights 'Anti-ICE Rally' hO0XM3c1Uf0) have dense, high-contrast handheld signage."
+  },
+  "ranked_candidates": [
+    {
+      "rank": 1,
+      "run_id": "RUN_02_BROOKLYN_BRIDGE_REVERSE_TWIN_2021",
+      "title": "Same Bridge, Opposite Direction, 5.7 Years Earlier — NYC #StopAsianHate March (April 4, 2021)",
+      "trigger_killing": "March 16, 2021 Atlanta Spa Shootings (8 killed, including 6 Asian women) & wave of NYC street/subway attacks",
+      "exact_date": "2021-04-04",
+      "route": "Foley Square -> Brooklyn Bridge Promenade -> Cadman Plaza (exact reverse traversal of Dec 5, 2026 Jacky Liang march 6a6u6p6IvEo)",
+      "why_best": "Holds both the physical wooden bridge promenade AND the bilingual Chinese/Asian-American community constant across 5.7 years. Lets us measure how cardboard rhetoric shifted from 2021 pandemic defensive appeals ('我們不是病毒 / We Are Not A Virus') to 2026 working-class exhaustion and legal demands ('WE HELP BUILD THIS CITY / GETTING HOME SHOULDN'T COST A LIFE'), while enabling true same-day multi-camera physical sign triangulation across 4 independent April 4, 2021 lenses.",
+      "feeds": [
+        {"video_id": "Jlr18H-ktR8", "role": "PRIMARY_ANCHOR_WALK", "duration_sec": 2657, "resolution": "1920x1080", "views": 486, "channel": "Kin Tsui", "note": "44m18s continuous 1080p walk from Foley Square across Brooklyn Bridge to Cadman Plaza"},
+        {"video_id": "w6XKZYMA7r4", "role": "ULTRA_LONG_TAIL_CITIZEN", "duration_sec": 283, "resolution": "1080p", "views": 53, "channel": "Zaozao Talk", "note": "53-view citizen footage at Foley Square staging on 4/4/2021"},
+        {"video_id": "3t4vdMThJbY", "role": "ULTRA_LONG_TAIL_CITIZEN_2", "duration_sec": 61, "resolution": "1080p", "views": 65, "channel": "Jessica L", "note": "65-view citizen clip on 4/4/2021"},
+        {"video_id": "qZP-r5JgaYs", "role": "BILINGUAL_BRIDGE_VLOG", "duration_sec": 418, "resolution": "1080p", "views": 2577, "channel": "LIN TAN", "note": "Bilingual Chinese/English march documentary crossing Brooklyn Bridge on 4/4/2021"},
+        {"video_id": "UTLf1ULygPs", "role": "BROADCAST_CUT", "duration_sec": 34, "resolution": "720p", "views": 1492, "channel": "CBS New York", "note": "34-second local TV broadcast condensation"},
+        {"video_id": "9PX_k_lt-Os", "role": "EARLY_WAVE_4K_FOLEY_CONTROL", "duration_sec": 1508, "resolution": "3840x2160", "views": 1572, "channel": "New York Street", "note": "Optional 4K Foley Square precursor walk (Feb 27, 2021) paired with PIX11 UbFfFV4Fbh0"}
+      ]
+    },
+    {
+      "rank": 2,
+      "run_id": "RUN_03_FOLEY_SQUARE_ICE_KILLINGS_JAN_2026",
+      "title": "Same Year (2026), Same Lower Manhattan Plaza, Different Killing — Foley Square 'ICE Out' Rallies for Renee Nicole Good & Alex Pretti",
+      "trigger_killing": "Fatal Minneapolis ICE Shootings of Renee Nicole Good (Jan 7, 2026) & Alex Pretti (Jan 24, 2026)",
+      "exact_date": "2026-01-08 & 2026-01-30 (two locked same-day sub-clusters)",
+      "route": "Foley Square / Federal Plaza -> Lower Manhattan (2 blocks north of Brooklyn Bridge Manhattan exit)",
+      "why_best": "Holds the year (2026), city, courthouse plaza, and even the exact same newsrooms (New York Post, CBS NY, PIX11, FREEDOMNEWS TV) constant while changing the victim profile and political valence (federal immigration killings vs. urban subway homicide). Includes an 89-view 28-minute 1080p citizen walk paired against 4 same-day stringer/broadcast feeds.",
+      "feeds": [
+        {"video_id": "LHc-RmcH8DQ", "role": "JAN30_CITIZEN_WALK_ANCHOR", "duration_sec": 1682, "resolution": "1920x1080", "views": 89, "channel": "ALADINO TV", "note": "Jan 30, 2026: 28m03s 1080p walk with only 89 views"},
+        {"video_id": "VbA8iNi7Sag", "role": "JAN30_RAW_STRINGER", "duration_sec": 388, "resolution": "1080p", "views": 871, "channel": "FREEDOMNEWS TV", "note": "Jan 30, 2026 raw ground stringer"},
+        {"video_id": "g7Sa5wSm6S0", "role": "JAN30_BROADCAST_CBS", "duration_sec": 132, "resolution": "1080p", "views": 7180, "channel": "CBS New York", "note": "Jan 30, 2026 edited broadcast cut"},
+        {"video_id": "kU1iXcCsTJc", "role": "JAN30_BROADCAST_PIX11", "duration_sec": 114, "resolution": "1080p", "views": 26448, "channel": "PIX11 News", "note": "Jan 30, 2026 PIX11 framing package"},
+        {"video_id": "MTJfUQ3z-Wk", "role": "JAN08_CBS_RAW_LIVESTREAM", "duration_sec": 1622, "resolution": "1920x1080", "views": 3338, "channel": "CBS New York", "note": "Jan 8, 2026 Foley Square raw livestream (night after Renee Good killing)"},
+        {"video_id": "KgikM8IhaZk", "role": "JAN08_RAW_STRINGER", "duration_sec": 282, "resolution": "1920x1080", "views": 5941, "channel": "FREEDOMNEWS TV", "note": "Jan 8, 2026 Foley Square ground stringer"},
+        {"video_id": "jsqgg0PGQqY", "role": "JAN08_TABLOID_CUT", "duration_sec": 149, "resolution": "1920x1080", "views": 2782, "channel": "New York Post", "note": "Jan 8, 2026 NY Post cut — direct editorial comparator to NY Post's Jacky Liang cut FovxufuBuc0"}
+      ]
+    },
+    {
+      "rank": 3,
+      "run_id": "RUN_04_BROOKLYN_BRIDGE_GEORGE_FLOYD_JUNE_2020",
+      "title": "Same Timber Promenade, Historic Movement Baseline — George Floyd Brooklyn Bridge Crossings (June 2020)",
+      "trigger_killing": "Murder of George Floyd by Minneapolis Police (May 25, 2020)",
+      "exact_date": "2020-06-04 (multi-cam pair) + 2020-06-21 (78-view full bridge walk)",
+      "route": "Brooklyn -> Brooklyn Bridge Promenade -> City Hall Park / Foley Square",
+      "why_best": "Establishes the substrate paleography benchmark for the largest sustained protest wave in U.S. history on the exact same Brooklyn Bridge walkway. Visual audit already confirmed flattened shipping cartons with die-cut box-handle cutouts in 8y9osVz-_QI (78 views) alongside a 9-view Chinese-American community solidarity clip (Sm0LT2IhDTc, '社區正義之聲') waiting at the bridge exit.",
+      "feeds": [
+        {"video_id": "8y9osVz-_QI", "role": "FULL_BRIDGE_CITIZEN_WALK", "duration_sec": 2329, "resolution": "1920x1080", "views": 78, "channel": "GaddahRa KOG", "note": "June 21, 2020: 38m49s 1080p full Brooklyn Bridge -> City Hall walk (78 views)"},
+        {"video_id": "cksoCaodVOE", "role": "JUN04_BRIDGE_STREAM", "duration_sec": 2042, "resolution": "1280x720", "views": 8473, "channel": "Bloomberg News", "note": "June 4, 2020: 34m03s Brooklyn Bridge crossing"},
+        {"video_id": "Sm0LT2IhDTc", "role": "JUN04_CHINESE_COMMUNITY_LENS", "duration_sec": 66, "resolution": "720p", "views": 9, "channel": "Voice of community justice, NY. 社區正義之聲", "note": "June 4, 2020: 9-view bilingual NYC community clip greeting George Floyd marchers off Brooklyn Bridge"},
+        {"video_id": "4414k6Krd8w", "role": "JUN01_TRANSIT_WALK", "duration_sec": 774, "resolution": "1280x704", "views": 1087, "channel": "Mr. NYC Subway", "note": "12m55s walk across Brooklyn Bridge"},
+        {"video_id": "QOF5hCV7lvE", "role": "BROADCAST_BRIDGE_MARATHON", "duration_sec": 6860, "resolution": "1920x1080", "views": 39398, "channel": "NBC New York", "note": "NBC NY Brooklyn Bridge march coverage"}
+      ]
+    },
+    {
+      "rank": 4,
+      "run_id": "RUN_05_ATLANTA_CAPITOL_SPA_SHOOTINGS_MAR_2021",
+      "title": "Sister Corridor (Atlanta Liberty Plaza) — March 20, 2021 Spa Shootings Rally",
+      "trigger_killing": "March 16, 2021 Metro Atlanta Spa Shootings (8 killed)",
+      "exact_date": "2021-03-20",
+      "route": "Liberty Plaza / Georgia State Capitol, Atlanta (exact site of Dec 12, 2026 Atlanta National Jacky Liang Day rally)",
+      "why_best": "Locked same-day 4-camera cluster at Atlanta's Liberty Plaza featuring a 5-view citizen ground clip, a 1h46m unedited march stream, and a 55-second local TV cut — ideal baseline before tomorrow's Dec 12, 2026 Atlanta rally.",
+      "feeds": [
+        {"video_id": "0DQg6ojHHTE", "role": "FIVE_VIEW_CITIZEN_CLIP", "duration_sec": 325, "resolution": "1280x720", "views": 5, "channel": "ryanmost", "note": "March 20, 2021: 5m25s ground clip with only 5 views"},
+        {"video_id": "DurYeeS6tWI", "role": "FULL_RAW_MARCH_STREAM", "duration_sec": 6410, "resolution": "1280x720", "views": 2966, "channel": "Roland S. Martin", "note": "March 20, 2021: 1h46m50s unedited march & rally"},
+        {"video_id": "zhRiy2Qla5o", "role": "LOCAL_TV_55S_CUT", "duration_sec": 55, "resolution": "1920x1080", "views": 1362, "channel": "11Alive", "note": "March 20, 2021: 55-second Atlanta TV condensation"},
+        {"video_id": "CK-UTJCB01k", "role": "BROADCAST_VIGIL_CUT", "duration_sec": 107, "resolution": "720p", "views": 450, "channel": "9NEWS", "note": "Broadcast vigil cut"}
+      ]
+    }
+  ]
+}

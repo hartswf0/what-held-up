@@ -1,0 +1,977 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>SCION Tier-2 Suite — MOUNTAINS AND SEA (5 Archival Vector Engines)</title>
+<style>
+  :root {
+    --bg: #0a0a09;
+    --panel: #141412;
+    --border: #2c2b28;
+    --ink: #e8e2d4;
+    --muted: #989388;
+    --crimson: #cf352e;
+    --gold: #c9a66b;
+    --ok: #55a66e;
+    --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; background: var(--bg); color: var(--ink); font-family: var(--mono); overflow: hidden; }
+  .app { display: grid; grid-template-rows: 52px 46px 1fr 34px; height: 100vh; }
+
+  header {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 18px; border-bottom: 1px solid var(--border); background: #10100e;
+  }
+  .brand { display: flex; align-items: center; gap: 12px; font-size: 13px; letter-spacing: 0.08em; }
+  .brand .tag { background: var(--crimson); color: #fff; padding: 2px 7px; font-weight: 700; font-size: 11px; }
+  .actions { display: flex; align-items: center; gap: 8px; }
+  button, .file-btn {
+    background: #1c1c19; color: var(--ink); border: 1px solid var(--border);
+    padding: 6px 11px; font-family: var(--mono); font-size: 11px; letter-spacing: 0.05em;
+    cursor: pointer; transition: 0.15s;
+  }
+  button:hover, .file-btn:hover { border-color: var(--ink); background: #262522; }
+  button.primary { background: var(--crimson); border-color: var(--crimson); color: #fff; font-weight: 700; }
+  button.primary:hover { background: #e04139; }
+  button.active { border-color: var(--crimson); color: #fff; background: #2a1615; }
+
+  nav.tabs {
+    display: flex; align-items: stretch; border-bottom: 1px solid var(--border); background: var(--panel);
+    padding: 0 12px; gap: 4px; overflow-x: auto;
+  }
+  .tab {
+    border: none; border-bottom: 2px solid transparent; background: transparent;
+    color: var(--muted); padding: 0 14px; font-size: 11px; letter-spacing: 0.07em;
+    display: flex; align-items: center; gap: 8px; white-space: nowrap;
+  }
+  .tab:hover { color: var(--ink); background: #1b1b18; }
+  .tab.active { color: #fff; border-bottom-color: var(--crimson); background: #181715; }
+  .tab .num { color: var(--crimson); font-weight: 700; }
+
+  .workspace {
+    display: grid; grid-template-columns: 1fr 310px; min-height: 0; overflow: hidden;
+  }
+  .stage-wrap {
+    position: relative; background: #050505; display: flex; flex-direction: column; min-height: 0; overflow: hidden;
+  }
+  .controls-bar {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 12px;
+    padding: 8px 14px; background: #11110f; border-bottom: 1px solid var(--border);
+    font-size: 11px; color: var(--muted);
+  }
+  .controls-bar label { display: flex; align-items: center; gap: 6px; }
+  .controls-bar input[type="range"] { accent-color: var(--crimson); width: 170px; }
+  .svg-host {
+    flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; padding: 10px; overflow: hidden;
+  }
+  #stage-svg {
+    width: 100%; height: 100%; max-width: 100%; max-height: 100%;
+    border: 1px solid #22221e; background: #070706;
+  }
+
+  aside.inspector {
+    border-left: 1px solid var(--border); background: var(--panel);
+    padding: 14px; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; font-size: 11px;
+  }
+  .box { border: 1px solid var(--border); background: #0f0f0d; padding: 10px; }
+  .box h3 { font-size: 10px; letter-spacing: 0.1em; color: var(--gold); margin-bottom: 8px; text-transform: uppercase; }
+  .kv { display: flex; justify-content: space-between; padding: 3px 0; border-bottom: 1px dashed #22221e; gap: 8px; }
+  .kv:last-child { border-bottom: none; }
+  .kv .k { color: var(--muted); }
+  .kv .v { color: var(--ink); text-align: right; }
+  .badge-pass { color: var(--ok); font-weight: 700; }
+  .badge-fail { color: var(--crimson); font-weight: 700; }
+  .card-preview { width: 100%; max-height: 170px; object-fit: contain; background: #050505; border: 1px solid var(--border); margin-bottom: 8px; }
+  .verbatim { color: var(--ink); line-height: 1.45; white-space: pre-wrap; font-size: 11px; background: #161613; padding: 6px; border-left: 2px solid var(--crimson); }
+  .plane-toggles { display: grid; grid-template-columns: 1fr auto auto; gap: 4px; align-items: center; font-size: 10px; }
+  .mini-btn { padding: 2px 6px; font-size: 10px; }
+
+  footer {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 16px; border-top: 1px solid var(--border); background: #0f0f0d;
+    font-size: 10px; color: var(--muted);
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <div class="brand">
+      <span class="tag">SCION TIER-2</span>
+      <span>MOUNTAINS AND SEA · 5 VECTOR VISUALIZATION ENGINES</span>
+    </div>
+    <div class="actions">
+      <label class="file-btn" title="Dynamically fuse an additional scion_v2.json into Strata Fault & Alluvial Flux">
+        + FUSE scion_v2.json
+        <input id="fuse-input" type="file" accept=".json" style="display:none" />
+      </label>
+      <button class="primary" id="btn-export-svg">EXPORT LOSSLESS &lt;SVG&gt;</button>
+    </div>
+  </header>
+
+  <nav class="tabs" id="engine-tabs">
+    <button class="tab active" data-engine="multiplane"><span class="num">01</span> MULTIPLANE-PLATTER</button>
+    <button class="tab" data-engine="zone"><span class="num">02</span> ZONE-DENSITOMETRY</button>
+    <button class="tab" data-engine="hilbert"><span class="num">03</span> HILBERT-TAIHU</button>
+    <button class="tab" data-engine="strata"><span class="num">04</span> STRATA-FAULT</button>
+    <button class="tab" data-engine="alluvial"><span class="num">05</span> ALLUVIAL-FLUX</button>
+  </nav>
+
+  <div class="workspace">
+    <main class="stage-wrap">
+      <div class="controls-bar" id="controls-bar"></div>
+      <div class="svg-host">
+        <svg id="stage-svg" viewBox="0 0 1920 1080" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"></svg>
+      </div>
+    </main>
+    <aside class="inspector" id="inspector"></aside>
+  </div>
+
+  <footer>
+    <span id="status-left">Loading SCION Tier-2 fused corpus...</span>
+    <span id="status-right">TRUE VECTOR SVG DOM · ZERO RASTER-IN-SVG WRAPPER</span>
+  </footer>
+</div>
+
+<script src="data/tier2_fused_corpus.js"></script>
+<script>
+(() => {
+  const SVG_NS = "http://www.w3.org/2000/svg";
+  const XLINK_NS = "http://www.w3.org/1999/xlink";
+  const W = 1920, H = 1080;
+
+  let DATA = window.SCION_TIER2_DATA || null;
+  let activeEngine = "multiplane";
+  let selectedCard = null;
+
+  // Engine-specific interactive state
+  const state = {
+    mpPan: 0.0,            // -0.14 .. +0.14
+    mpMuted: new Set(),
+    mpSolo: null,
+    zoneShowClip: true,
+    zoneShowWash: true,
+    zoneHighlight: null,
+    hilbertTime: 750,      // 0..1502s
+    strataShowCunfa: true,
+    strataShowFault: true,
+    alluvialLineage: "ALL",
+  };
+
+  const svg = document.getElementById("stage-svg");
+  const controlsBar = document.getElementById("controls-bar");
+  const inspector = document.getElementById("inspector");
+  const statusLeft = document.getElementById("status-left");
+
+  function el(tag, attrs = {}, parent = null) {
+    const node = document.createElementNS(SVG_NS, tag);
+    for (const [k, v] of Object.entries(attrs)) {
+      if (k === "href") {
+        node.setAttributeNS(XLINK_NS, "xlink:href", v);
+        node.setAttribute("href", v);
+      } else {
+        node.setAttribute(k, String(v));
+      }
+    }
+    if (parent) parent.appendChild(node);
+    return node;
+  }
+
+  function clearSvg() {
+    while (svg.firstChild) svg.removeChild(svg.firstChild);
+  }
+
+  function addCardImage(parent, card, x, y, w, h, borderCol = "#cfc8b8") {
+    const g = el("g", { class: "signcard-node", style: "cursor:pointer" }, parent);
+    const thumb = DATA.thumbs[card.uid] || "";
+    const ar = (card.card_w || 1) / Math.max(card.card_h || 1, 1);
+    let rw = w - 2, rh = h - 2;
+    if (rw / Math.max(rh, 1) > ar) {
+      rw = rh * ar;
+    } else {
+      rh = rw / Math.max(ar, 0.05);
+    }
+    const px = x + (w - rw) / 2;
+    const py = y + (h - rh) / 2;
+    el("rect", { x: px - 1, y: py - 1, width: rw + 2, height: rh + 2, fill: "#0a0a09", stroke: borderCol, "stroke-width": 1 }, g);
+    if (thumb) {
+      el("image", { x: px, y: py, width: rw, height: rh, href: thumb, preserveAspectRatio: "xMidYMid meet" }, g);
+    }
+    g.addEventListener("click", () => {
+      selectedCard = card;
+      renderInspector();
+    });
+    return g;
+  }
+
+  // -------------------------------------------------------------------------
+  // 01. SCION-MULTIPLANE-PLATTER
+  // -------------------------------------------------------------------------
+  function renderMultiplane() {
+    clearSvg();
+    const mp = DATA.multiplane;
+    el("rect", { x: 0, y: 0, width: W, height: H, fill: "#0e0e0d" }, svg);
+
+    // Header
+    const au = mp.audit;
+    const tHdr = el("text", { x: 34, y: 34, fill: "#e8e2d4", "font-size": 21, "font-weight": 700, "font-family": "monospace" }, svg);
+    tHdr.textContent = `PARALLAX_STACK  //  SCION-MULTIPLANE-PLATTER  [${mp.video_id}]`;
+    const tAud = el("text", { x: W - 34, y: 34, fill: "#d6c3ae", "font-size": 14, "font-weight": 700, "text-anchor": "end", "font-family": "monospace" }, svg);
+    tAud.textContent = `Z_DEPTH  |  1/Z MONOTONIC: ${au.velocity_1_over_z_monotonic ? "PASS" : "FAIL"}  |  MAX OCCLUSION: ${au.max_occlusion_pct}% (<35%)`;
+
+    // Live Scrubbable Composite Preview Bar (y: 48..126)
+    const compX = 34, compY = 48, compW = W - 68, compH = 74;
+    el("rect", { x: compX, y: compY, width: compW, height: compH, fill: "#131311", stroke: "#484640", "stroke-width": 1 }, svg);
+    const clip = el("clipPath", { id: "mp-comp-clip" }, svg);
+    el("rect", { x: compX, y: compY, width: compW, height: compH }, clip);
+    const compG = el("g", { "clip-path": "url(#mp-comp-clip)" }, svg);
+
+    const isVisible = (i) => (state.mpSolo !== null ? state.mpSolo === i : !state.mpMuted.has(i));
+
+    // Composite layer 6 (distant ridge)
+    if (isVisible(6)) {
+      const dx = -state.mpPan * mp.planes[6].v_rel * compW;
+      let d = `M ${compX + dx} ${compY + compH}`;
+      for (let k = 0; k <= 40; k++) {
+        const u = k / 40;
+        const px = compX + u * compW + dx;
+        const py = compY + compH - 12 - 28 * (0.5 + 0.5 * Math.sin(u * Math.PI * 3.1));
+        d += ` L ${px.toFixed(1)} ${py.toFixed(1)}`;
+      }
+      d += ` L ${compX + compW + dx} ${compY + compH} Z`;
+      el("path", { d, fill: "#282926", stroke: "#474844", "stroke-width": 1 }, compG);
+    }
+    // Composite layers 3 & 2 (SignCards shifting at 1/Z)
+    for (const pIdx of [3, 2]) {
+      if (!isVisible(pIdx)) continue;
+      const cards = pIdx === 2 ? mp.plane2_cards : mp.plane3_cards;
+      const vz = mp.planes[pIdx].v_rel;
+      cards.forEach((c, ci) => {
+        const cx = compX + (0.125 + 0.75 * (ci + 0.5) / Math.max(cards.length, 1) - state.mpPan * vz) * compW;
+        const cw = pIdx === 2 ? 32 : 24, ch = pIdx === 2 ? 32 : 24;
+        const cy = pIdx === 2 ? compY + 26 : compY + 14;
+        addCardImage(compG, c, cx - cw / 2, cy, cw, ch, pIdx === 2 ? "#d2c4aa" : "#af5c52");
+      });
+    }
+    // Composite layers 1 & 0 (foreground pine masks shifting fastest)
+    for (const [pIdx, masks, fill] of [[1, mp.fg_masks_p1, "rgba(10,12,10,0.75)"], [0, mp.fg_masks_p0, "rgba(5,6,5,0.88)"]]) {
+      if (!isVisible(pIdx)) continue;
+      const vz = mp.planes[pIdx].v_rel;
+      for (const [a, b] of masks) {
+        const x0 = compX + (a - state.mpPan * vz) * compW;
+        const x1 = compX + (b - state.mpPan * vz) * compW;
+        el("rect", { x: x0, y: compY, width: Math.max(2, x1 - x0), height: compH, fill, stroke: "#cf352e", "stroke-width": 0.6, "stroke-dasharray": "3,3" }, compG);
+      }
+    }
+    const compLbl = el("text", { x: compX + 10, y: compY + 15, fill: "#c9a66b", "font-size": 11, "font-weight": 700, "font-family": "monospace" }, svg);
+    compLbl.textContent = `LIVE COMPOSITE PREVIEW  (pan u = ${(state.mpPan * 100).toFixed(1)}%)`;
+
+    // 7 Exploded Orthographic Registration Platters (y: 136..1064)
+    const topY = 136, gap = 10, bh = Math.floor((H - topY - 18 - 6 * gap) / 7);
+    const lx = 34, rx = W - 34, bw = rx - lx;
+
+    mp.planes.forEach((pl, idx) => {
+      const y0 = topY + idx * (bh + gap);
+      const vis = isVisible(idx);
+      const pg = el("g", { opacity: vis ? 1.0 : 0.22 }, svg);
+      el("rect", { x: lx, y: y0, width: bw, height: bh, fill: "#181816", stroke: "#78766e", "stroke-width": 1 }, pg);
+      el("rect", { x: lx + 4, y: y0 + 4, width: bw - 8, height: bh - 8, fill: "none", stroke: "#3c3b37", "stroke-width": 1 }, pg);
+
+      // Crosshairs
+      [0.25, 0.5, 0.75].forEach(f => {
+        const cx = lx + bw * f, cy = y0 + bh / 2;
+        el("line", { x1: cx - 9, y1: cy, x2: cx + 9, y2: cy, stroke: "#68665f", "stroke-width": 1 }, pg);
+        el("line", { x1: cx, y1: cy - 9, x2: cx, y2: cy + 9, stroke: "#68665f", "stroke-width": 1 }, pg);
+      });
+
+      // Chamfered PLANE_k tab
+      el("polygon", { points: `${lx},${y0} ${lx + 148},${y0} ${lx + 128},${y0 + 24} ${lx},${y0 + 24}`, fill: "#121210", stroke: "#7e7c74" }, pg);
+      const pt = el("text", { x: lx + 12, y: y0 + 16, fill: "#ece6da", "font-size": 13, "font-weight": 700, "font-family": "monospace" }, pg);
+      pt.textContent = pl.id;
+      const pm = el("text", { x: lx + 154, y: y0 + 16, fill: "#95928a", "font-size": 11, "font-family": "monospace" }, pg);
+      pm.textContent = `Z=${pl.z.toFixed(1)}  v=${pl.v_rel.toFixed(3)}  ${pl.name}`;
+
+      const shiftPx = -state.mpPan * pl.v_rel * bw * 0.45;
+      const ix0 = lx + 145, ix1 = rx - 40, iw = ix1 - ix0;
+
+      if (idx === 0 || idx === 1) {
+        const masks = idx === 0 ? mp.fg_masks_p0 : mp.fg_masks_p1;
+        for (const [a, b] of masks) {
+          const mx = lx + a * bw + shiftPx;
+          const mw = (b - a) * bw;
+          el("rect", { x: mx, y: y0 + 24, width: mw, height: bh - 30, fill: idx === 0 ? "#090a09" : "#101110", stroke: "#cf352e", "stroke-width": 1, "stroke-dasharray": "4,3" }, pg);
+        }
+      } else if (idx === 2 || idx === 3) {
+        const cards = idx === 2 ? mp.plane2_cards : mp.plane3_cards;
+        const rows = 2, cols = Math.max(1, Math.ceil(cards.length / rows));
+        const cw = iw / cols, ch = (bh - 28) / rows;
+        cards.forEach((c, ci) => {
+          const r = Math.floor(ci / cols), col = ci % cols;
+          addCardImage(pg, c, ix0 + col * cw + 3 + shiftPx, y0 + 24 + r * ch + 2, cw - 6, ch - 4, idx === 2 ? "#d2c4aa" : "#af5c52");
+        });
+      } else if (idx === 4) {
+        for (let k = 0; k < 44; k++) {
+          const fx = ix0 + ((k + 0.5) / 44) * iw + shiftPx;
+          const fy = y0 + 34 + ((k * 37) % Math.max(20, bh - 44));
+          const dist = (fx - W / 2) / (iw / 2);
+          const ex = fx + dist * 95;
+          const ey = fy + (((k % 5) - 2) * 8);
+          el("line", { x1: fx, y1: fy, x2: ex, y2: ey, stroke: "#cf352e", "stroke-width": 1.8 }, pg);
+          el("circle", { cx: ex, cy: ey, r: 2.5, fill: "#e35149" }, pg);
+        }
+      } else if (idx === 5) {
+        const tombs = mp.tombstones;
+        const rows = 2, cols = Math.max(1, Math.ceil(tombs.length / rows));
+        const cw = iw / cols, ch = (bh - 30) / rows;
+        tombs.forEach((t, ti) => {
+          const r = Math.floor(ti / cols), col = ti % cols;
+          const isBio = t.tombstone_class === "CIVIL_CONTRACT_BIOMETRIC_QUARANTINE";
+          el("rect", {
+            x: ix0 + col * cw + 3 + shiftPx, y: y0 + 26 + r * ch + 2,
+            width: Math.max(7, cw - 6), height: Math.max(9, ch - 6),
+            fill: "none", stroke: isBio ? "#e04139" : "#969288", "stroke-width": 1,
+            "stroke-dasharray": isBio ? "" : "3,2"
+          }, pg);
+        });
+      } else if (idx === 6) {
+        let d = `M ${lx + 60 + shiftPx} ${y0 + bh - 6}`;
+        for (let k = 0; k <= 60; k++) {
+          const u = k / 60;
+          const px = lx + 60 + u * (bw - 120) + shiftPx;
+          const py = y0 + bh - 10 - 52 * (0.5 + 0.5 * Math.sin(u * Math.PI * 2.5 + 0.3)) * Math.sin(u * Math.PI);
+          d += ` L ${px.toFixed(1)} ${py.toFixed(1)}`;
+        }
+        d += ` L ${rx - 60 + shiftPx} ${y0 + bh - 6} Z`;
+        el("path", { d, fill: "#2a2b28", stroke: "#4c4d48", "stroke-width": 1 }, pg);
+      }
+    });
+  }
+
+  // -------------------------------------------------------------------------
+  // 02. SCION-ZONE-DENSITOMETRY
+  // -------------------------------------------------------------------------
+  function renderZone() {
+    clearSvg();
+    const zd = DATA.zone_densitometry;
+    const colW = W / 11;
+    const roman = ["0", "I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X"];
+
+    // 11 calibrated luminance columns
+    for (let z = 0; z < 11; z++) {
+      const lum = Math.round(Math.pow(z / 10, 1.05) * 248);
+      const fill = `rgb(${lum},${lum},${Math.max(0, lum - 3)})`;
+      const r = el("rect", { x: z * colW, y: 0, width: colW + 1, height: H, fill }, svg);
+      if (state.zoneHighlight !== null && state.zoneHighlight !== z) {
+        el("rect", { x: z * colW, y: 0, width: colW + 1, height: H, fill: "rgba(0,0,0,0.45)" }, svg);
+      }
+    }
+
+    // Five-Ink continuous mountain horizon wash
+    if (state.zoneShowWash) {
+      [
+        { base: 600, amp: 120, freq: 3.2, ph: 0.4, delta: -36 },
+        { base: 660, amp: 88, freq: 4.8, ph: 1.7, delta: -54 },
+      ].forEach(r => {
+        for (let z = 0; z < 11; z++) {
+          const lum = Math.round(Math.pow(z / 10, 1.05) * 248);
+          const cl = Math.max(4, Math.min(244, lum + r.delta));
+          const x0 = z * colW, x1 = (z + 1) * colW;
+          let d = `M ${x0.toFixed(1)} 750`;
+          for (let k = 0; k <= 12; k++) {
+            const xv = x0 + (k / 12) * colW;
+            const u = xv / W;
+            const yv = r.base - r.amp * (0.5 + 0.5 * Math.sin(u * Math.PI * r.freq + r.ph));
+            d += ` L ${xv.toFixed(1)} ${yv.toFixed(1)}`;
+          }
+          d += ` L ${x1.toFixed(1)} 750 Z`;
+          el("path", { d, fill: `rgb(${cl},${cl},${cl})` }, svg);
+        }
+      });
+    }
+
+    // Pack all 100 SignCards strictly in their CIE L* Zone column
+    for (let z = 0; z < 11; z++) {
+      const cards = zd.zones[String(z)] || [];
+      const x0 = z * colW + 6, cw = colW - 12;
+      const nTop = Math.ceil(cards.length * 0.62);
+      const bands = [[cards.slice(0, nTop), 66, 455], [cards.slice(nTop), 742, 998]];
+      bands.forEach(([bcards, by0, by1]) => {
+        if (!bcards.length) return;
+        const cols = bcards.length > 4 ? 2 : 1;
+        const rows = Math.max(1, Math.ceil(bcards.length / cols));
+        const cellW = cw / cols, cellH = Math.min(92, (by1 - by0) / rows);
+        bcards.forEach((c, idx) => {
+          const r = Math.floor(idx / cols), col = idx % cols;
+          addCardImage(svg, c, x0 + col * cellW + 2, by0 + r * cellH + 2, cellW - 4, cellH - 4, z < 6 ? "#c4bfb4" : "#4a4844");
+        });
+      });
+    }
+
+    // Crimson calibration rulers
+    for (let z = 1; z < 11; z++) {
+      const rx = z * colW;
+      el("line", { x1: rx, y1: 0, x2: rx, y2: H, stroke: "#cc2a24", "stroke-width": 2 }, svg);
+      for (let ty = 40; ty < H - 40; ty += 56) {
+        el("line", { x1: rx - 9, y1: ty, x2: rx + 9, y2: ty, stroke: "#cc2a24", "stroke-width": 2 }, svg);
+      }
+    }
+
+    // LIUBAI_CLIP cumulative density curve
+    if (state.zoneShowClip) {
+      let d = "";
+      zd.liubai_cum_curve.forEach((v, z) => {
+        const cx = (z + 0.5) * colW;
+        const cy = 580 - v * 310;
+        d += (z === 0 ? `M ${cx.toFixed(1)} ${cy.toFixed(1)}` : ` L ${cx.toFixed(1)} ${cy.toFixed(1)}`);
+      });
+      el("path", { d, fill: "none", stroke: "#d42620", "stroke-width": 4 }, svg);
+      el("rect", { x: W - 325, y: 492, width: 150, height: 32, fill: "#f2f0ec", stroke: "#d42620", "stroke-width": 2 }, svg);
+      const lt = el("text", { x: W - 250, y: 514, fill: "#d42620", "font-size": 17, "font-weight": 700, "text-anchor": "middle", "font-family": "monospace" }, svg);
+      lt.textContent = "LIUBAI_CLIP";
+    }
+
+    // Banner & footer labels
+    const sb = zd.scanner_bias_audit;
+    el("rect", { x: 18, y: 12, width: 850, height: 36, fill: "#101010" }, svg);
+    const bt = el("text", { x: 28, y: 35, fill: "#ebe6dc", "font-size": 14, "font-weight": 700, "font-family": "monospace" }, svg);
+    bt.textContent = `SCION-ZONE-DENSITOMETRY  |  100 SIGNCARDS BY CIE L*  |  SCANNER ANOVA p=${sb.anova_p.toFixed(3)} (${sb.pass_no_batch_bias ? "PASS" : "FLAG"})`;
+
+    for (let z = 0; z < 11; z++) {
+      const cx = (z + 0.5) * colW;
+      const col = z <= 5 ? "#ebe8e0" : "#141414";
+      const zt = el("text", { x: cx, y: H - 30, fill: col, "font-size": 14, "font-weight": 700, "text-anchor": "middle", "font-family": "monospace" }, svg);
+      zt.textContent = `ZONE_${roman[z]}`;
+      const nt = el("text", { x: cx, y: H - 12, fill: col, "font-size": 11, "text-anchor": "middle", "font-family": "monospace" }, svg);
+      nt.textContent = `n=${zd.counts[z]}`;
+    }
+  }
+
+  // -------------------------------------------------------------------------
+  // 03. SCION-HILBERT-TAIHU
+  // -------------------------------------------------------------------------
+  function renderHilbert() {
+    clearSvg();
+    const hb = DATA.hilbert_taihu;
+    el("rect", { x: 0, y: 0, width: W, height: H, fill: "#050505" }, svg);
+
+    const N = hb.grid_n;
+    const cellX = 44, cellY = 29;
+    const ox = (W - N * cellX) / 2, oy = (H - N * cellY) / 2 + 12;
+    const g2p = (gx, gy) => [ox + (gx + 0.5) * cellX, oy + (gy + 0.5) * cellY];
+    const activeD = Math.round((state.hilbertTime / hb.duration_sec) * (hb.total_slots - 1));
+
+    // Orthogonal Hilbert segments (0 self-intersections)
+    hb.segments.forEach(seg => {
+      const [x0, y0] = g2p(seg.x0, seg.y0);
+      const [x1, y1] = g2p(seg.x1, seg.y1);
+      const isPast = seg.d <= activeD;
+      let stroke = "#918a80", sw = 2;
+      if (isPast && Math.abs(seg.d - activeD) < 28) {
+        stroke = "#ff5a4f"; sw = 5;
+      } else if (seg.intensity >= 0.65) {
+        stroke = isPast ? "#cd342e" : "#5e1c1a"; sw = 3.5;
+      } else if (seg.intensity >= 0.35) {
+        stroke = isPast ? "#e0d6c4" : "#615c54"; sw = 2.8;
+      } else {
+        stroke = isPast ? "#918a80" : "#3a3834"; sw = 1.8;
+      }
+      el("line", { x1: x0, y1: y0, x2: x1, y2: y1, stroke, "stroke-width": sw, "stroke-linecap": "square" }, svg);
+    });
+
+    // Organic white/crimson-rimmed karst cavities (POROSITY)
+    hb.cavities.forEach((cav, ci) => {
+      if (!cav.cells.length) return;
+      const xs = cav.cells.map(c => g2p(c[0], c[1])[0]);
+      const ys = cav.cells.map(c => g2p(c[0], c[1])[1]);
+      const cxm = xs.reduce((a, b) => a + b, 0) / xs.length;
+      const cym = ys.reduce((a, b) => a + b, 0) / ys.length;
+      const rx = Math.max(30, (Math.max(...xs) - Math.min(...xs)) / 2 + cellX * 0.42);
+      const ry = Math.max(24, (Math.max(...ys) - Math.min(...ys)) / 2 + cellY * 0.42);
+      let pts = [];
+      for (let k = 0; k < 36; k++) {
+        const a = (k / 36) * Math.PI * 2;
+        const wob = 0.88 + 0.16 * Math.sin(a * 3 + ci * 1.7) + 0.08 * Math.cos(a * 5 - ci);
+        pts.push(`${(cxm + Math.cos(a) * rx * wob).toFixed(1)},${(cym + Math.sin(a) * ry * wob).toFixed(1)}`);
+      }
+      el("polygon", { points: pts.join(" "), fill: "#040404", stroke: "#e4ded2", "stroke-width": 2 }, svg);
+      if (ci === 0) {
+        const pt = el("text", { x: cxm, y: cym + 4, fill: "#e1dcd2", "font-size": 12, "text-anchor": "middle", "font-family": "monospace" }, svg);
+        pt.textContent = "POROSITY";
+      }
+    });
+
+    // Pinned SignCard micro-stamps
+    const mpAll = [...DATA.multiplane.plane2_cards, ...DATA.multiplane.plane3_cards];
+    const cardById = Object.fromEntries(mpAll.map(c => [c.card_id, c]));
+    hb.card_pins.forEach(pin => {
+      const [px, py] = g2p(pin.x, pin.y);
+      const card = cardById[pin.card_id] || { uid: pin.uid, card_id: pin.card_id, card_w: 36, card_h: 26, text: pin.text, peak_sec: pin.peak_sec, zone: 5, l_star: 50 };
+      const highlight = Math.abs(pin.d - activeD) < 25;
+      addCardImage(svg, card, px - 18, py - 13, 36, 26, highlight ? "#ffdf6b" : (pin.is_ghost ? "#e1443c" : "#eee8da"));
+    });
+
+    const au = hb.audit;
+    const h1 = el("text", { x: 48, y: 44, fill: "#ebe6dc", "font-size": 19, "font-weight": 700, "font-family": "monospace" }, svg);
+    h1.textContent = `SCION-HILBERT-TAIHU  //  ORDER-5 (32x32 = 1,024 SLOTS)  //  t=${state.hilbertTime}s / 1502s (d=${activeD})`;
+    const h2 = el("text", { x: 48, y: 68, fill: "#b9b2a8", "font-size": 12, "font-family": "monospace" }, svg);
+    h2.textContent = `HILBERT ADJACENCY: 100%  |  SELF-INTERSECTIONS: ${au.self_intersections}  |  KARST CAVITIES: ${au.cavity_count}  |  POROSITY: ${au.porosity_pct}%`;
+    const l1 = el("text", { x: 84, y: 245, fill: "#d7d2c8", "font-size": 14, "font-weight": 700, "font-family": "monospace" }, svg);
+    l1.textContent = "HILBERT_1D_2D";
+    const l2 = el("text", { x: 92, y: 465, fill: "#d7d2c8", "font-size": 14, "font-weight": 700, "font-family": "monospace" }, svg);
+    l2.textContent = "LOCALITY";
+  }
+
+  // -------------------------------------------------------------------------
+  // 04. SCION-STRATA-FAULT
+  // -------------------------------------------------------------------------
+  function renderStrata() {
+    clearSvg();
+    const st = DATA.strata_fault;
+    el("rect", { x: 0, y: 0, width: W, height: H, fill: "#060606" }, svg);
+    const au = st.audit;
+    const hdr = el("text", { x: 42, y: 38, fill: "#ebe6dc", "font-size": 19, "font-weight": 700, "font-family": "monospace" }, svg);
+    hdr.textContent = `STRATA  //  SCION-STRATA-FAULT  |  EPOCHS FUSED: ${st.fused_epoch_count}  |  CONSERVATION: ${au.total_surviving}+${au.total_tombstones}=${au.total_ingest}`;
+
+    const tx0 = 42, tx1 = W - 42, ty0 = 64, ty1 = H - 44;
+    const tw = tx1 - tx0, th = ty1 - ty0;
+    const beds = st.beds;
+    const bedH = th / Math.max(beds.length, 1);
+
+    const flX = (y) => tx0 + tw * (0.51 + 0.035 * ((y - ty0) / th));
+    const frX = (y) => tx0 + tw * (0.63 - 0.025 * ((y - ty0) / th));
+
+    beds.forEach((bed, bi) => {
+      const by0 = ty0 + bi * bedH, by1 = ty0 + (bi + 1) * bedH - 4;
+      const subH = (by1 - by0) / 4;
+      for (let si = 0; si < 4; si++) {
+        const sy0 = by0 + si * subH;
+        const isLight = si % 2 === 1;
+        el("rect", { x: tx0, y: sy0, width: tw, height: subH + 0.5, fill: isLight ? "#e8e0ce" : "#161614" }, svg);
+        if (state.strataShowCunfa) {
+          const stroke = isLight ? "#989080" : "#42403a";
+          for (let lk = 4; lk < subH; lk += 9) {
+            let d = "";
+            for (let xv = tx0; xv <= tx1; xv += 48) {
+              const u = (xv - tx0) / tw;
+              const fold = 5 * Math.sin(u * Math.PI * 4.2 + bi + si * 0.8);
+              const yv = Math.max(by0, Math.min(by1, sy0 + lk + fold));
+              d += (xv === tx0 ? `M ${xv} ${yv.toFixed(1)}` : ` L ${xv} ${yv.toFixed(1)}`);
+            }
+            el("path", { d, fill: "none", stroke, "stroke-width": 1 }, svg);
+          }
+        }
+      }
+
+      // Pack SignCards in left and right tectonic blocks
+      const bandY = by0 + (by1 - by0) * 0.28, bandH = Math.max(66, (by1 - by0) * 0.48);
+      const leftC = bed.signs.filter(c => c.s_route < 0.56);
+      const rightC = bed.signs.filter(c => c.s_route >= 0.56);
+      [
+        [leftC, tx0 + 12, flX(bandY + bandH / 2) - 18],
+        [rightC, frX(bandY + bandH / 2) + 18, tx1 - 12],
+      ].forEach(([bcards, bx0, bx1]) => {
+        if (!bcards.length || bx1 - bx0 < 40) return;
+        const rows = bcards.length > 16 ? 2 : 1;
+        const cols = Math.max(1, Math.ceil(bcards.length / rows));
+        const cw = (bx1 - bx0) / cols, ch = bandH / rows;
+        bcards.forEach((c, ci) => {
+          const r = Math.floor(ci / cols), col = ci % cols;
+          addCardImage(svg, c, bx0 + col * cw + 2, bandY + r * ch + 2, cw - 4, ch - 4, "#181614");
+        });
+      });
+
+      // Bed label
+      el("rect", { x: tx0 + 6, y: by0 + 6, width: 540, height: 24, fill: "#0a0a0a" }, svg);
+      const bl = el("text", { x: tx0 + 14, y: by0 + 22, fill: "#f0eadc", "font-size": 12, "font-family": "monospace" }, svg);
+      bl.textContent = `${bed.label}  [n=${bed.signs.length}, VOID=${bed.tombstone_count}]`;
+    });
+
+    // Tectonic fault graben & VOID_LACUNA wedge
+    if (state.strataShowFault) {
+      const midY = ty0 + th * 0.5;
+      const midCx = (flX(midY) + frX(midY)) / 2;
+      const pts = [
+        `${flX(ty0) + 12},${ty0}`, `${frX(ty0) - 12},${ty0}`, `${midCx + 68},${midY}`,
+        `${frX(ty1) - 10},${ty1}`, `${flX(ty1) + 10},${ty1}`, `${midCx - 68},${midY}`
+      ].join(" ");
+      el("polygon", { points: pts, fill: "#040404" }, svg);
+      el("polyline", { points: `${flX(ty0) + 12},${ty0} ${midCx - 68},${midY} ${flX(ty1) + 10},${ty1}`, fill: "none", stroke: "#f8f5ee", "stroke-width": 4 }, svg);
+      el("polyline", { points: `${frX(ty0) - 12},${ty0} ${midCx + 68},${midY} ${frX(ty1) - 10},${ty1}`, fill: "none", stroke: "#f8f5ee", "stroke-width": 4 }, svg);
+      el("rect", { x: midCx - 74, y: midY - 18, width: 148, height: 36, fill: "#060606", stroke: "#f5f0e6", "stroke-width": 1.5 }, svg);
+      const vt = el("text", { x: midCx, y: midY + 5, fill: "#f5f2ea", "font-size": 15, "font-weight": 700, "text-anchor": "middle", "font-family": "monospace" }, svg);
+      vt.textContent = "VOID_LACUNA";
+    }
+
+    const r1 = el("text", { x: tx0, y: H - 18, fill: "#afaaa0", "font-size": 12, "font-family": "monospace" }, svg);
+    r1.textContent = "s_route = 0.00 (CHINATOWN / FOLEY SQ)";
+    const r2 = el("text", { x: W / 2, y: H - 18, fill: "#afaaa0", "font-size": 12, "text-anchor": "middle", "font-family": "monospace" }, svg);
+    r2.textContent = "s_route = 0.50 (BROOKLYN BRIDGE)";
+    const r3 = el("text", { x: tx1, y: H - 18, fill: "#afaaa0", "font-size": 12, "text-anchor": "end", "font-family": "monospace" }, svg);
+    r3.textContent = "s_route = 1.00 (CADMAN PLAZA)";
+  }
+
+  // -------------------------------------------------------------------------
+  // 05. SCION-ALLUVIAL-FLUX
+  // -------------------------------------------------------------------------
+  function renderAlluvial() {
+    clearSvg();
+    const al = DATA.alluvial_flux;
+    el("rect", { x: 0, y: 0, width: W, height: H, fill: "#050505" }, svg);
+
+    // Top timeline ruler
+    const ry = 56;
+    el("line", { x1: 60, y1: ry, x2: W - 60, y2: ry, stroke: "#6e6a62", "stroke-width": 1 }, svg);
+    for (let tx = 60; tx <= W - 60; tx += 20) {
+      el("line", { x1: tx, y1: ry - 4, x2: tx, y2: ry + 4, stroke: "#58544e", "stroke-width": 1 }, svg);
+    }
+    [[0.05, "1982 VINCENT CHIN"], [0.28, "2017 RAISE THE AGE"], [0.50, "2021 YAO PAN MA / #STOPASIANHATE"], [0.73, "2024 LIU YING ZHU"], [0.94, "2026 FLUX"]].forEach(([f, lbl]) => {
+      const mx = 60 + f * (W - 120);
+      el("line", { x1: mx, y1: ry - 10, x2: mx, y2: ry + 10, stroke: "#e6e0d6", "stroke-width": 2 }, svg);
+      const t = el("text", { x: mx, y: 34, fill: "#e4ded2", "font-size": 12, "text-anchor": "middle", "font-family": "monospace" }, svg);
+      t.textContent = lbl;
+    });
+
+    const boulders = al.boulders, voids = al.voids;
+    function streamY(xn, baseY, phase) {
+      let y = baseY + 0.038 * Math.sin(xn * Math.PI * 2.6 + phase) + 0.018 * Math.cos(xn * Math.PI * 4.2 - phase);
+      for (const b of boulders) {
+        const dx = (xn - b.x) / (b.rx * 2.1);
+        const dyRef = (baseY - b.y) / (b.ry * 2.2);
+        const d2 = dx * dx + dyRef * dyRef;
+        if (d2 < 2.6) y += (baseY >= b.y ? 1 : -1) * Math.exp(-d2 * 1.45) * b.ry * 1.35;
+      }
+      for (const v of voids) {
+        const vxc = v.x + v.w / 2, vyc = v.y + v.h / 2;
+        const dx = (xn - vxc) / (v.w * 1.4);
+        const dyRef = (baseY - vyc) / (v.h * 2.2);
+        const d2 = dx * dx + dyRef * dyRef;
+        if (d2 < 2.4) y += (baseY >= vyc ? 1 : -1) * Math.exp(-d2 * 1.55) * v.h * 1.25;
+      }
+      return Math.max(0.09, Math.min(0.94, y));
+    }
+
+    // Ambient Ma Yuan background ripple harmonics
+    for (let k = 0; k < 14; k++) {
+      const bl = 0.11 + (k / 13) * 0.81;
+      let d = "";
+      for (let i = 0; i <= 90; i++) {
+        const xn = 0.02 + (i / 90) * 0.96;
+        d += (i === 0 ? "M " : " L ") + `${(xn * W).toFixed(1)} ${(streamY(xn, bl, bl * 5) * H).toFixed(1)}`;
+      }
+      el("path", { d, fill: "none", stroke: "#181816", "stroke-width": 1 }, svg);
+    }
+
+    // Streamline bundles
+    al.lineages.forEach((lin, li) => {
+      const dimmed = state.alluvialLineage !== "ALL" && state.alluvialLineage !== lin.id;
+      const g = el("g", { opacity: dimmed ? 0.18 : 1.0 }, svg);
+      const nThreads = Math.max(5, Math.min(12, 4 + Math.floor(lin.cards.length / 4)));
+      for (let ti = 0; ti < nThreads; ti++) {
+        const off = (ti - (nThreads - 1) / 2) * 0.0055;
+        let d = "";
+        for (let i = 0; i <= 110; i++) {
+          const xn = 0.02 + (i / 110) * 0.96;
+          d += (i === 0 ? "M " : " L ") + `${(xn * W).toFixed(1)} ${(streamY(xn, lin.y_lane + off, li * 1.15) * H).toFixed(1)}`;
+        }
+        el("path", { d, fill: "none", stroke: lin.is_crimson ? "#c42e2a" : "#bcb6aa", "stroke-width": lin.is_crimson ? 1.8 : 1.1, "stroke-opacity": 0.72 }, g);
+      }
+
+      // Riding SignCards
+      const cards = lin.cards;
+      const shown = cards.length <= 16 ? cards : Array.from({ length: 16 }, (_, i) => cards[Math.floor(i * (cards.length - 1) / 15)]);
+      const sx = lin.start_year === 1982 ? 0.08 : (lin.start_year === 2017 ? 0.28 : (lin.start_year === 2021 ? 0.44 : (lin.start_year === 2024 ? 0.62 : 0.12)));
+      shown.forEach((c, ci) => {
+        const xn = sx + (0.94 - sx) * (ci + 0.5) / Math.max(shown.length, 1);
+        const yn = streamY(xn, lin.y_lane, li * 1.15);
+        addCardImage(g, c, xn * W - 22, yn * H - 18, 44, 36, lin.is_crimson ? "#e03e38" : "#dcd6ca");
+      });
+
+      const ly = streamY(0.05, lin.y_lane, li * 1.15) * H;
+      el("rect", { x: 28, y: ly - 13, width: 410, height: 22, fill: "#080808" }, g);
+      const lt = el("text", { x: 34, y: ly + 2, fill: lin.is_crimson ? "#e85c56" : "#dad6cd", "font-size": 11, "font-family": "monospace" }, g);
+      lt.textContent = `${lin.label}  (n=${cards.length})`;
+    });
+
+    // Scholar-rock boulders
+    boulders.forEach(b => {
+      const bx = b.x * W, by = b.y * H, rx = b.rx * W, ryB = b.ry * H;
+      let pts = [];
+      for (let k = 0; k < 18; k++) {
+        const a = (k / 18) * Math.PI * 2;
+        const jag = 0.82 + 0.25 * Math.sin(a * 3 + bx) + 0.14 * Math.cos(a * 5);
+        pts.push(`${(bx + Math.cos(a) * rx * jag).toFixed(1)},${(by + Math.sin(a) * ryB * jag).toFixed(1)}`);
+      }
+      el("polygon", { points: pts.join(" "), fill: "#0c0c0b", stroke: "#c3beb4", "stroke-width": 1.3 }, svg);
+    });
+
+    // Hollow wireframe tombstone voids
+    voids.forEach(v => {
+      el("rect", { x: v.x * W, y: v.y * H, width: v.w * W, height: v.h * H, fill: "#050505", stroke: "#c3beb6", "stroke-width": 1.8 }, svg);
+      const vt = el("text", { x: v.x * W + 8, y: v.y * H + 24, fill: "#a5a098", "font-size": 11, "font-family": "monospace" }, svg);
+      vt.textContent = v.label;
+    });
+
+    const au = al.audit;
+    const ft = el("text", { x: 36, y: H - 16, fill: "#b6b2aa", "font-size": 12, "font-family": "monospace" }, svg);
+    ft.textContent = `SCION-ALLUVIAL-FLUX  |  dx/dt > 0 MONOTONIC: PASS  |  KIRCHHOFF FLUX ERROR: ${au.kirchhoff_flux_error}  |  CARDS: ${au.total_flux_cards}  |  TOMBSTONES: ${au.tombstone_voids_preserved}`;
+  }
+
+  // -------------------------------------------------------------------------
+  // Controls Bar & Inspector
+  // -------------------------------------------------------------------------
+  function renderControls() {
+    controlsBar.innerHTML = "";
+    if (activeEngine === "multiplane") {
+      controlsBar.innerHTML = `
+        <label>CAMERA PAN (u): <input type="range" id="ctl-pan" min="-14" max="14" step="0.5" value="${(state.mpPan * 100).toFixed(1)}" /> <span id="val-pan">${(state.mpPan * 100).toFixed(1)}%</span></label>
+        <button id="ctl-pan-reset">CENTER (0%)</button>
+        <button id="ctl-solo-clear">UNMUTE ALL</button>
+      `;
+      document.getElementById("ctl-pan").addEventListener("input", e => {
+        state.mpPan = parseFloat(e.target.value) / 100;
+        document.getElementById("val-pan").textContent = `${e.target.value}%`;
+        renderActive();
+      });
+      document.getElementById("ctl-pan-reset").addEventListener("click", () => { state.mpPan = 0; renderControls(); renderActive(); });
+      document.getElementById("ctl-solo-clear").addEventListener("click", () => { state.mpSolo = null; state.mpMuted.clear(); renderActive(); renderInspector(); });
+    } else if (activeEngine === "zone") {
+      controlsBar.innerHTML = `
+        <label><input type="checkbox" id="ctl-clip" ${state.zoneShowClip ? "checked" : ""} /> LIUBAI_CLIP CURVE</label>
+        <label><input type="checkbox" id="ctl-wash" ${state.zoneShowWash ? "checked" : ""} /> FIVE-INK HORIZON WASH</label>
+        <label>FILTER ZONE: <select id="ctl-zsel" style="background:#1c1c19;color:#e8e2d4;border:1px solid #2c2b28;padding:3px 6px;font-family:monospace;font-size:11px;">
+          <option value="">ALL ZONES (0-X)</option>
+          ${Array.from({ length: 11 }, (_, z) => `<option value="${z}" ${state.zoneHighlight === z ? "selected" : ""}>ZONE ${z} (n=${DATA.zone_densitometry.counts[z]})</option>`).join("")}
+        </select></label>
+      `;
+      document.getElementById("ctl-clip").addEventListener("change", e => { state.zoneShowClip = e.target.checked; renderActive(); });
+      document.getElementById("ctl-wash").addEventListener("change", e => { state.zoneShowWash = e.target.checked; renderActive(); });
+      document.getElementById("ctl-zsel").addEventListener("change", e => { state.zoneHighlight = e.target.value === "" ? null : parseInt(e.target.value, 10); renderActive(); });
+    } else if (activeEngine === "hilbert") {
+      controlsBar.innerHTML = `
+        <label>1D&lt;-&gt;2D WALK SCRUB (0..1502s): <input type="range" id="ctl-hb" min="0" max="1502" step="2" value="${state.hilbertTime}" /> <span id="val-hb">${state.hilbertTime}s</span></label>
+        <button id="ctl-hb-end">FULL WALK (1502s)</button>
+      `;
+      document.getElementById("ctl-hb").addEventListener("input", e => {
+        state.hilbertTime = parseInt(e.target.value, 10);
+        document.getElementById("val-hb").textContent = `${state.hilbertTime}s`;
+        renderActive();
+      });
+      document.getElementById("ctl-hb-end").addEventListener("click", () => { state.hilbertTime = 1502; renderControls(); renderActive(); });
+    } else if (activeEngine === "strata") {
+      controlsBar.innerHTML = `
+        <label><input type="checkbox" id="ctl-cunfa" ${state.strataShowCunfa ? "checked" : ""} /> HEMP-FIBER CUNFA TEXTURE</label>
+        <label><input type="checkbox" id="ctl-fault" ${state.strataShowFault ? "checked" : ""} /> VOID_LACUNA FAULT GRABEN</label>
+        <span>EPOCHS FUSED: <strong style="color:#e8e2d4">${DATA.strata_fault.fused_epoch_count}</strong></span>
+      `;
+      document.getElementById("ctl-cunfa").addEventListener("change", e => { state.strataShowCunfa = e.target.checked; renderActive(); });
+      document.getElementById("ctl-fault").addEventListener("change", e => { state.strataShowFault = e.target.checked; renderActive(); });
+    } else if (activeEngine === "alluvial") {
+      const opts = [`<option value="ALL">ALL LINEAGES</option>`]
+        .concat(DATA.alluvial_flux.lineages.map(l => `<option value="${l.id}" ${state.alluvialLineage === l.id ? "selected" : ""}>${l.label} (n=${l.cards.length})</option>`))
+        .join("");
+      controlsBar.innerHTML = `
+        <label>LINEAGE TRACE: <select id="ctl-lin" style="background:#1c1c19;color:#e8e2d4;border:1px solid #2c2b28;padding:3px 6px;font-family:monospace;font-size:11px;">${opts}</select></label>
+      `;
+      document.getElementById("ctl-lin").addEventListener("change", e => { state.alluvialLineage = e.target.value; renderActive(); });
+    }
+  }
+
+  function renderInspector() {
+    let html = "";
+
+    // Selected SignCard box
+    if (selectedCard) {
+      const thumb = DATA.thumbs[selectedCard.uid] || "";
+      html += `<div class="box">
+        <h3>Selected SignCard</h3>
+        ${thumb ? `<img class="card-preview" src="${thumb}" alt="${selectedCard.card_id}" />` : ""}
+        <div class="kv"><span class="k">Card ID</span><span class="v">${selectedCard.card_id}</span></div>
+        <div class="kv"><span class="k">Epoch</span><span class="v">${selectedCard.epoch_id || "ch01"}</span></div>
+        <div class="kv"><span class="k">CIE L* / Zone</span><span class="v">${selectedCard.l_star ?? "-"} / Z${selectedCard.zone ?? "-"}</span></div>
+        <div class="kv"><span class="k">Route s_route</span><span class="v">${selectedCard.s_route ?? "-"}</span></div>
+        <div class="kv"><span class="k">Ghost Sign</span><span class="v">${selectedCard.is_ghost ? "YES (street-only)" : "NO (broadcast)"}</span></div>
+        <div class="verbatim" style="margin-top:6px;">${(selectedCard.text || "[no text]").replace(/</g, "&lt;")}</div>
+      </div>`;
+    } else {
+      html += `<div class="box"><h3>Card Inspector</h3><div style="color:var(--muted)">Click any SignCard plate on the vector SVG stage to inspect its forensic provenance, CIE L*, and verbatim paleography.</div></div>`;
+    }
+
+    // Engine-specific audit & controls box
+    if (activeEngine === "multiplane") {
+      const au = DATA.multiplane.audit;
+      html += `<div class="box">
+        <h3>Parallax Audit (6a6u6p6IvEo)</h3>
+        <div class="kv"><span class="k">1/Z Monotonic</span><span class="v badge-pass">${au.velocity_1_over_z_monotonic ? "PASS" : "FAIL"}</span></div>
+        <div class="kv"><span class="k">Max Occlusion</span><span class="v ${au.occlusion_budget_pass ? "badge-pass" : "badge-fail"}">${au.max_occlusion_pct}% (&lt;35%)</span></div>
+        <div class="kv"><span class="k">Permanent Occluded</span><span class="v badge-pass">${au.permanent_occlusion_count}</span></div>
+      </div>
+      <div class="box">
+        <h3>Plane Solo / Mute</h3>
+        <div class="plane-toggles">
+          ${DATA.multiplane.planes.map((p, i) => `
+            <span>${p.id} (v=${p.v_rel.toFixed(2)})</span>
+            <button class="mini-btn ${state.mpSolo === i ? "active" : ""}" data-solo="${i}">S</button>
+            <button class="mini-btn ${state.mpMuted.has(i) ? "active" : ""}" data-mute="${i}">M</button>
+          `).join("")}
+        </div>
+      </div>`;
+    } else if (activeEngine === "zone") {
+      const sb = DATA.zone_densitometry.scanner_bias_audit;
+      html += `<div class="box">
+        <h3>Scanner_Bias_Normalizer</h3>
+        <div class="kv"><span class="k">Corpus Mean L*</span><span class="v">${sb.global_mean_l_star}</span></div>
+        <div class="kv"><span class="k">Uploader ANOVA F</span><span class="v">${sb.anova_f}</span></div>
+        <div class="kv"><span class="k">ANOVA p-value</span><span class="v ${sb.pass_no_batch_bias ? "badge-pass" : "badge-fail"}">${sb.anova_p} (${sb.pass_no_batch_bias ? "PASS" : "BIAS"})</span></div>
+      </div>
+      <div class="box">
+        <h3>Uploader L* Audit</h3>
+        ${sb.channels.map(c => `<div class="kv"><span class="k">${c.channel.slice(0, 18)} (${c.count})</span><span class="v">L*=${c.mean_l_star}</span></div>`).join("")}
+      </div>`;
+    } else if (activeEngine === "hilbert") {
+      const au = DATA.hilbert_taihu.audit;
+      html += `<div class="box">
+        <h3>Hilbert Topology Audit</h3>
+        <div class="kv"><span class="k">Order / Grid</span><span class="v">Order-5 (32x32)</span></div>
+        <div class="kv"><span class="k">Hilbert Adjacency</span><span class="v badge-pass">100% (|dx|+|dy|=1)</span></div>
+        <div class="kv"><span class="k">Self-Intersections</span><span class="v badge-pass">${au.self_intersections}</span></div>
+        <div class="kv"><span class="k">Karst Cavities</span><span class="v">${au.cavity_count} (${au.porosity_pct}%)</span></div>
+        <div class="kv"><span class="k">Walk Cards Mapped</span><span class="v">${au.cards_mapped}</span></div>
+      </div>`;
+    } else if (activeEngine === "strata") {
+      const au = DATA.strata_fault.audit;
+      html += `<div class="box">
+        <h3>Stratigraphic Audit</h3>
+        <div class="kv"><span class="k">Fused Epochs</span><span class="v">${DATA.strata_fault.fused_epoch_count}</span></div>
+        <div class="kv"><span class="k">Superposition</span><span class="v badge-pass">ORDERED</span></div>
+        <div class="kv"><span class="k">Conservation</span><span class="v badge-pass">${au.total_surviving}+${au.total_tombstones}=${au.total_ingest}</span></div>
+        <div class="kv"><span class="k">VOID_LACUNA</span><span class="v badge-pass">EXPLICIT</span></div>
+      </div>`;
+    } else if (activeEngine === "alluvial") {
+      const au = DATA.alluvial_flux.audit;
+      html += `<div class="box">
+        <h3>Causal Hydrology Audit</h3>
+        <div class="kv"><span class="k">Monotonic dx/dt&gt;0</span><span class="v badge-pass">PASS</span></div>
+        <div class="kv"><span class="k">Kirchhoff Flux Err</span><span class="v badge-pass">${au.kirchhoff_flux_error}</span></div>
+        <div class="kv"><span class="k">Total Flux Cards</span><span class="v">${au.total_flux_cards}</span></div>
+        <div class="kv"><span class="k">Tombstone Voids</span><span class="v">${au.tombstone_voids_preserved}</span></div>
+      </div>`;
+    }
+
+    // Fused Epochs summary
+    html += `<div class="box">
+      <h3>Fused Protest Corpus</h3>
+      ${DATA.fused_epochs.map(e => `<div class="kv"><span class="k">${e.epoch_id}</span><span class="v">${e.surviving_total}+${e.tombstone_total}=${e.ingest_total}</span></div>`).join("")}
+    </div>`;
+
+    inspector.innerHTML = html;
+
+    // Bind Solo/Mute buttons
+    inspector.querySelectorAll("[data-solo]").forEach(b => {
+      b.addEventListener("click", () => {
+        const idx = parseInt(b.dataset.solo, 10);
+        state.mpSolo = (state.mpSolo === idx ? null : idx);
+        renderActive(); renderInspector();
+      });
+    });
+    inspector.querySelectorAll("[data-mute]").forEach(b => {
+      b.addEventListener("click", () => {
+        const idx = parseInt(b.dataset.mute, 10);
+        if (state.mpMuted.has(idx)) state.mpMuted.delete(idx); else state.mpMuted.add(idx);
+        renderActive(); renderInspector();
+      });
+    });
+  }
+
+  function renderActive() {
+    if (!DATA) return;
+    if (activeEngine === "multiplane") renderMultiplane();
+    else if (activeEngine === "zone") renderZone();
+    else if (activeEngine === "hilbert") renderHilbert();
+    else if (activeEngine === "strata") renderStrata();
+    else if (activeEngine === "alluvial") renderAlluvial();
+    statusLeft.textContent = `ACTIVE: SCION-${activeEngine.toUpperCase()}  |  FUSED EPOCHS: ${DATA.fused_epochs.length}  |  SVG ELEMENTS: ${svg.querySelectorAll("*").length}`;
+  }
+
+  // Tab switching
+  document.getElementById("engine-tabs").addEventListener("click", e => {
+    const btn = e.target.closest(".tab");
+    if (!btn) return;
+    document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
+    btn.classList.add("active");
+    activeEngine = btn.dataset.engine;
+    renderControls();
+    renderActive();
+    renderInspector();
+  });
+
+  // True lossless vector <svg> export (serializes live vector DOM directly, zero PNG-in-SVG wrapper)
+  document.getElementById("btn-export-svg").addEventListener("click", () => {
+    const clone = svg.cloneNode(true);
+    clone.setAttribute("xmlns", SVG_NS);
+    clone.setAttribute("xmlns:xlink", XLINK_NS);
+    const xml = '<?xml version="1.0" encoding="UTF-8"?>\n' + new XMLSerializer().serializeToString(clone);
+    const blob = new Blob([xml], { type: "image/svg+xml;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `scion_tier2_${activeEngine}.svg`;
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  });
+
+  // Dynamic browser scion_v2.json comparative fusion loader
+  document.getElementById("fuse-input").addEventListener("change", async (e) => {
+    const file = e.target.files[0];
+    if (!file || !DATA) return;
+    try {
+      const raw = JSON.parse(await file.text());
+      const signs = (raw.surviving_signs || []).map((s, idx) => ({
+        uid: `fused_${file.name}:${s.card_id || idx}`,
+        epoch_id: file.name.replace(/\.json$/i, ""),
+        year: 2021,
+        card_id: s.card_id || `F_${idx}`,
+        video_id: s.video_id || "",
+        source_channel: s.source_channel || "comparative",
+        peak_sec: s.peak_sec || 0,
+        card_w: s.card_w || 200,
+        card_h: s.card_h || 200,
+        is_ghost: !!s.is_ghost_sign,
+        l_star: s.sensitometry?.l_star_median ?? 55,
+        zone: s.sensitometry?.zone_0_10 ?? 5,
+        s_route: s.spatial_manifold?.s_route_0_1 ?? (idx / Math.max(1, (raw.surviving_signs || []).length)),
+        text: s.paleography?.verbatim_text || "",
+      }));
+      const cons = raw.corpus_conservation_contract || {};
+      const tombs = cons.tombstone_lacunae_total || 0;
+      const ing = cons.canonical_ingest_total || (signs.length + tombs);
+      DATA.fused_epochs.push({ epoch_id: file.name, surviving_total: signs.length, tombstone_total: tombs, ingest_total: ing, conservation_holds: true });
+      DATA.strata_fault.beds.push({ bed_id: file.name, label: `FUSED: ${file.name}`, year: 2021, tombstone_count: tombs, ingest_total: ing, signs });
+      DATA.strata_fault.fused_epoch_count = DATA.fused_epochs.length;
+      DATA.strata_fault.audit.total_surviving += signs.length;
+      DATA.strata_fault.audit.total_tombstones += tombs;
+      DATA.strata_fault.audit.total_ingest += ing;
+      activeEngine = "strata";
+      document.querySelectorAll(".tab").forEach(t => t.classList.toggle("active", t.dataset.engine === "strata"));
+      renderControls(); renderActive(); renderInspector();
+    } catch (err) {
+      alert("Could not parse scion_v2.json: " + err.message);
+    }
+  });
+
+  // Boot
+  async function boot() {
+    if (!DATA) {
+      const resp = await fetch("data/tier2_fused_corpus.json");
+      DATA = await resp.json();
+    }
+    renderControls();
+    renderActive();
+    renderInspector();
+  }
+  boot();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,946 @@
+{
+  "project": "What Held Up — Comparative Multi-Protest & Shared-Corridor Corpus",
+  "design_principle": "Hold civic spatial geometry constant (Brooklyn Bridge Promenade, Foley Square, Georgia State Capitol / Liberty Plaza) or compare specific killing-triggered mobilizations across demographics and ideological lines to measure physical sign substrates, vernacular speech, and algorithmic/broadcast erasure.",
+  "total_clusters": 14,
+  "total_verified_videos": 83,
+  "clusters": [
+    {
+      "cluster_id": "BB_BLM_2020",
+      "corridor": "Same Route: Brooklyn Bridge (NYC)",
+      "trigger_event": "Killing of George Floyd (May 2020)",
+      "query": "ytsearch6:George Floyd protest march across Brooklyn Bridge 2020",
+      "videos": [
+        {
+          "video_id": "4414k6Krd8w",
+          "url": "https://www.youtube.com/watch?v=4414k6Krd8w",
+          "title": "George Floyd Protest Goes Across the Brooklyn Bridge in NYC",
+          "channel": "Mr. NYC Subway",
+          "duration_sec": 775,
+          "duration_string": "12:55",
+          "view_count": 1087,
+          "thumbnail_url": "https://i.ytimg.com/vi/4414k6Krd8w/hqdefault.jpg"
+        },
+        {
+          "video_id": "cksoCaodVOE",
+          "url": "https://www.youtube.com/watch?v=cksoCaodVOE",
+          "title": "George Floyd Protesters Attempt to Cross the Brooklyn Bridge into Manhattan",
+          "channel": "Bloomberg News",
+          "duration_sec": 2043,
+          "duration_string": "34:03",
+          "view_count": 8473,
+          "thumbnail_url": "https://i.ytimg.com/vi/cksoCaodVOE/hqdefault.jpg"
+        },
+        {
+          "video_id": "WvgeFsKo6Ys",
+          "url": "https://www.youtube.com/watch?v=WvgeFsKo6Ys",
+          "title": "Marchers Cross Brooklyn Bridge on Anniversary of George Floyd's Death",
+          "channel": "FREEDOMNEWS TV - NATIONAL / SCOOTERCASTER",
+          "duration_sec": 210,
+          "duration_string": "3:30",
+          "view_count": 1086,
+          "thumbnail_url": "https://i.ytimg.com/vi/WvgeFsKo6Ys/hqdefault.jpg"
+        },
+        {
+          "video_id": "nIUfWSxJSuU",
+          "url": "https://www.youtube.com/watch?v=nIUfWSxJSuU",
+          "title": "Protesters March Through Brooklyn For 10th Straight Day Of Demonstrations",
+          "channel": "CBS New York",
+          "duration_sec": 141,
+          "duration_string": "2:21",
+          "view_count": 2460,
+          "thumbnail_url": "https://i.ytimg.com/vi/nIUfWSxJSuU/hqdefault.jpg"
+        },
+        {
+          "video_id": "QOF5hCV7lvE",
+          "url": "https://www.youtube.com/watch?v=QOF5hCV7lvE",
+          "title": "NYC Protests: Demonstrators March Over the Brooklyn Bridge | NBC New York",
+          "channel": "NBC New York",
+          "duration_sec": 6861,
+          "duration_string": "1:54:21",
+          "view_count": 39398,
+          "thumbnail_url": "https://i.ytimg.com/vi/QOF5hCV7lvE/hqdefault.jpg"
+        },
+        {
+          "video_id": "8y9osVz-_QI",
+          "url": "https://www.youtube.com/watch?v=8y9osVz-_QI",
+          "title": "George Floyd is Black Excellence KOG March Across Brooklyn Bridge to City Hall",
+          "channel": "GaddahRa KOG",
+          "duration_sec": 2329,
+          "duration_string": "38:49",
+          "view_count": 78,
+          "thumbnail_url": "https://i.ytimg.com/vi/8y9osVz-_QI/hqdefault.jpg"
+        }
+      ]
+    },
+    {
+      "cluster_id": "BB_GARNER_NEELY_NYC",
+      "corridor": "Same Route: Brooklyn Bridge / NYC Subway",
+      "trigger_event": "Killings of Eric Garner (2014) & Jordan Neely (2023)",
+      "query": "ytsearch6:Jordan Neely Eric Garner protest march Brooklyn Bridge NYC subway",
+      "videos": [
+        {
+          "video_id": "qoRyxTvYL9M",
+          "url": "https://www.youtube.com/watch?v=qoRyxTvYL9M",
+          "title": "Protesters call for charges in death of Jordan Neely",
+          "channel": "PIX11 News",
+          "duration_sec": 129,
+          "duration_string": "2:09",
+          "view_count": 3024,
+          "thumbnail_url": "https://i.ytimg.com/vi/qoRyxTvYL9M/hqdefault.jpg"
+        },
+        {
+          "video_id": "obtpXXUbiQI",
+          "url": "https://www.youtube.com/watch?v=obtpXXUbiQI",
+          "title": "NYers continue to protest over NYC subway chokehold death",
+          "channel": "PIX11 News",
+          "duration_sec": 203,
+          "duration_string": "3:23",
+          "view_count": 3057,
+          "thumbnail_url": "https://i.ytimg.com/vi/obtpXXUbiQI/hqdefault.jpg"
+        },
+        {
+          "video_id": "Wa5TPHdlXII",
+          "url": "https://www.youtube.com/watch?v=Wa5TPHdlXII",
+          "title": "\"Justice for All\" March, NYC, 12/13/14",
+          "channel": "MRW Directs",
+          "duration_sec": 54,
+          "duration_string": "54",
+          "view_count": 112,
+          "thumbnail_url": "https://i.ytimg.com/vi/Wa5TPHdlXII/hqdefault.jpg"
+        },
+        {
+          "video_id": "r1q4HAIhdLg",
+          "url": "https://www.youtube.com/watch?v=r1q4HAIhdLg",
+          "title": "Clashes and Arrests at Rally for Daniel Penny Outside Manhattan Criminal Court",
+          "channel": "FREEDOMNEWS TV - NATIONAL / SCOOTERCASTER",
+          "duration_sec": 425,
+          "duration_string": "7:05",
+          "view_count": 1022,
+          "thumbnail_url": "https://i.ytimg.com/vi/r1q4HAIhdLg/hqdefault.jpg"
+        }
+      ]
+    },
+    {
+      "cluster_id": "NYC_ASIAN_HATE_2021_2022",
+      "corridor": "Same Route: Foley Square / Chinatown / Brooklyn Bridge (NYC)",
+      "trigger_event": "Atlanta Spa Shootings & NYC Killings of Yao Pan Ma, Michelle Go, Christina Yuna Lee (2021-2022)",
+      "query": "ytsearch6:Stop Asian Hate rally Foley Square Chinatown Brooklyn Bridge NYC 2021 2022",
+      "videos": [
+        {
+          "video_id": "9PX_k_lt-Os",
+          "url": "https://www.youtube.com/watch?v=9PX_k_lt-Os",
+          "title": "NYC  Rise Up Against Asian Hate Rally at Foley Square New York Feb. 27th 2021",
+          "channel": "New York Street",
+          "duration_sec": 1509,
+          "duration_string": "25:09",
+          "view_count": 1572,
+          "thumbnail_url": "https://i.ytimg.com/vi/9PX_k_lt-Os/hqdefault.jpg"
+        },
+        {
+          "video_id": "3lmBk98MVvE",
+          "url": "https://www.youtube.com/watch?v=3lmBk98MVvE",
+          "title": "Asian Justice Rally at Foley Square NYC January 30th 2022",
+          "channel": "New York Street",
+          "duration_sec": 2925,
+          "duration_string": "48:45",
+          "view_count": 128,
+          "thumbnail_url": "https://i.ytimg.com/vi/3lmBk98MVvE/hqdefault.jpg"
+        },
+        {
+          "video_id": "Xtr3oKr6ek8",
+          "url": "https://www.youtube.com/watch?v=Xtr3oKr6ek8",
+          "title": "Rally Against Attacks On Asian Community Expected To Draw Large Crowds At Foley Square",
+          "channel": "CBS New York",
+          "duration_sec": 32,
+          "duration_string": "32",
+          "view_count": 3350,
+          "thumbnail_url": "https://i.ytimg.com/vi/Xtr3oKr6ek8/hqdefault.jpg"
+        },
+        {
+          "video_id": "dBAcvHvShP0",
+          "url": "https://www.youtube.com/watch?v=dBAcvHvShP0",
+          "title": "Danny Glover joins NYC rally to stop Asian hate",
+          "channel": "AP Archive",
+          "duration_sec": 70,
+          "duration_string": "1:10",
+          "view_count": 503,
+          "thumbnail_url": "https://i.ytimg.com/vi/dBAcvHvShP0/hqdefault.jpg"
+        },
+        {
+          "video_id": "UbFfFV4Fbh0",
+          "url": "https://www.youtube.com/watch?v=UbFfFV4Fbh0",
+          "title": "Rally against anti-Asian bigotry in Manhattan",
+          "channel": "PIX11 News",
+          "duration_sec": 136,
+          "duration_string": "2:16",
+          "view_count": 1746,
+          "thumbnail_url": "https://i.ytimg.com/vi/UbFfFV4Fbh0/hqdefault.jpg"
+        },
+        {
+          "video_id": "eOA0zHwFyhg",
+          "url": "https://www.youtube.com/watch?v=eOA0zHwFyhg",
+          "title": "The Historic Stop Asian Hate Rally in NYC",
+          "channel": "Becoming Ben Smith",
+          "duration_sec": 361,
+          "duration_string": "6:01",
+          "view_count": 1120,
+          "thumbnail_url": "https://i.ytimg.com/vi/eOA0zHwFyhg/hqdefault.jpg"
+        }
+      ]
+    },
+    {
+      "cluster_id": "BB_GAZA_ISRAEL_2023_2025",
+      "corridor": "Same Route: Brooklyn Bridge (NYC)",
+      "trigger_event": "Gaza War Civilian Killings & Oct 7 Hostage Vigils (2023-2025)",
+      "query": "ytsearch6:protesters march across Brooklyn Bridge Gaza Israel ceasefire hostages",
+      "videos": [
+        {
+          "video_id": "8EzEaG0uJjA",
+          "url": "https://www.youtube.com/watch?v=8EzEaG0uJjA",
+          "title": "Pro-Palestinian protesters storm Brooklyn Bridge to demand ceasefire",
+          "channel": "Eyewitness News ABC7NY",
+          "duration_sec": 176,
+          "duration_string": "2:56",
+          "view_count": 26197,
+          "thumbnail_url": "https://i.ytimg.com/vi/8EzEaG0uJjA/hqdefault.jpg"
+        },
+        {
+          "video_id": "RMBsUb5eh4U",
+          "url": "https://www.youtube.com/watch?v=RMBsUb5eh4U",
+          "title": "Protesters make their way through Brooklyn, demanding cease-fire",
+          "channel": "Eyewitness News ABC7NY",
+          "duration_sec": 176,
+          "duration_string": "2:56",
+          "view_count": 126368,
+          "thumbnail_url": "https://i.ytimg.com/vi/RMBsUb5eh4U/hqdefault.jpg"
+        },
+        {
+          "video_id": "urnX4oxbUxY",
+          "url": "https://www.youtube.com/watch?v=urnX4oxbUxY",
+          "title": "Protesters make their way through Brooklyn, demanding cease-fire overseas",
+          "channel": "Eyewitness News ABC7NY",
+          "duration_sec": 150,
+          "duration_string": "2:30",
+          "view_count": 91425,
+          "thumbnail_url": "https://i.ytimg.com/vi/urnX4oxbUxY/hqdefault.jpg"
+        },
+        {
+          "video_id": "KIsQNzoYQK0",
+          "url": "https://www.youtube.com/watch?v=KIsQNzoYQK0",
+          "title": "Pro-Palestinian demonstrators march through NYC; Hamas hostage display erected",
+          "channel": "CBS New York",
+          "duration_sec": 132,
+          "duration_string": "2:12",
+          "view_count": 12746,
+          "thumbnail_url": "https://i.ytimg.com/vi/KIsQNzoYQK0/hqdefault.jpg"
+        },
+        {
+          "video_id": "dPf6aOlrFdg",
+          "url": "https://www.youtube.com/watch?v=dPf6aOlrFdg",
+          "title": "More protets set across NYC as Israel intesifies strikes in Gaza",
+          "channel": "Eyewitness News ABC7NY",
+          "duration_sec": 136,
+          "duration_string": "2:16",
+          "view_count": 11065,
+          "thumbnail_url": "https://i.ytimg.com/vi/dPf6aOlrFdg/hqdefault.jpg"
+        },
+        {
+          "video_id": "qC8WDjOnIfo",
+          "url": "https://www.youtube.com/watch?v=qC8WDjOnIfo",
+          "title": "Thousands of Palestine Supporters Shut Down Brooklyn Bridge",
+          "channel": "FREEDOMNEWS TV - NATIONAL / SCOOTERCASTER",
+          "duration_sec": 449,
+          "duration_string": "7:29",
+          "view_count": 6668,
+          "thumbnail_url": "https://i.ytimg.com/vi/qC8WDjOnIfo/hqdefault.jpg"
+        }
+      ]
+    },
+    {
+      "cluster_id": "NYC_ICE_FOLEY_BRIDGE_2025_2026",
+      "corridor": "Same Route: Foley Square / Brooklyn Bridge (NYC)",
+      "trigger_event": "ICE Enforcement Shootings & Detention Deaths (2025-2026)",
+      "query": "ytsearch6:ICE protest Foley Square Brooklyn Bridge New York 2025 2026",
+      "videos": [
+        {
+          "video_id": "oxfXy9kJxfs",
+          "url": "https://www.youtube.com/watch?v=oxfXy9kJxfs",
+          "title": "NYC Anti-ICE protest was WILD ",
+          "channel": "Frankie Scales",
+          "duration_sec": 1880,
+          "duration_string": "31:20",
+          "view_count": 101848,
+          "thumbnail_url": "https://i.ytimg.com/vi/oxfXy9kJxfs/hqdefault.jpg"
+        },
+        {
+          "video_id": "LHc-RmcH8DQ",
+          "url": "https://www.youtube.com/watch?v=LHc-RmcH8DQ",
+          "title": "Rally at Foley Square in NYC as ‘National Shutdown / ICE Out’ Protest Sweeps U.S. 2026",
+          "channel": "ALADINO TV",
+          "duration_sec": 1683,
+          "duration_string": "28:03",
+          "view_count": 89,
+          "thumbnail_url": "https://i.ytimg.com/vi/LHc-RmcH8DQ/hqdefault.jpg"
+        },
+        {
+          "video_id": "MTJfUQ3z-Wk",
+          "url": "https://www.youtube.com/watch?v=MTJfUQ3z-Wk",
+          "title": "Anti-ICE protesters march in Lower Manhattan after Minneapolis shooting",
+          "channel": "CBS New York",
+          "duration_sec": 1623,
+          "duration_string": "27:03",
+          "view_count": 3338,
+          "thumbnail_url": "https://i.ytimg.com/vi/MTJfUQ3z-Wk/hqdefault.jpg"
+        },
+        {
+          "video_id": "KgikM8IhaZk",
+          "url": "https://www.youtube.com/watch?v=KgikM8IhaZk",
+          "title": "Anti-ICE Protesters Chant Kristi Noem Will Hang in Foley Square",
+          "channel": "FREEDOMNEWS TV - NATIONAL / SCOOTERCASTER",
+          "duration_sec": 282,
+          "duration_string": "4:42",
+          "view_count": 5941,
+          "thumbnail_url": "https://i.ytimg.com/vi/KgikM8IhaZk/hqdefault.jpg"
+        },
+        {
+          "video_id": "jsqgg0PGQqY",
+          "url": "https://www.youtube.com/watch?v=jsqgg0PGQqY",
+          "title": "New Yorkers March to Foley Square in Protest Over Deadly Minnesota ICE Shooting",
+          "channel": "New York Post",
+          "duration_sec": 149,
+          "duration_string": "2:29",
+          "view_count": 2782,
+          "thumbnail_url": "https://i.ytimg.com/vi/jsqgg0PGQqY/hqdefault.jpg"
+        },
+        {
+          "video_id": "vJgsPd0T4ho",
+          "url": "https://www.youtube.com/watch?v=vJgsPd0T4ho",
+          "title": "Clashes at Foley Square Anti-ICE Protest After Baraka Arrest",
+          "channel": "FREEDOMNEWS TV - NATIONAL / SCOOTERCASTER",
+          "duration_sec": 202,
+          "duration_string": "3:22",
+          "view_count": 2327,
+          "thumbnail_url": "https://i.ytimg.com/vi/vJgsPd0T4ho/hqdefault.jpg"
+        }
+      ]
+    },
+    {
+      "cluster_id": "NYC_NO_KINGS_2025_2026",
+      "corridor": "Same City / Spine: NYC Fifth Ave to Lower Manhattan",
+      "trigger_event": "2025-2026 'No Kings' Mass Mobilizations (19-21M cumulative, 8M on Mar 28, 2026)",
+      "query": "ytsearch6:No Kings protest march New York City 2025 2026",
+      "videos": [
+        {
+          "video_id": "7b10BYt8bQA",
+          "url": "https://www.youtube.com/watch?v=7b10BYt8bQA",
+          "title": "NEW: 'No Kings' Protestors Gather In New York City",
+          "channel": "Forbes Breaking News",
+          "duration_sec": 201,
+          "duration_string": "3:21",
+          "view_count": 25937,
+          "thumbnail_url": "https://i.ytimg.com/vi/7b10BYt8bQA/hqdefault.jpg"
+        },
+        {
+          "video_id": "gE5DMBJBvg4",
+          "url": "https://www.youtube.com/watch?v=gE5DMBJBvg4",
+          "title": "'No Kings' protests planned across NY, NJ urging voting participation",
+          "channel": "PIX11 News",
+          "duration_sec": 114,
+          "duration_string": "1:54",
+          "view_count": 42286,
+          "thumbnail_url": "https://i.ytimg.com/vi/gE5DMBJBvg4/hqdefault.jpg"
+        },
+        {
+          "video_id": "7DYrIdQ5Lsw",
+          "url": "https://www.youtube.com/watch?v=7DYrIdQ5Lsw",
+          "title": "No Kings rallies set for NYC area Saturday",
+          "channel": "CBS New York",
+          "duration_sec": 94,
+          "duration_string": "1:34",
+          "view_count": 17828,
+          "thumbnail_url": "https://i.ytimg.com/vi/7DYrIdQ5Lsw/hqdefault.jpg"
+        },
+        {
+          "video_id": "AZJN_CMRbU8",
+          "url": "https://www.youtube.com/watch?v=AZJN_CMRbU8",
+          "title": "March 2026 Protest NYC  Natiowide \"No King\"",
+          "channel": "CAMERAWORK TV",
+          "duration_sec": 36,
+          "duration_string": "36",
+          "view_count": 8,
+          "thumbnail_url": "https://i.ytimg.com/vi/AZJN_CMRbU8/hqdefault.jpg"
+        },
+        {
+          "video_id": "sw17zIzCRCs",
+          "url": "https://www.youtube.com/watch?v=sw17zIzCRCs",
+          "title": "Tens of thousands join NYC ‘No Kings' marches to protest Trump | NBC New York",
+          "channel": "NBC New York",
+          "duration_sec": 171,
+          "duration_string": "2:51",
+          "view_count": 34668,
+          "thumbnail_url": "https://i.ytimg.com/vi/sw17zIzCRCs/hqdefault.jpg"
+        },
+        {
+          "video_id": "5nAJPrU1mT8",
+          "url": "https://www.youtube.com/watch?v=5nAJPrU1mT8",
+          "title": "'No Kings' protests: NYC chopper shows thousands of demonstrators",
+          "channel": "FOX 5 New York",
+          "duration_sec": 124,
+          "duration_string": "2:04",
+          "view_count": 385926,
+          "thumbnail_url": "https://i.ytimg.com/vi/5nAJPrU1mT8/hqdefault.jpg"
+        }
+      ]
+    },
+    {
+      "cluster_id": "ATL_SPA_CAPITOL_2021",
+      "corridor": "Sister Corridor: Liberty Plaza / Georgia State Capitol (Atlanta)",
+      "trigger_event": "2021 Atlanta Spa Shootings (8 killed, including 6 Asian women)",
+      "query": "ytsearch5:Stop Asian Hate rally Georgia State Capitol Atlanta March 2021",
+      "videos": [
+        {
+          "video_id": "DurYeeS6tWI",
+          "url": "https://www.youtube.com/watch?v=DurYeeS6tWI",
+          "title": "Stop Asian Hate march and rally in Atlanta, GA",
+          "channel": "Roland S. Martin",
+          "duration_sec": 6411,
+          "duration_string": "1:46:51",
+          "view_count": 2966,
+          "thumbnail_url": "https://i.ytimg.com/vi/DurYeeS6tWI/hqdefault.jpg"
+        },
+        {
+          "video_id": "zhRiy2Qla5o",
+          "url": "https://www.youtube.com/watch?v=zhRiy2Qla5o",
+          "title": "Atlanta residents rally against anti-Asian hate",
+          "channel": "11Alive",
+          "duration_sec": 55,
+          "duration_string": "55",
+          "view_count": 1362,
+          "thumbnail_url": "https://i.ytimg.com/vi/zhRiy2Qla5o/hqdefault.jpg"
+        },
+        {
+          "video_id": "CK-UTJCB01k",
+          "url": "https://www.youtube.com/watch?v=CK-UTJCB01k",
+          "title": "Hundreds attend anti-Asian hate vigil in Atlanta",
+          "channel": "9NEWS",
+          "duration_sec": 107,
+          "duration_string": "1:47",
+          "view_count": 450,
+          "thumbnail_url": "https://i.ytimg.com/vi/CK-UTJCB01k/hqdefault.jpg"
+        },
+        {
+          "video_id": "_WWjtTEMUfY",
+          "url": "https://www.youtube.com/watch?v=_WWjtTEMUfY",
+          "title": "Protesters rally against anti-Asian hate across US after Atlanta shootings",
+          "channel": "The National News",
+          "duration_sec": 102,
+          "duration_string": "1:42",
+          "view_count": 373,
+          "thumbnail_url": "https://i.ytimg.com/vi/_WWjtTEMUfY/hqdefault.jpg"
+        },
+        {
+          "video_id": "0DQg6ojHHTE",
+          "url": "https://www.youtube.com/watch?v=0DQg6ojHHTE",
+          "title": "✅  Hundreds of demonstrators gathered outside the Georgia State Capitol in Atlanta on Saturday in su",
+          "channel": "ryanmost",
+          "duration_sec": 325,
+          "duration_string": "5:25",
+          "view_count": 5,
+          "thumbnail_url": "https://i.ytimg.com/vi/0DQg6ojHHTE/hqdefault.jpg"
+        }
+      ]
+    },
+    {
+      "cluster_id": "ATL_RAYSHARD_BROOKS_2020",
+      "corridor": "Sister Corridor: Downtown Atlanta / University Ave / Capitol",
+      "trigger_event": "Killing of Rayshard Brooks & Ahmaud Arbery (Georgia, 2020)",
+      "query": "ytsearch5:Rayshard Brooks protest march Atlanta 2020",
+      "videos": [
+        {
+          "video_id": "MZhsBAW-qo8",
+          "url": "https://www.youtube.com/watch?v=MZhsBAW-qo8",
+          "title": "After the Death of Rayshard Brooks, Atlanta Protesters March for Criminal Justice Reform",
+          "channel": "The Tablet's Sunday In The City",
+          "duration_sec": 102,
+          "duration_string": "1:42",
+          "view_count": 123,
+          "thumbnail_url": "https://i.ytimg.com/vi/MZhsBAW-qo8/hqdefault.jpg"
+        },
+        {
+          "video_id": "HOljxAw3pDY",
+          "url": "https://www.youtube.com/watch?v=HOljxAw3pDY",
+          "title": "[ATLANTA PROTESTS: RAYSHARD BROOKS] (2020) Protesters marched through downtown Atlanta on Monday",
+          "channel": "Archith Seshadri",
+          "duration_sec": 114,
+          "duration_string": "1:54",
+          "view_count": 19,
+          "thumbnail_url": "https://i.ytimg.com/vi/HOljxAw3pDY/hqdefault.jpg"
+        },
+        {
+          "video_id": "NoZc4-QN6nk",
+          "url": "https://www.youtube.com/watch?v=NoZc4-QN6nk",
+          "title": "Protesters fill the streets of Atlanta for Rayshard Brooks",
+          "channel": "Meredith Local Media Group",
+          "duration_sec": 122,
+          "duration_string": "2:02",
+          "view_count": 41,
+          "thumbnail_url": "https://i.ytimg.com/vi/NoZc4-QN6nk/hqdefault.jpg"
+        },
+        {
+          "video_id": "lDlQTo9COPc",
+          "url": "https://www.youtube.com/watch?v=lDlQTo9COPc",
+          "title": "Protesters rally in Atlanta following shooting death of Rayshard Brooks",
+          "channel": "Global News",
+          "duration_sec": 262,
+          "duration_string": "4:22",
+          "view_count": 33265,
+          "thumbnail_url": "https://i.ytimg.com/vi/lDlQTo9COPc/hqdefault.jpg"
+        },
+        {
+          "video_id": "dNZaA8DJLrA",
+          "url": "https://www.youtube.com/watch?v=dNZaA8DJLrA",
+          "title": "Protesters gather in Atlanta following the police shooting of Rayshard Brooks",
+          "channel": "The Hill",
+          "duration_sec": 51,
+          "duration_string": "51",
+          "view_count": 9099,
+          "thumbnail_url": "https://i.ytimg.com/vi/dNZaA8DJLrA/hqdefault.jpg"
+        }
+      ]
+    },
+    {
+      "cluster_id": "ATL_MINN_RENEE_GOOD_ICE_2026",
+      "corridor": "Trigger & Sister Corridors: Minneapolis & Atlanta 17th St Bridge / Buford Hwy",
+      "trigger_event": "Fatal ICE Shootings of Renee Nicole Good & Alex Pretti (Jan 2026)",
+      "query": "ytsearch6:Renee Good Alex Pretti ICE shooting protest Minneapolis Atlanta 2026",
+      "videos": [
+        {
+          "video_id": "EcZD6SXSQLQ",
+          "url": "https://www.youtube.com/watch?v=EcZD6SXSQLQ",
+          "title": "Protests erupt in Minneapolis after ICE officer shoots man days after Renee Good killing",
+          "channel": "CBS News",
+          "duration_sec": 288,
+          "duration_string": "4:48",
+          "view_count": 113813,
+          "thumbnail_url": "https://i.ytimg.com/vi/EcZD6SXSQLQ/hqdefault.jpg"
+        },
+        {
+          "video_id": "d_MrgrQ_BIo",
+          "url": "https://www.youtube.com/watch?v=d_MrgrQ_BIo",
+          "title": "Protests continues after Alex Pretti's killing in Minnesota; ICE defends actions",
+          "channel": "CBS TEXAS",
+          "duration_sec": 86,
+          "duration_string": "1:26",
+          "view_count": 66410,
+          "thumbnail_url": "https://i.ytimg.com/vi/d_MrgrQ_BIo/hqdefault.jpg"
+        },
+        {
+          "video_id": "bkOjILx3dO0",
+          "url": "https://www.youtube.com/watch?v=bkOjILx3dO0",
+          "title": "Video taken by ICE agent shows new angle of fatal shooting of Renee Nicole Good in Minneapolis",
+          "channel": "News 19 WLTX",
+          "duration_sec": 139,
+          "duration_string": "2:19",
+          "view_count": 518112,
+          "thumbnail_url": "https://i.ytimg.com/vi/bkOjILx3dO0/hqdefault.jpg"
+        },
+        {
+          "video_id": "DQeBv_v62nk",
+          "url": "https://www.youtube.com/watch?v=DQeBv_v62nk",
+          "title": "ICE protests break out amid Alex Pretti, Renee Good, Keith Porter's deaths | FOX 11 LA",
+          "channel": "FOX 11 Los Angeles",
+          "duration_sec": 391,
+          "duration_string": "6:31",
+          "view_count": 52497,
+          "thumbnail_url": "https://i.ytimg.com/vi/DQeBv_v62nk/hqdefault.jpg"
+        },
+        {
+          "video_id": "do9v0IUs4rI",
+          "url": "https://www.youtube.com/watch?v=do9v0IUs4rI",
+          "title": "New details on deadly ICE shooting of Renee Good released as violent confrontations spread",
+          "channel": "WUSA9",
+          "duration_sec": 124,
+          "duration_string": "2:04",
+          "view_count": 109603,
+          "thumbnail_url": "https://i.ytimg.com/vi/do9v0IUs4rI/hqdefault.jpg"
+        },
+        {
+          "video_id": "CtJdnabSHsY",
+          "url": "https://www.youtube.com/watch?v=CtJdnabSHsY",
+          "title": "Minnesota prosecutors obtain key evidence in Renée Good & Alex Pretti killings",
+          "channel": "MS NOW",
+          "duration_sec": 442,
+          "duration_string": "7:22",
+          "view_count": 83736,
+          "thumbnail_url": "https://i.ytimg.com/vi/CtJdnabSHsY/hqdefault.jpg"
+        }
+      ]
+    },
+    {
+      "cluster_id": "CHARLIE_KIRK_VIGILS_2025_2026",
+      "corridor": "Ideological Vigil & Counter-Protest Collision Zones",
+      "trigger_event": "Assassination of Charlie Kirk Vigils & Counter-Protests (Sept 2025 - Sept 2026)",
+      "query": "ytsearch6:Charlie Kirk vigil memorial protest counter protest 2025 2026",
+      "videos": [
+        {
+          "video_id": "3o0toSzHYjI",
+          "url": "https://www.youtube.com/watch?v=3o0toSzHYjI",
+          "title": "Protest against Charlie Kirk Memorial at UVU",
+          "channel": "ABC4 Utah",
+          "duration_sec": 59,
+          "duration_string": "59",
+          "view_count": 1180,
+          "thumbnail_url": "https://i.ytimg.com/vi/3o0toSzHYjI/hqdefault.jpg"
+        },
+        {
+          "video_id": "YLtIWLadkXc",
+          "url": "https://www.youtube.com/watch?v=YLtIWLadkXc",
+          "title": "DISTURBING SIGNS: 'No Kings' Protesters Celebrate Death of Charlie Kirk",
+          "channel": "The Daily Signal",
+          "duration_sec": 287,
+          "duration_string": "4:47",
+          "view_count": 44918,
+          "thumbnail_url": "https://i.ytimg.com/vi/YLtIWLadkXc/hqdefault.jpg"
+        },
+        {
+          "video_id": "S5KWwhPn3dQ",
+          "url": "https://www.youtube.com/watch?v=S5KWwhPn3dQ",
+          "title": "Charlie Kirk statue unveiling in Times Square prompts demonstration, division over Zohran Mamdani",
+          "channel": "USA TODAY",
+          "duration_sec": 329,
+          "duration_string": "5:29",
+          "view_count": 71245,
+          "thumbnail_url": "https://i.ytimg.com/vi/S5KWwhPn3dQ/hqdefault.jpg"
+        },
+        {
+          "video_id": "6tdyeyGrTDs",
+          "url": "https://www.youtube.com/watch?v=6tdyeyGrTDs",
+          "title": "Protest disrupts fatal police shooting press conference",
+          "channel": "LiveNOW from FOX",
+          "duration_sec": 345,
+          "duration_string": "5:45",
+          "view_count": 60572,
+          "thumbnail_url": "https://i.ytimg.com/vi/6tdyeyGrTDs/hqdefault.jpg"
+        },
+        {
+          "video_id": "0wvXefe-uzw",
+          "url": "https://www.youtube.com/watch?v=0wvXefe-uzw",
+          "title": "About Charlie.",
+          "channel": "Brandon Herrera",
+          "duration_sec": 828,
+          "duration_string": "13:48",
+          "view_count": 1466405,
+          "thumbnail_url": "https://i.ytimg.com/vi/0wvXefe-uzw/hqdefault.jpg"
+        },
+        {
+          "video_id": "t31x60ZvWu4",
+          "url": "https://www.youtube.com/watch?v=t31x60ZvWu4",
+          "title": "Fighting ICE: how Chicago is resisting Trump’s immigration crackdown | Anywhere but Washington",
+          "channel": "The Guardian",
+          "duration_sec": 801,
+          "duration_string": "13:21",
+          "view_count": 447509,
+          "thumbnail_url": "https://i.ytimg.com/vi/t31x60ZvWu4/hqdefault.jpg"
+        }
+      ]
+    },
+    {
+      "cluster_id": "BB_HOSTAGE_ANTISEMITISM_NYC",
+      "corridor": "Same Route: Brooklyn Bridge (NYC)",
+      "trigger_event": "Oct 7 Hostage Vigils & NYC Anti-Antisemitism Solidarity Marches (2023-2024)",
+      "videos": [
+        {
+          "video_id": "Pzu6E1ju4FE",
+          "url": "https://www.youtube.com/watch?v=Pzu6E1ju4FE",
+          "title": "Anti-Hate Rally Marches Across Brooklyn Bridge",
+          "channel": "CBS New York",
+          "duration_sec": 195,
+          "duration_string": "3:15",
+          "view_count": 520,
+          "thumbnail_url": "https://i.ytimg.com/vi/Pzu6E1ju4FE/hqdefault.jpg"
+        },
+        {
+          "video_id": "onVNKtAHlUc",
+          "url": "https://www.youtube.com/watch?v=onVNKtAHlUc",
+          "title": "Anti-Hate March To Support Jewish Community Ends With Brooklyn Rally",
+          "channel": "CBS New York",
+          "duration_sec": 67,
+          "duration_string": "1:07",
+          "view_count": 1432,
+          "thumbnail_url": "https://i.ytimg.com/vi/onVNKtAHlUc/hqdefault.jpg"
+        },
+        {
+          "video_id": "C4IGF-cJGXQ",
+          "url": "https://www.youtube.com/watch?v=C4IGF-cJGXQ",
+          "title": "Solidarity march supports NYC Jewish community against anti-Semitism, acts of hate",
+          "channel": "Eyewitness News ABC7NY",
+          "duration_sec": 117,
+          "duration_string": "1:57",
+          "view_count": 2060,
+          "thumbnail_url": "https://i.ytimg.com/vi/C4IGF-cJGXQ/hqdefault.jpg"
+        },
+        {
+          "video_id": "FbATMxTcz0Q",
+          "url": "https://www.youtube.com/watch?v=FbATMxTcz0Q",
+          "title": "Thousands March Across Brooklyn Bridge In Anti-Hate Rally",
+          "channel": "CBS New York",
+          "duration_sec": 204,
+          "duration_string": "3:24",
+          "view_count": 1552,
+          "thumbnail_url": "https://i.ytimg.com/vi/FbATMxTcz0Q/hqdefault.jpg"
+        },
+        {
+          "video_id": "kte1tHDWPH4",
+          "url": "https://www.youtube.com/watch?v=kte1tHDWPH4",
+          "title": "Thousands rally against anti-Semitism in New York",
+          "channel": "AP Archive",
+          "duration_sec": 130,
+          "duration_string": "2:10",
+          "view_count": 502,
+          "thumbnail_url": "https://i.ytimg.com/vi/kte1tHDWPH4/hqdefault.jpg"
+        }
+      ]
+    },
+    {
+      "cluster_id": "WADEA_PALESTINIAN_HATE_CRIME",
+      "corridor": "Midwest Trigger Corridor: Plainfield / Chicago, Illinois",
+      "trigger_event": "Hate-Crime Killing of 6-Year-Old Palestinian-American Wadea Al-Fayoume (Oct 2023)",
+      "videos": [
+        {
+          "video_id": "93OsKqKOAKI",
+          "url": "https://www.youtube.com/watch?v=93OsKqKOAKI",
+          "title": "Hundreds show up at Plainfield vigil to honor 6-year-old boy killed",
+          "channel": "NBC Chicago",
+          "duration_sec": 92,
+          "duration_string": "1:32",
+          "view_count": 407,
+          "thumbnail_url": "https://i.ytimg.com/vi/93OsKqKOAKI/hqdefault.jpg"
+        },
+        {
+          "video_id": "fDIA6t-Gc0Q",
+          "url": "https://www.youtube.com/watch?v=fDIA6t-Gc0Q",
+          "title": "Chicago Interfaith leaders condemn murder of 6-year-old Wadea Al-Fayoumi",
+          "channel": "WGN News",
+          "duration_sec": 154,
+          "duration_string": "2:34",
+          "view_count": 925,
+          "thumbnail_url": "https://i.ytimg.com/vi/fDIA6t-Gc0Q/hqdefault.jpg"
+        },
+        {
+          "video_id": "U9t67NtqwF8",
+          "url": "https://www.youtube.com/watch?v=U9t67NtqwF8",
+          "title": "Video: CAIR-Chicago Says Stabbing of Palestinian-American Child was 'Attack on All of Us'",
+          "channel": "CAIR - Council on American Islamic Relations",
+          "duration_sec": 45,
+          "duration_string": "45",
+          "view_count": 39,
+          "thumbnail_url": "https://i.ytimg.com/vi/U9t67NtqwF8/hqdefault.jpg"
+        },
+        {
+          "video_id": "Xcfv0QnM3go",
+          "url": "https://www.youtube.com/watch?v=Xcfv0QnM3go",
+          "title": "Vigil held for murdered Palestinian-American boy",
+          "channel": "KTLA 5",
+          "duration_sec": 135,
+          "duration_string": "2:15",
+          "view_count": 3363,
+          "thumbnail_url": "https://i.ytimg.com/vi/Xcfv0QnM3go/hqdefault.jpg"
+        }
+      ]
+    },
+    {
+      "cluster_id": "NEX_BENEDICT_TRANS_VIGIL",
+      "corridor": "School Walkout & State Capitol Vigil Network (Oklahoma & Nationwide)",
+      "trigger_event": "Death of 16-Year-Old Nonbinary Student Nex Benedict (Feb 2024)",
+      "videos": [
+        {
+          "video_id": "DdiATRka7tA",
+          "url": "https://www.youtube.com/watch?v=DdiATRka7tA",
+          "title": "Oklahoma students walk out after Nex Benedict’s death to protest bullying",
+          "channel": "NBC News",
+          "duration_sec": 188,
+          "duration_string": "3:08",
+          "view_count": 10118,
+          "thumbnail_url": "https://i.ytimg.com/vi/DdiATRka7tA/hqdefault.jpg"
+        },
+        {
+          "video_id": "6zRgGFjOMO4",
+          "url": "https://www.youtube.com/watch?v=6zRgGFjOMO4",
+          "title": "Cops Share Video of Nex Benedict’s Interview in Hospital",
+          "channel": "Inside Edition",
+          "duration_sec": 90,
+          "duration_string": "1:30",
+          "view_count": 71980,
+          "thumbnail_url": "https://i.ytimg.com/vi/6zRgGFjOMO4/hqdefault.jpg"
+        },
+        {
+          "video_id": "e1AusAwjcT8",
+          "url": "https://www.youtube.com/watch?v=e1AusAwjcT8",
+          "title": "Vigil at state capitol honors nonbinary teen Nex Benedict",
+          "channel": "FOX 61",
+          "duration_sec": 150,
+          "duration_string": "2:30",
+          "view_count": 378,
+          "thumbnail_url": "https://i.ytimg.com/vi/e1AusAwjcT8/hqdefault.jpg"
+        },
+        {
+          "video_id": "CAi9yPgKGw4",
+          "url": "https://www.youtube.com/watch?v=CAi9yPgKGw4",
+          "title": "College students honor Nex Benedict, non-binary teen who died after being assaulted in school bathro",
+          "channel": "KENS 5: Your San Antonio News Source",
+          "duration_sec": 74,
+          "duration_string": "1:14",
+          "view_count": 939,
+          "thumbnail_url": "https://i.ytimg.com/vi/CAi9yPgKGw4/hqdefault.jpg"
+        }
+      ]
+    },
+    {
+      "cluster_id": "CHANNEL5_CALLAGHAN_PROTESTS",
+      "corridor": "Three-Way Framing Benchmark: Long-Take Gonzo Street Cinema (NYC, LA, Minneapolis, Portland)",
+      "trigger_event": "Andrew Callaghan (Channel 5 / All Gas No Brakes) Street-Embedded Protest Corpus",
+      "videos": [
+        {
+          "video_id": "6kqOnZaL3Tg",
+          "url": "https://www.youtube.com/watch?v=6kqOnZaL3Tg",
+          "title": "LA Riots",
+          "channel": "Channel 5 with Andrew Callaghan",
+          "duration_sec": 1727,
+          "duration_string": "28:47",
+          "view_count": 1961712,
+          "thumbnail_url": "https://i.ytimg.com/vi/6kqOnZaL3Tg/hqdefault.jpg"
+        },
+        {
+          "video_id": "DgwJ9dItJk8",
+          "url": "https://www.youtube.com/watch?v=DgwJ9dItJk8",
+          "title": "Revolutionary Communist March",
+          "channel": "Channel 5 with Andrew Callaghan",
+          "duration_sec": 1282,
+          "duration_string": "21:22",
+          "view_count": 1440643,
+          "thumbnail_url": "https://i.ytimg.com/vi/DgwJ9dItJk8/hqdefault.jpg"
+        },
+        {
+          "video_id": "hO0XM3c1Uf0",
+          "url": "https://www.youtube.com/watch?v=hO0XM3c1Uf0",
+          "title": "Anti-ICE Rally",
+          "channel": "Channel 5 with Andrew Callaghan",
+          "duration_sec": 1569,
+          "duration_string": "26:09",
+          "view_count": 1426745,
+          "thumbnail_url": "https://i.ytimg.com/vi/hO0XM3c1Uf0/hqdefault.jpg"
+        },
+        {
+          "video_id": "dO40vM_bM9c",
+          "url": "https://www.youtube.com/watch?v=dO40vM_bM9c",
+          "title": "This Place Rules (Official HBO Trailer)",
+          "channel": "Channel 5 with Andrew Callaghan",
+          "duration_sec": 129,
+          "duration_string": "2:09",
+          "view_count": 993834,
+          "thumbnail_url": "https://i.ytimg.com/vi/dO40vM_bM9c/hqdefault.jpg"
+        },
+        {
+          "video_id": "TqAg6DXdQIk",
+          "url": "https://www.youtube.com/watch?v=TqAg6DXdQIk",
+          "title": "Zohran Mamdani Rally",
+          "channel": "Channel 5 with Andrew Callaghan",
+          "duration_sec": 2682,
+          "duration_string": "44:42",
+          "view_count": 1223762,
+          "thumbnail_url": "https://i.ytimg.com/vi/TqAg6DXdQIk/hqdefault.jpg"
+        },
+        {
+          "video_id": "GGWNX1GNzJo",
+          "url": "https://www.youtube.com/watch?v=GGWNX1GNzJo",
+          "title": "Derek Chauvin Trial Verdict",
+          "channel": "Channel 5 with Andrew Callaghan",
+          "duration_sec": 644,
+          "duration_string": "10:44",
+          "view_count": 1875327,
+          "thumbnail_url": "https://i.ytimg.com/vi/GGWNX1GNzJo/hqdefault.jpg"
+        },
+        {
+          "video_id": "P2C7gw02WoY",
+          "url": "https://www.youtube.com/watch?v=P2C7gw02WoY",
+          "title": "Harvard University Graduation Protest",
+          "channel": "Channel 5 with Andrew Callaghan",
+          "duration_sec": 1109,
+          "duration_string": "18:29",
+          "view_count": 1262081,
+          "thumbnail_url": "https://i.ytimg.com/vi/P2C7gw02WoY/hqdefault.jpg"
+        },
+        {
+          "video_id": "HVzG1Va1wI4",
+          "url": "https://www.youtube.com/watch?v=HVzG1Va1wI4",
+          "title": "Pro Choice Rally",
+          "channel": "Channel 5 with Andrew Callaghan",
+          "duration_sec": 647,
+          "duration_string": "10:47",
+          "view_count": 2784068,
+          "thumbnail_url": "https://i.ytimg.com/vi/HVzG1Va1wI4/hqdefault.jpg"
+        },
+        {
+          "video_id": "kZPeD2miyF8",
+          "url": "https://www.youtube.com/watch?v=kZPeD2miyF8",
+          "title": "Minneapolis Protest",
+          "channel": "All Gas No Brakes",
+          "duration_sec": 351,
+          "duration_string": "5:51",
+          "view_count": 3742009,
+          "thumbnail_url": "https://i.ytimg.com/vi/kZPeD2miyF8/hqdefault.jpg"
+        },
+        {
+          "video_id": "7zthJUf31MA",
+          "url": "https://www.youtube.com/watch?v=7zthJUf31MA",
+          "title": "Portland Protest",
+          "channel": "All Gas No Brakes",
+          "duration_sec": 636,
+          "duration_string": "10:36",
+          "view_count": 3289794,
+          "thumbnail_url": "https://i.ytimg.com/vi/7zthJUf31MA/hqdefault.jpg"
+        },
+        {
+          "video_id": "KKNFK9BJYBE",
+          "url": "https://www.youtube.com/watch?v=KKNFK9BJYBE",
+          "title": "Hasan Reacts to Protest in Portland by All Gas No Brakes",
+          "channel": "HasanAbi Reacts",
+          "duration_sec": 1032,
+          "duration_string": "17:12",
+          "view_count": 148,
+          "thumbnail_url": "https://i.ytimg.com/vi/KKNFK9BJYBE/hqdefault.jpg"
+        },
+        {
+          "video_id": "aqtlxZpJKS4",
+          "url": "https://www.youtube.com/watch?v=aqtlxZpJKS4",
+          "title": "All Gas No Brakes x Interview With Proud Boys Members At A Rally In Portland! | KASHKEEE REACTION",
+          "channel": "KashKeee",
+          "duration_sec": 563,
+          "duration_string": "9:23",
+          "view_count": 193,
+          "thumbnail_url": "https://i.ytimg.com/vi/aqtlxZpJKS4/hqdefault.jpg"
+        },
+        {
+          "video_id": "EbxwGi8bTO8",
+          "url": "https://www.youtube.com/watch?v=EbxwGi8bTO8",
+          "title": "Fourth of July",
+          "channel": "All Gas No Brakes",
+          "duration_sec": 413,
+          "duration_string": "6:53",
+          "view_count": 8060559,
+          "thumbnail_url": "https://i.ytimg.com/vi/EbxwGi8bTO8/hqdefault.jpg"
+        },
+        {
+          "video_id": "RkU5PLxPovg",
+          "url": "https://www.youtube.com/watch?v=RkU5PLxPovg",
+          "title": "Border Security Expo",
+          "channel": "All Gas No Brakes",
+          "duration_sec": 346,
+          "duration_string": "5:46",
+          "view_count": 3575373,
+          "thumbnail_url": "https://i.ytimg.com/vi/RkU5PLxPovg/hqdefault.jpg"
+        }
+      ]
+    }
+  ]
+}

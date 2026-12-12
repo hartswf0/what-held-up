@@ -1,0 +1,1187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>MOUNTAINS AND SEA · SCION Suite</title>
+<style>
+  :root {
+    --obsidian: #0d0f12;
+    --obsidian-panel: #14171c;
+    --obsidian-border: #262b33;
+    --xuan: #F4F1EA;
+    --xuan-ink: #121417;
+    --xuan-border: #d6cfc0;
+    --vermilion: #B22222;
+    --vermilion-bright: #e03c31;
+    --jade: #6fa88b;
+    --jade-dark: #2d5f5d;
+    --ochre: #d4953a;
+    --parchment: #e8e2d5;
+    --muted: #8f96a3;
+    --font-sans: "PingFang SC", "Hiragino Sans GB", "Songti SC", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    --font-mono: "Menlo", "SF Mono", "JetBrains Mono", monospace;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    height: 100%;
+    background: var(--obsidian);
+    color: var(--parchment);
+    font-family: var(--font-sans);
+    overflow: hidden;
+  }
+  .app-shell {
+    display: grid;
+    grid-template-rows: auto auto 1fr auto;
+    height: 100vh;
+    width: 100vw;
+  }
+  /* Header */
+  header.topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 10px 18px;
+    background: var(--obsidian-panel);
+    border-bottom: 1px solid var(--obsidian-border);
+  }
+  .brand-block { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+  .brand-kicker {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    color: var(--vermilion-bright);
+    text-transform: uppercase;
+  }
+  .brand-title {
+    font-size: 16px;
+    font-weight: 600;
+    color: #fff;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .brand-meta {
+    font-size: 11px;
+    color: var(--muted);
+    font-family: var(--font-mono);
+  }
+  .header-controls {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+  }
+  .pill-stat {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    padding: 5px 10px;
+    border-radius: 4px;
+    background: #1b1f26;
+    border: 1px solid var(--obsidian-border);
+    color: var(--parchment);
+  }
+  .pill-stat strong { color: var(--jade); }
+  .pill-stat .red { color: var(--vermilion-bright); }
+
+  /* Farocki Toggle */
+  .farocki-group {
+    display: inline-flex;
+    background: #0a0b0e;
+    border: 1px solid var(--obsidian-border);
+    border-radius: 5px;
+    overflow: hidden;
+  }
+  .farocki-btn {
+    background: transparent;
+    border: none;
+    color: var(--muted);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    padding: 6px 10px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .farocki-btn:hover { color: #fff; }
+  .farocki-btn.active {
+    background: var(--vermilion);
+    color: #fff;
+  }
+  .farocki-btn.active.jade-mode {
+    background: var(--jade-dark);
+  }
+
+  .action-btn {
+    background: #1c2128;
+    border: 1px solid #353c47;
+    color: var(--parchment);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    padding: 6px 11px;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: border-color 0.15s, background 0.15s;
+  }
+  .action-btn:hover { border-color: var(--vermilion-bright); background: #242a34; }
+  .action-btn.primary { border-color: var(--vermilion); background: rgba(178,34,34,0.2); color: #fff; }
+
+  /* Lens Tabs */
+  nav.lens-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 18px;
+    background: #111318;
+    border-bottom: 1px solid var(--obsidian-border);
+  }
+  .tabs { display: flex; gap: 4px; }
+  .tab-btn {
+    background: transparent;
+    border: none;
+    border-bottom: 2px solid transparent;
+    color: var(--muted);
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 0.06em;
+    padding: 10px 14px;
+    cursor: pointer;
+    text-transform: uppercase;
+  }
+  .tab-btn:hover { color: var(--parchment); }
+  .tab-btn.active {
+    color: #fff;
+    border-bottom-color: var(--vermilion-bright);
+  }
+  .lens-subcontrols {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--muted);
+  }
+  .lens-subcontrols input[type="range"] {
+    accent-color: var(--vermilion-bright);
+    width: 120px;
+  }
+
+  /* Main Stage + Inspector */
+  .stage-wrap {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr 0px;
+    overflow: hidden;
+    transition: grid-template-columns 0.2s ease;
+  }
+  .stage-wrap.drawer-open {
+    grid-template-columns: 1fr 410px;
+  }
+  .svg-stage {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--obsidian);
+    overflow: hidden;
+  }
+  .svg-stage.xuan-mode {
+    background: var(--xuan);
+  }
+  .svg-stage svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+    user-select: none;
+  }
+
+  /* Floating Tooltip */
+  .tooltip {
+    position: fixed;
+    pointer-events: none;
+    z-index: 40;
+    background: rgba(13, 15, 18, 0.96);
+    border: 1px solid var(--vermilion);
+    border-radius: 4px;
+    padding: 8px 10px;
+    max-width: 300px;
+    font-size: 12px;
+    color: var(--parchment);
+    box-shadow: 0 8px 24px rgba(0,0,0,0.55);
+    display: none;
+  }
+  .tooltip .tt-id { font-family: var(--font-mono); font-size: 11px; color: var(--vermilion-bright); margin-bottom: 3px; }
+  .tooltip .tt-txt { line-height: 1.35; }
+
+  /* Right Inspector Drawer */
+  aside.inspector {
+    background: var(--obsidian-panel);
+    border-left: 1px solid var(--obsidian-border);
+    overflow-y: auto;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .insp-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--obsidian-border);
+    padding-bottom: 10px;
+  }
+  .insp-id { font-family: var(--font-mono); font-size: 14px; font-weight: 700; color: #fff; }
+  .insp-close {
+    background: transparent;
+    border: 1px solid var(--obsidian-border);
+    color: var(--muted);
+    width: 26px; height: 26px;
+    border-radius: 4px;
+    cursor: pointer;
+  }
+  .insp-close:hover { color: #fff; border-color: var(--vermilion-bright); }
+  .badge-row { display: flex; flex-wrap: wrap; gap: 6px; }
+  .badge {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    padding: 3px 7px;
+    border-radius: 3px;
+    background: #20252d;
+    border: 1px solid #303744;
+    color: var(--parchment);
+  }
+  .badge.jade { border-color: var(--jade); color: var(--jade); }
+  .badge.red { border-color: var(--vermilion-bright); color: #ff8e86; }
+  .badge.ochre { border-color: var(--ochre); color: var(--ochre); }
+
+  .triptych-tabs { display: flex; gap: 6px; }
+  .triptych-btn {
+    flex: 1;
+    background: #101216;
+    border: 1px solid var(--obsidian-border);
+    color: var(--muted);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    padding: 6px;
+    border-radius: 4px;
+    cursor: pointer;
+  }
+  .triptych-btn.active { border-color: var(--vermilion-bright); color: #fff; background: #1d2129; }
+  .media-frame {
+    background: #07080a;
+    border: 1px solid var(--obsidian-border);
+    border-radius: 4px;
+    padding: 8px;
+    min-height: 210px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .media-frame img {
+    max-width: 100%;
+    max-height: 260px;
+    object-fit: contain;
+    display: block;
+  }
+  .triptych-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+  }
+  .triptych-thumb {
+    background: #07080a;
+    border: 1px solid var(--obsidian-border);
+    border-radius: 4px;
+    padding: 4px;
+    text-align: center;
+    cursor: pointer;
+  }
+  .triptych-thumb img { width: 100%; height: 68px; object-fit: contain; display: block; }
+  .triptych-thumb span { font-family: var(--font-mono); font-size: 9px; color: var(--muted); }
+
+  .field-box {
+    background: #0e1014;
+    border: 1px solid var(--obsidian-border);
+    border-radius: 4px;
+    padding: 10px;
+    font-size: 12px;
+    line-height: 1.45;
+  }
+  .field-label {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 4px;
+  }
+  .pair-link {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 6px 8px;
+    margin-top: 5px;
+    background: #171b22;
+    border: 1px solid #2b313c;
+    border-radius: 4px;
+    cursor: pointer;
+    font-family: var(--font-mono);
+    font-size: 11px;
+  }
+  .pair-link:hover { border-color: var(--vermilion-bright); }
+
+  /* Footer */
+  footer.bottombar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 7px 18px;
+    background: #0b0d10;
+    border-top: 1px solid var(--obsidian-border);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--muted);
+  }
+  .plate-links { display: flex; gap: 10px; flex-wrap: wrap; }
+  .plate-links a {
+    color: var(--parchment);
+    text-decoration: none;
+    border-bottom: 1px dotted #4a5160;
+  }
+  .plate-links a:hover { color: var(--vermilion-bright); border-bottom-color: var(--vermilion-bright); }
+
+  .dimmed { opacity: 0.14 !important; }
+  .clickable { cursor: pointer; }
+</style>
+</head>
+<body>
+<div class="app-shell">
+  <header class="topbar">
+    <div class="brand-block">
+      <div class="brand-kicker" id="kicker">MOUNTAINS AND SEA · PER-RUN SCION OBSERVATORY</div>
+      <div class="brand-title" id="runTitle">Loading SCION Dataset…</div>
+      <div class="brand-meta" id="runMeta"></div>
+    </div>
+    <div class="header-controls">
+      <div class="pill-stat" id="conservationPill"></div>
+      <div class="farocki-group" title="Farocki Broadcast-Filter Seam Toggle">
+        <button class="farocki-btn active" data-filter="all">ALL SIGNS</button>
+        <button class="farocki-btn jade-mode" data-filter="survived">BROADCAST SURVIVORS</button>
+        <button class="farocki-btn" data-filter="ghost">GHOST-ERASED</button>
+      </div>
+      <button class="action-btn primary" id="exportSvgBtn">EXPORT LOSSLESS .SVG</button>
+    </div>
+  </header>
+
+  <nav class="lens-bar">
+    <div class="tabs">
+      <button class="tab-btn active" data-lens="stele">01 · Stele Matrix</button>
+      <button class="tab-btn" data-lens="luopan">02 · Luopan 64</button>
+      <button class="tab-btn" data-lens="mnemosyne">03 · Mnemosyne</button>
+      <button class="tab-btn" data-lens="polar">04 · Polar Chord</button>
+      <button class="tab-btn" data-lens="alluvial">05 · Alluvial Flux</button>
+    </div>
+    <div class="lens-subcontrols" id="lensSubcontrols"></div>
+  </nav>
+
+  <main class="stage-wrap" id="stageWrap">
+    <section class="svg-stage" id="svgStage"></section>
+    <aside class="inspector" id="inspectorPanel"></aside>
+  </main>
+
+  <footer class="bottombar">
+    <div id="footerSummary">Native Vector SVG · 0 Canvas Wrappers · Direct XMLSerializer Export</div>
+    <div class="plate-links">
+      <span>1920×1080 Plates:</span>
+      <a href="stele_erasure_matrix_plate.png" target="_blank">Stele PNG</a>
+      <a href="luopan_hexagram_plate.png" target="_blank">Luopan PNG</a>
+      <a href="mnemosyne_homography_plate.png" target="_blank">Mnemosyne PNG</a>
+      <a href="polar_chord_plate.png" target="_blank">Polar Chord PNG</a>
+      <a href="alluvial_flux_plate.png" target="_blank">Alluvial PNG</a>
+    </div>
+  </footer>
+</div>
+<div class="tooltip" id="tooltip"></div>
+
+<script src="./run_scion_data.js"></script>
+<script>
+(function() {
+  const DATA = window.RUN_SCION_DATA;
+  if (!DATA) {
+    document.getElementById("runTitle").textContent = "Error: run_scion_data.js not loaded.";
+    return;
+  }
+
+  const SVG_NS = "http://www.w3.org/2000/svg";
+  const XLINK_NS = "http://www.w3.org/1999/xlink";
+  const signs = DATA.surviving_signs || [];
+  const matrix = DATA.conservation_matrix || [];
+  const pairs = DATA.mnemosyne_homography_pairs || [];
+  const comp = DATA.computed || {};
+  const signsById = Object.fromEntries(signs.map(s => [s.card_id, s]));
+  const pairsByCard = {};
+  pairs.forEach(p => {
+    (pairsByCard[p.card_a] = pairsByCard[p.card_a] || []).push(p);
+    (pairsByCard[p.card_b] = pairsByCard[p.card_b] || []).push(p);
+  });
+
+  const state = {
+    lens: "stele",
+    farocki: "all", // all | survived | ghost
+    luopanAngle: 0,
+    selectedCardId: null,
+    selectedTombstone: null,
+    inspectorTab: "card",
+  };
+
+  // Populate header
+  document.title = `${DATA.run_metadata.title} · SCION Suite`;
+  document.getElementById("runTitle").textContent = DATA.run_metadata.title;
+  document.getElementById("runMeta").textContent = `${DATA.date_str}  ·  ${DATA.run_metadata.route || ""}`;
+  document.getElementById("conservationPill").innerHTML =
+    `CONSERVED: <strong>${comp.surviving_count}</strong> + <span class="red">${comp.tombstone_count}</span> = ${comp.total_slots} (100%) · ANCHOR GHOST: <span class="red">${comp.anchor_ghost_pct}%</span>`;
+
+  const svgStage = document.getElementById("svgStage");
+  const stageWrap = document.getElementById("stageWrap");
+  const inspectorPanel = document.getElementById("inspectorPanel");
+  const lensSubcontrols = document.getElementById("lensSubcontrols");
+  const tooltip = document.getElementById("tooltip");
+
+  function el(tag, attrs = {}, parent = null) {
+    const node = document.createElementNS(SVG_NS, tag);
+    for (const [k, v] of Object.entries(attrs)) {
+      if (k === "href") {
+        node.setAttributeNS(XLINK_NS, "xlink:href", v);
+        node.setAttribute("href", v);
+      } else {
+        node.setAttribute(k, String(v));
+      }
+    }
+    if (parent) parent.appendChild(node);
+    return node;
+  }
+
+  function matchesFarocki(sign) {
+    if (state.farocki === "all") return true;
+    const isGhost = !!sign.is_ghost_sign;
+    return state.farocki === "ghost" ? isGhost : !isGhost;
+  }
+
+  function showTooltip(evt, id, text) {
+    tooltip.innerHTML = `<div class="tt-id">${id}</div><div class="tt-txt">${text || ""}</div>`;
+    tooltip.style.display = "block";
+    const x = Math.min(window.innerWidth - 316, evt.clientX + 14);
+    const y = Math.min(window.innerHeight - 100, evt.clientY + 14);
+    tooltip.style.left = x + "px";
+    tooltip.style.top = y + "px";
+  }
+  function hideTooltip() { tooltip.style.display = "none"; }
+
+  function openSignInspector(cardId) {
+    const s = signsById[cardId];
+    if (!s) return;
+    state.selectedCardId = cardId;
+    state.selectedTombstone = null;
+    stageWrap.classList.add("drawer-open");
+    renderInspector();
+  }
+
+  function openTombstoneInspector(row) {
+    state.selectedCardId = null;
+    state.selectedTombstone = row;
+    stageWrap.classList.add("drawer-open");
+    renderInspector();
+  }
+
+  function closeInspector() {
+    state.selectedCardId = null;
+    state.selectedTombstone = null;
+    stageWrap.classList.remove("drawer-open");
+  }
+
+  function renderInspector() {
+    if (state.selectedTombstone) {
+      const r = state.selectedTombstone;
+      inspectorPanel.innerHTML = `
+        <div class="insp-head">
+          <div class="insp-id">SLOT #${r.slot_index} · TOMBSTONE</div>
+          <button class="insp-close" id="closeInspBtn">✕</button>
+        </div>
+        <div class="badge-row">
+          <span class="badge red">TOMBSTONE_LACUNA</span>
+          <span class="badge">${r.tombstone_class || "OCCLUDED"}</span>
+        </div>
+        <div class="field-box">
+          <div class="field-label">Epigraphic Conservation Record</div>
+          <div>Slot Index: <strong>${r.slot_index}</strong></div>
+          <div>Video ID: <strong>${r.video_id || "—"}</strong></div>
+          <div>Timestamp: <strong>${r.peak_sec != null ? r.peak_sec.toFixed(1) + "s" : "—"}</strong></div>
+          <div style="margin-top:8px;color:#c9a6a2;">This slot is explicitly preserved as an epigraphic vermilion seal so archival exclusion remains visible rather than silently collapsing the corpus grid.</div>
+        </div>
+      `;
+      document.getElementById("closeInspBtn").onclick = closeInspector;
+      return;
+    }
+    const s = signsById[state.selectedCardId];
+    if (!s) return;
+    const pal = s.paleography || {};
+    const hex = s.luopan_hexagram || {};
+    const isGhost = !!s.is_ghost_sign;
+    const relCard = "../" + s.card_path;
+    const relRub = "../" + s.rubbing_path;
+    const relLoc = "../" + s.locator_path;
+    const activeSrc = state.inspectorTab === "rubbing" ? relRub : (state.inspectorTab === "locator" ? relLoc : relCard);
+    const myPairs = pairsByCard[s.card_id] || [];
+    const cits = s.historical_citations || [];
+
+    inspectorPanel.innerHTML = `
+      <div class="insp-head">
+        <div class="insp-id">${s.card_id} · SLOT #${s.slot_index}</div>
+        <button class="insp-close" id="closeInspBtn">✕</button>
+      </div>
+      <div class="badge-row">
+        <span class="badge ${isGhost ? 'red' : 'jade'}">${isGhost ? 'GHOST-ERASED IN FEED' : 'SURVIVED TO BROADCAST'}</span>
+        <span class="badge">${s.source_modality || 'citizen'}</span>
+        <span class="badge ochre">${pal.is_handmade ? 'HANDMADE PUNCTUM' : 'PREPRINTED STUDIUM'}</span>
+        <span class="badge">${pal.language_mode || 'en'}</span>
+      </div>
+      <div class="triptych-tabs">
+        <button class="triptych-btn ${state.inspectorTab === 'card' ? 'active' : ''}" data-mt="card">SignCard</button>
+        <button class="triptych-btn ${state.inspectorTab === 'rubbing' ? 'active' : ''}" data-mt="rubbing">Tuopian Rubbing</button>
+        <button class="triptych-btn ${state.inspectorTab === 'locator' ? 'active' : ''}" data-mt="locator">Frosted Locator</button>
+      </div>
+      <div class="media-frame"><img src="${activeSrc}" alt="${s.card_id}" /></div>
+      <div class="triptych-grid">
+        <div class="triptych-thumb" data-mt="card"><img src="${relCard}" /><span>CARD</span></div>
+        <div class="triptych-thumb" data-mt="rubbing"><img src="${relRub}" /><span>RUBBING</span></div>
+        <div class="triptych-thumb" data-mt="locator"><img src="${relLoc}" /><span>LOCATOR</span></div>
+      </div>
+      <div class="field-box">
+        <div class="field-label">Verbatim Transcription</div>
+        <div>${pal.verbatim_text || "(untranscribed)"}</div>
+        ${pal.english_translation && pal.english_translation !== pal.verbatim_text ? `<div class="field-label" style="margin-top:8px;">English Translation</div><div>${pal.english_translation}</div>` : ""}
+      </div>
+      <div class="field-box">
+        <div class="field-label">Provenance & Substrate</div>
+        <div>Channel: <strong>${s.source_channel || s.video_id}</strong> (${(s.source_views || 0).toLocaleString()} views)</div>
+        <div>Substrate: <strong>${pal.substrate_material || "—"}</strong> · Peak: <strong>${(s.peak_sec || 0).toFixed(1)}s</strong></div>
+        <div>Luopan Hexagram: <strong>#${hex.hex_index_0_63} [${hex.binary_str}] ${hex.trigram_pair || ""}</strong></div>
+      </div>
+      ${myPairs.length ? `
+      <div class="field-box">
+        <div class="field-label">SIFT+RANSAC Cross-Camera Pairs (${myPairs.length})</div>
+        ${myPairs.map(p => {
+          const other = p.card_a === s.card_id ? p.card_b : p.card_a;
+          const isPhys = p.classification === "CONFIRMED_PHYSICAL_INSTANCE";
+          return `<div class="pair-link" data-jump="${other}">
+            <span>${p.pair_id} → <strong>${other}</strong></span>
+            <span class="badge ${isPhys ? 'red' : 'ochre'}">${p.subimage_inliers || 0} inliers</span>
+          </div>`;
+        }).join("")}
+      </div>` : ""}
+      ${cits.length ? `
+      <div class="field-box">
+        <div class="field-label">Historical Citations (${cits.length})</div>
+        ${cits.map(c => `<div>• <strong>${c.target_year}</strong> — ${c.target_entity} <em>(${c.type})</em></div>`).join("")}
+      </div>` : ""}
+    `;
+    document.getElementById("closeInspBtn").onclick = closeInspector;
+    inspectorPanel.querySelectorAll("[data-mt]").forEach(btn => {
+      btn.onclick = () => { state.inspectorTab = btn.dataset.mt; renderInspector(); };
+    });
+    inspectorPanel.querySelectorAll("[data-jump]").forEach(btn => {
+      btn.onclick = () => openSignInspector(btn.dataset.jump);
+    });
+  }
+
+  // =========================================================================
+  // LENS 1: STELE ERASURE MATRIX (Native SVG)
+  // =========================================================================
+  function renderSteleSVG() {
+    svgStage.classList.remove("xuan-mode");
+    lensSubcontrols.innerHTML = `<span>1:1 Bijective Matrix · ${comp.surviving_count} Rubbings + ${comp.tombstone_count} Epigraphic Seals = ${comp.total_slots}</span>`;
+
+    const W = 1600, H = 900;
+    const svg = el("svg", { viewBox: `0 0 ${W} ${H}`, id: "activeScionSvg", xmlns: SVG_NS });
+    el("rect", { x: 0, y: 0, width: W, height: H, fill: "#0a0b0d" }, svg);
+
+    const total = matrix.length;
+    const cols = total > 160 ? 18 : 17;
+    const rows = Math.ceil(total / cols);
+    const padX = 38, padY = 58, gap = 7;
+    const cellW = Math.floor((W - padX * 2 - (cols - 1) * gap) / cols);
+    const cellH = Math.floor((H - padY - 30 - (rows - 1) * gap) / rows);
+    const usedW = cols * cellW + (cols - 1) * gap;
+    const ox = Math.floor((W - usedW) / 2);
+
+    const hdr = el("text", { x: ox, y: 34, fill: "#eeeae0", "font-size": 16, "font-weight": 600, "font-family": "var(--font-mono)" }, svg);
+    hdr.textContent = `SCION-STELE-MATRIX // ${comp.surviving_count} TUOPIAN RUBBINGS + ${comp.tombstone_count} VERMILION SEALS = ${total} SLOTS (100% CONSERVED)`;
+
+    matrix.forEach((row, idx) => {
+      const r = Math.floor(idx / cols);
+      const c = idx % cols;
+      const x = ox + c * (cellW + gap);
+      const y = padY + r * (cellH + gap);
+      const isSurv = String(row.status || "").startsWith("SURVIVING");
+      const g = el("g", { class: "clickable" }, svg);
+
+      if (isSurv) {
+        const s = signsById[row.card_id];
+        const visible = s ? matchesFarocki(s) : true;
+        if (!visible) g.classList.add("dimmed");
+        const survivedFeed = !row.ghost_erased_in_feed;
+        el("rect", {
+          x, y, width: cellW, height: cellH,
+          fill: "#050608",
+          stroke: survivedFeed ? "#e03c31" : "#3a3f49",
+          "stroke-width": survivedFeed ? 2 : 1
+        }, g);
+        if (row.rubbing_path) {
+          el("image", {
+            x: x + 3, y: y + 3, width: cellW - 6, height: cellH - 6,
+            href: "../" + row.rubbing_path,
+            preserveAspectRatio: "xMidYMid meet"
+          }, g);
+        }
+        g.addEventListener("mousemove", e => showTooltip(e, `${row.card_id} (Slot #${row.slot_index})`, row.verbatim_text || "Verified protest placard"));
+        g.addEventListener("mouseleave", hideTooltip);
+        g.addEventListener("click", () => openSignInspector(row.card_id));
+      } else {
+        if (state.farocki !== "all") g.classList.add("dimmed");
+        const tc = row.tombstone_class || "OCCLUDED_OR_MOTION_BLUR_TOMBSTONE";
+        el("rect", { x, y, width: cellW, height: cellH, fill: "#0e1014", stroke: "#8a2622", "stroke-width": 1 }, g);
+        if (tc === "CIVIL_CONTRACT_BIOMETRIC_QUARANTINE") {
+          el("rect", { x: x + 2, y: y + 2, width: cellW - 4, height: cellH - 4, fill: "#e03c31" }, g);
+          el("rect", { x: x + cellW * 0.3, y: y + cellH * 0.3, width: cellW * 0.4, height: cellH * 0.4, fill: "#0a0b0d", stroke: "#ff9e96", "stroke-width": 1 }, g);
+        } else if (tc === "BROADCAST_CHYRON_FRAMING_OVERLAY") {
+          el("rect", { x: x + 2, y: y + cellH * 0.68, width: cellW - 4, height: cellH * 0.30, fill: "#e03c31" }, g);
+          el("line", { x1: x + 4, y1: y + cellH * 0.22, x2: x + cellW - 4, y2: y + cellH * 0.22, stroke: "#8a2622", "stroke-width": 1 }, g);
+        } else if (tc === "PURE_FLAG_WITHOUT_TEXT") {
+          const rad = Math.min(cellW, cellH) * 0.33;
+          el("circle", { cx: x + cellW / 2, cy: y + cellH / 2, r: rad, fill: "none", stroke: "#e03c31", "stroke-width": 2 }, g);
+          el("circle", { cx: x + cellW / 2, cy: y + cellH / 2, r: rad * 0.62, fill: "none", stroke: "#8a2622", "stroke-width": 1 }, g);
+        } else if (tc === "CIVIC_INFRASTRUCTURE_NON_PROTEST_SIGN") {
+          const cx = x + cellW / 2, cy = y + cellH / 2;
+          el("polygon", { points: `${cx},${y+4} ${x+cellW-4},${cy} ${cx},${y+cellH-4} ${x+4},${cy}`, fill: "none", stroke: "#e03c31", "stroke-width": 1.3 }, g);
+        } else {
+          // Diagonal lattice
+          for (let k = -cellH; k < cellW + cellH; k += 10) {
+            const x1 = Math.max(x + 2, x + k), y1 = y + 2 + Math.max(0, -k);
+            const x2 = Math.min(x + cellW - 2, x + k + cellH - 4), y2 = y + 2 + (x2 - (x + k));
+            if (x2 > x1 && y2 <= y + cellH - 2 && y1 <= y + cellH - 2) {
+              el("line", { x1, y1, x2, y2, stroke: "#d03830", "stroke-width": 1 }, g);
+            }
+          }
+        }
+        g.addEventListener("mousemove", e => showTooltip(e, `TOMBSTONE #${row.slot_index}`, tc));
+        g.addEventListener("mouseleave", hideTooltip);
+        g.addEventListener("click", () => openTombstoneInspector(row));
+      }
+    });
+
+    svgStage.innerHTML = "";
+    svgStage.appendChild(svg);
+  }
+
+  // =========================================================================
+  // LENS 2: LUOPAN 64 HEXAGRAM DIAL (Native SVG + Interactive Vernier Rotation)
+  // =========================================================================
+  function renderLuopanSVG() {
+    svgStage.classList.remove("xuan-mode");
+    lensSubcontrols.innerHTML = `
+      <label>Vernier Ring Rotation: <strong id="vernierVal">${state.luopanAngle}°</strong></label>
+      <input type="range" id="vernierSlider" min="0" max="360" value="${state.luopanAngle}" />
+    `;
+    const slider = document.getElementById("vernierSlider");
+    slider.oninput = (e) => {
+      state.luopanAngle = Number(e.target.value);
+      document.getElementById("vernierVal").textContent = state.luopanAngle + "°";
+      const dialG = document.getElementById("luopanDialGroup");
+      if (dialG) dialG.setAttribute("transform", `rotate(${state.luopanAngle} 1020 450)`);
+    };
+
+    const W = 1600, H = 900;
+    const cx = 1020, cy = 450;
+    const svg = el("svg", { viewBox: `0 0 ${W} ${H}`, id: "activeScionSvg", xmlns: SVG_NS });
+    el("rect", { x: 0, y: 0, width: W, height: H, fill: "#0a0b0d" }, svg);
+
+    const buckets = Array.from({ length: 64 }, () => []);
+    signs.forEach(s => buckets[s.luopan_hexagram.hex_index_0_63].push(s));
+
+    // Left panel text
+    const lblG = el("g", {}, svg);
+    el("text", { x: 44, y: 54, fill: "#f4f1ea", "font-size": 22, "font-weight": 700, "font-family": "var(--font-mono)" }, lblG).textContent = "SCION-LUOPAN // HEXAGRAM_64";
+    el("text", { x: 44, y: 80, fill: "#6fa88b", "font-size": 13, "font-family": "var(--font-mono)" }, lblG).textContent =
+      `${signs.length} VERIFIED PLATES · 24 VERNIER RINGS · ${DATA.luopan_64_summary.populated_hexagrams}/64 POPULATED`;
+    const bitLabels = (signs[0] && signs[0].luopan_hexagram.bit_labels) || [];
+    for (let b = 5; b >= 0; b--) {
+      el("text", { x: 48, y: 126 + (5 - b) * 24, fill: "#cfd4dc", "font-size": 12, "font-family": "var(--font-mono)" }, lblG).textContent =
+        `b${b}: ${(bitLabels[b] || "").replace(/^b\d_/, "").replace(/_/g, " ")}`;
+    }
+    el("text", { x: 44, y: 310, fill: "#e03c31", "font-size": 12, "font-family": "var(--font-mono)" }, lblG).textContent =
+      `EMPTY / FORBIDDEN SECTORS: ${DATA.luopan_64_summary.empty_forbidden_hexagrams} / 64 (HOLLOW CRIMSON)`;
+    el("text", { x: 44, y: 336, fill: "#8f96a3", "font-size": 12, "font-family": "var(--font-mono)" }, lblG).textContent =
+      `Click any radial sign node to inspect Card + Rubbing + Locator.`;
+
+    // Fixed crimson heaven-pool plumb crosshairs
+    el("line", { x1: cx - 426, y1: cy, x2: cx + 426, y2: cy, stroke: "#b22222", "stroke-width": 1 }, svg);
+    el("line", { x1: cx, y1: cy - 426, x2: cx, y2: cy + 426, stroke: "#b22222", "stroke-width": 1 }, svg);
+
+    const dialG = el("g", { id: "luopanDialGroup", transform: `rotate(${state.luopanAngle} ${cx} ${cy})` }, svg);
+    const R_in = 108, R_hex_in = 118, R_hex_out = 154, R_pl_in = 172, R_pl_out = 382, R_rim = 412;
+
+    // 24 concentric vernier rings
+    for (let i = 0; i < 24; i++) {
+      const r = R_in + (R_rim - R_in) * (i / 23);
+      el("circle", { cx, cy, r, fill: "none", stroke: i % 4 === 0 ? "#2e333c" : "#1b1e24", "stroke-width": 1 }, dialG);
+    }
+
+    const dth = (Math.PI * 2) / 64;
+    for (let sIdx = 0; sIdx < 64; sIdx++) {
+      const th = (sIdx / 64) * Math.PI * 2 - Math.PI / 2;
+      el("line", {
+        x1: cx + R_in * Math.cos(th), y1: cy + R_in * Math.sin(th),
+        x2: cx + R_rim * Math.cos(th), y2: cy + R_rim * Math.sin(th),
+        stroke: sIdx % 8 === 0 ? "#323842" : "#1b1e24", "stroke-width": 1
+      }, dialG);
+
+      const tMid = ((sIdx + 0.5) / 64) * Math.PI * 2 - Math.PI / 2;
+      const t0 = tMid - dth * 0.35, t1 = tMid + dth * 0.35;
+      const pop = buckets[sIdx].length > 0;
+      for (let bit = 0; bit < 6; bit++) {
+        const val = (sIdx >> bit) & 1;
+        const rb = R_hex_in + (R_hex_out - R_hex_in) * (bit / 5);
+        const col = pop ? "#ece8de" : "#444a54";
+        if (val === 1) {
+          el("line", { x1: cx + rb * Math.cos(t0), y1: cy + rb * Math.sin(t0), x2: cx + rb * Math.cos(t1), y2: cy + rb * Math.sin(t1), stroke: col, "stroke-width": 1.6 }, dialG);
+        } else {
+          const ma = tMid - dth * 0.08, mb = tMid + dth * 0.08;
+          el("line", { x1: cx + rb * Math.cos(t0), y1: cy + rb * Math.sin(t0), x2: cx + rb * Math.cos(ma), y2: cy + rb * Math.sin(ma), stroke: col, "stroke-width": 1.6 }, dialG);
+          el("line", { x1: cx + rb * Math.cos(mb), y1: cy + rb * Math.sin(mb), x2: cx + rb * Math.cos(t1), y2: cy + rb * Math.sin(t1), stroke: col, "stroke-width": 1.6 }, dialG);
+        }
+      }
+
+      if (!pop) {
+        const ra = R_rim - 22, rb = R_rim - 5;
+        const et0 = tMid - dth * 0.36, et1 = tMid + dth * 0.36;
+        const pts = [
+          [cx + ra * Math.cos(et0), cy + ra * Math.sin(et0)],
+          [cx + rb * Math.cos(et0), cy + rb * Math.sin(et0)],
+          [cx + rb * Math.cos(et1), cy + rb * Math.sin(et1)],
+          [cx + ra * Math.cos(et1), cy + ra * Math.sin(et1)],
+        ].map(p => p.join(",")).join(" ");
+        el("polygon", { points: pts, fill: "none", stroke: "#c43028", "stroke-width": 1.1 }, dialG);
+      } else {
+        const list = buckets[sIdx];
+        list.forEach((s, k) => {
+          const frac = list.length === 1 ? 0.5 : k / (list.length - 1);
+          const r = R_pl_in + 8 + (R_pl_out - R_pl_in - 16) * frac;
+          const lane = list.length > 10 && k >= Math.floor(list.length / 3) ? ((k % 2 === 0 ? -0.22 : 0.22) * dth) : 0;
+          const ang = tMid + lane;
+          const px = cx + r * Math.cos(ang), py = cy + r * Math.sin(ang);
+          const sz = list.length > 12 ? 12 : (list.length > 6 ? 16 : 22);
+          const g = el("g", { class: "clickable" + (matchesFarocki(s) ? "" : " dimmed") }, dialG);
+          const survived = !s.is_ghost_sign;
+          el("rect", { x: px - sz / 2, y: py - sz / 2, width: sz, height: sz, fill: "#111", stroke: survived ? "#6fa88b" : "#e03c31", "stroke-width": 1.2 }, g);
+          el("image", { x: px - sz / 2 + 1, y: py - sz / 2 + 1, width: sz - 2, height: sz - 2, href: "../" + s.card_path, preserveAspectRatio: "xMidYMid meet" }, g);
+          g.addEventListener("mousemove", e => showTooltip(e, `${s.card_id} · Hex #${sIdx} [${s.luopan_hexagram.binary_str}]`, s.paleography?.verbatim_text || ""));
+          g.addEventListener("mouseleave", hideTooltip);
+          g.addEventListener("click", () => openSignInspector(s.card_id));
+        });
+      }
+    }
+
+    svgStage.innerHTML = "";
+    svgStage.appendChild(svg);
+  }
+
+  // =========================================================================
+  // LENS 3: MNEMOSYNE HOMOGRAPHY TABLE (Native SVG)
+  // =========================================================================
+  function renderMnemosyneSVG() {
+    svgStage.classList.remove("xuan-mode");
+    lensSubcontrols.innerHTML = `<span>${signs.length} Plates · ${pairs.length} SIFT+RANSAC Pairs · Crimson = Physical Instance · Ochre = Template</span>`;
+
+    const W = 1600, H = 900;
+    const svg = el("svg", { viewBox: `0 0 ${W} ${H}`, id: "activeScionSvg", xmlns: SVG_NS });
+    el("rect", { x: 0, y: 0, width: W, height: H, fill: "#0a0b0d" }, svg);
+
+    const islands = [[], [], [], [], []];
+    signs.forEach(s => {
+      const pal = s.paleography || {};
+      const mod = String(s.source_modality || "").toLowerCase();
+      const lang = String(pal.language_mode || "en").toLowerCase();
+      if (!s.is_ghost_sign || mod.includes("broadcast") || mod.includes("tabloid") || s.is_thumbnail) islands[0].push(s);
+      else if (lang && lang !== "en" && lang !== "english") islands[1].push(s);
+      else if (s.printed_portrait_flag || (s.historical_citations && s.historical_citations.length)) islands[3].push(s);
+      else if (pal.is_handmade) islands[2].push(s);
+      else islands[4].push(s);
+    });
+    const titles = [
+      "I. BROADCAST & THUMBNAIL FRONT-DOORS",
+      "II. BILINGUAL / SCRIPT DEMANDS",
+      "III. HANDMADE STREET-WALK PUNCTUM",
+      "IV. MEMORIALS & HISTORICAL CITATIONS",
+      "V. MULTI-LENS CHORUS & TEMPLATES",
+    ];
+    if (!islands[1].length && islands[2].length > 10) {
+      const moved = islands[2].filter(s => String(s.paleography?.substrate_material || "").includes("cardboard"));
+      const keep = islands[2].filter(s => !String(s.paleography?.substrate_material || "").includes("cardboard"));
+      if (moved.length && keep.length) {
+        islands[1] = moved; islands[2] = keep;
+        titles[1] = "II. CORRUGATED CARDBOARD VERNACULAR";
+        titles[2] = "III. HANDMADE POSTERBOARD PUNCTUM";
+      }
+    }
+    const boxes = [
+      [36, 72, 510, 405],
+      [1090, 72, 1564, 405],
+      [36, 468, 770, 864],
+      [552, 160, 1048, 428],
+      [820, 468, 1564, 864],
+    ];
+
+    // Isoline halos
+    boxes.forEach((b, idx) => {
+      if (!islands[idx].length) return;
+      const icx = (b[0] + b[2]) / 2, icy = (b[1] + b[3]) / 2;
+      const rx = (b[2] - b[0]) / 2, ry = (b[3] - b[1]) / 2;
+      for (let r = 0; r < 4; r++) {
+        el("ellipse", { cx: icx, cy: icy, rx: rx * (1.03 + r * 0.08), ry: ry * (1.03 + r * 0.08), fill: "none", stroke: "#232730", "stroke-width": 1 }, svg);
+      }
+      el("text", { x: b[0] + 4, y: b[1] - 10, fill: "#8f96a3", "font-size": 11, "font-weight": 600, "font-family": "var(--font-mono)" }, svg).textContent = `${titles[idx]} (${islands[idx].length})`;
+    });
+
+    const cardPos = {};
+    islands.forEach((list, idx) => {
+      if (!list.length) return;
+      const [x0, y0, x1, y1] = boxes[idx];
+      const bw = x1 - x0, bh = y1 - y0, gap = 6;
+      let best = null;
+      for (let cols = 1; cols <= Math.min(list.length, 13); cols++) {
+        const rows = Math.ceil(list.length / cols);
+        const side = Math.min((bw - (cols - 1) * gap) / cols, (bh - (rows - 1) * gap) / rows);
+        if (!best || side > best.side) best = { side, rows, cols };
+      }
+      const cw = Math.floor((bw - (best.cols - 1) * gap) / best.cols);
+      const ch = Math.floor((bh - (best.rows - 1) * gap) / best.rows);
+      list.forEach((s, i) => {
+        const r = Math.floor(i / best.cols), c = i % best.cols;
+        const x = x0 + c * (cw + gap), y = y0 + r * (ch + gap);
+        cardPos[s.card_id] = { x, y, w: cw, h: ch };
+        const g = el("g", { class: "clickable" + (matchesFarocki(s) ? "" : " dimmed") }, svg);
+        el("rect", { x, y, width: cw, height: ch, fill: "#060709", stroke: s.is_ghost_sign ? "#3c4350" : "#e03c31", "stroke-width": 1.2 }, g);
+        el("image", { x: x + 2, y: y + 2, width: cw - 4, height: ch - 4, href: "../" + s.card_path, preserveAspectRatio: "xMidYMid meet" }, g);
+        g.addEventListener("mousemove", e => showTooltip(e, s.card_id, s.paleography?.verbatim_text || ""));
+        g.addEventListener("mouseleave", hideTooltip);
+        g.addEventListener("click", () => openSignInspector(s.card_id));
+      });
+    });
+
+    // Homography rays on top
+    const rayG = el("g", {}, svg);
+    pairs.forEach(p => {
+      const a = cardPos[p.card_a], b = cardPos[p.card_b];
+      if (!a || !b) return;
+      const isPhys = p.classification === "CONFIRMED_PHYSICAL_INSTANCE";
+      const col = isPhys ? "#e03c31" : "#d4953a";
+      const x1 = a.x + a.w * 0.5, y1 = a.y + a.h * 0.5;
+      const x2 = b.x + b.w * 0.5, y2 = b.y + b.h * 0.5;
+      const line = el("line", { x1, y1, x2, y2, stroke: col, "stroke-width": isPhys ? 2.4 : 1.6, "stroke-opacity": 0.88, class: "clickable" }, rayG);
+      el("circle", { cx: x1, cy: y1, r: 3.5, fill: col, stroke: "#fff", "stroke-width": 0.8 }, rayG);
+      el("circle", { cx: x2, cy: y2, r: 3.5, fill: col, stroke: "#fff", "stroke-width": 0.8 }, rayG);
+      line.addEventListener("mousemove", e => showTooltip(e, `${p.pair_id} · ${p.classification}`, `${p.card_a} ↔ ${p.card_b} (${p.subimage_inliers || 0} SIFT+RANSAC inliers)`));
+      line.addEventListener("mouseleave", hideTooltip);
+      line.addEventListener("click", () => openSignInspector(p.card_a));
+    });
+
+    svgStage.innerHTML = "";
+    svgStage.appendChild(svg);
+  }
+
+  // =========================================================================
+  // LENS 4: SCION-POLAR-CHORD (Native SVG)
+  // =========================================================================
+  function renderPolarChordSVG() {
+    svgStage.classList.remove("xuan-mode");
+    lensSubcontrols.innerHTML = `<span>Orthographic Polar Planisphere · Holten Tension β=0.72 · Hover any chord to trace provenance</span>`;
+
+    const W = 1600, H = 900, cx = 860, cy = 450;
+    const svg = el("svg", { viewBox: `0 0 ${W} ${H}`, id: "activeScionSvg", xmlns: SVG_NS });
+    el("rect", { x: 0, y: 0, width: W, height: H, fill: "#0a0b0d" }, svg);
+
+    const R_ch = 268, R_arc_in = 310, R_arc_out = 334, R_lbl = 362;
+    [56, 130, 200, R_ch, R_arc_in, R_arc_out].forEach(r =>
+      el("circle", { cx, cy, r, fill: "none", stroke: "#22262e", "stroke-width": 1 }, svg)
+    );
+
+    const modCounts = {};
+    signs.forEach(s => { const m = s.source_modality || "unknown"; modCounts[m] = (modCounts[m] || 0) + 1; });
+    const modOrder = Object.keys(modCounts).sort((a, b) => modCounts[b] - modCounts[a]);
+
+    function tgtBucket(s) {
+      const pal = s.paleography || {};
+      if (!s.is_ghost_sign) return "Broadcast Survivor";
+      if (s.historical_citations && s.historical_citations.length) return "Ghost · Citation";
+      if (pal.language_mode && pal.language_mode !== "en") return "Ghost · Bilingual";
+      return pal.is_handmade ? "Ghost · Handmade" : "Ghost · Preprinted";
+    }
+    const tgtColors = {
+      "Broadcast Survivor": "#6fa88b",
+      "Ghost · Citation": "#d4953a",
+      "Ghost · Bilingual": "#c8705c",
+      "Ghost · Handmade": "#e03c31",
+      "Ghost · Preprinted": "#8e4a48",
+    };
+    const tgtCounts = {};
+    signs.forEach(s => { const t = tgtBucket(s); tgtCounts[t] = (tgtCounts[t] || 0) + 1; });
+    const tgtOrder = Object.keys(tgtColors).filter(k => tgtCounts[k] > 0);
+
+    function allocArcs(keys, counts, a0, a1, gap = 0.06) {
+      const tot = keys.reduce((acc, k) => acc + counts[k], 0) || 1;
+      const avail = (a1 - a0) - gap * Math.max(0, keys.length - 1);
+      const out = {};
+      let cur = a0;
+      keys.forEach(k => { const sp = avail * (counts[k] / tot); out[k] = [cur, cur + sp]; cur += sp + gap; });
+      return out;
+    }
+    const modArcs = allocArcs(modOrder, modCounts, Math.PI * 0.58, Math.PI * 1.42);
+    const tgtArcs = allocArcs(tgtOrder, tgtCounts, -Math.PI * 0.42, Math.PI * 0.42);
+
+    function arcPath(rIn, rOut, a0, a1) {
+      const la = (a1 - a0) > Math.PI ? 1 : 0;
+      const x0o = cx + rOut * Math.cos(a0), y0o = cy + rOut * Math.sin(a0);
+      const x1o = cx + rOut * Math.cos(a1), y1o = cy + rOut * Math.sin(a1);
+      const x1i = cx + rIn * Math.cos(a1), y1i = cy + rIn * Math.sin(a1);
+      const x0i = cx + rIn * Math.cos(a0), y0i = cy + rIn * Math.sin(a0);
+      return `M ${x0o} ${y0o} A ${rOut} ${rOut} 0 ${la} 1 ${x1o} ${y1o} L ${x1i} ${y1i} A ${rIn} ${rIn} 0 ${la} 0 ${x0i} ${y0i} Z`;
+    }
+
+    const modPalette = ["#b2ac9e", "#8c94a2", "#6fa88b", "#d4953a", "#e03c31"];
+    modOrder.forEach((m, i) => {
+      const [a0, a1] = modArcs[m];
+      el("path", { d: arcPath(R_arc_in, R_arc_out, a0, a1), fill: modPalette[i % modPalette.length], "fill-opacity": 0.85, stroke: "#ece8de", "stroke-width": 0.7 }, svg);
+      const am = (a0 + a1) / 2;
+      const lx = cx + R_lbl * Math.cos(am), ly = cy + R_lbl * Math.sin(am);
+      el("text", { x: lx - 8, y: ly + 4, fill: "#ece8de", "text-anchor": "end", "font-size": 12, "font-family": "var(--font-mono)" }, svg).textContent = `${m.replace(/_/g, " ")} (${modCounts[m]})`;
+    });
+    tgtOrder.forEach(t => {
+      const [a0, a1] = tgtArcs[t];
+      el("path", { d: arcPath(R_arc_in, R_arc_out, a0, a1), fill: tgtColors[t], "fill-opacity": 0.9, stroke: "#ece8de", "stroke-width": 0.7 }, svg);
+      const am = (a0 + a1) / 2;
+      const lx = cx + R_lbl * Math.cos(am), ly = cy + R_lbl * Math.sin(am);
+      el("text", { x: lx + 8, y: ly + 4, fill: "#ece8de", "text-anchor": "start", "font-size": 12, "font-family": "var(--font-mono)" }, svg).textContent = `${t} (${tgtCounts[t]})`;
+    });
+
+    const mCur = Object.fromEntries(modOrder.map(m => [m, modArcs[m][0]]));
+    const tCur = Object.fromEntries(tgtOrder.map(t => [t, tgtArcs[t][0]]));
+    const srcAng = {};
+    const beta = 0.72, rc = R_ch * (1 - beta);
+
+    signs.forEach(s => {
+      const m = s.source_modality || "unknown", t = tgtBucket(s);
+      const dm = (modArcs[m][1] - modArcs[m][0]) / modCounts[m];
+      const dt = (tgtArcs[t][1] - tgtArcs[t][0]) / tgtCounts[t];
+      const a1 = mCur[m] + dm * 0.5, a2 = tCur[t] + dt * 0.5;
+      mCur[m] += dm; tCur[t] += dt;
+      srcAng[s.card_id] = a1;
+
+      const x0 = cx + R_ch * Math.cos(a1), y0 = cy + R_ch * Math.sin(a1);
+      const x1 = cx + rc * Math.cos(a1), y1 = cy + rc * Math.sin(a1);
+      const x2 = cx + rc * Math.cos(a2), y2 = cy + rc * Math.sin(a2);
+      const x3 = cx + R_ch * Math.cos(a2), y3 = cy + R_ch * Math.sin(a2);
+      const col = tgtColors[t];
+      const path = el("path", {
+        d: `M ${x0} ${y0} C ${x1} ${y1}, ${x2} ${y2}, ${x3} ${y3}`,
+        fill: "none", stroke: col, "stroke-width": s.is_ghost_sign ? 1.3 : 2.1,
+        "stroke-opacity": matchesFarocki(s) ? (s.is_ghost_sign ? 0.45 : 0.78) : 0.08,
+        class: "clickable"
+      }, svg);
+      path.addEventListener("mousemove", e => showTooltip(e, `${s.card_id} · ${m} → ${t}`, s.paleography?.verbatim_text || ""));
+      path.addEventListener("mouseleave", hideTooltip);
+      path.addEventListener("click", () => openSignInspector(s.card_id));
+    });
+
+    // Homography bridge chords
+    pairs.forEach(p => {
+      const a1 = srcAng[p.card_a], a2 = srcAng[p.card_b];
+      if (a1 == null || a2 == null) return;
+      const isPhys = p.classification === "CONFIRMED_PHYSICAL_INSTANCE";
+      const x0 = cx + R_ch * Math.cos(a1), y0 = cy + R_ch * Math.sin(a1);
+      const x3 = cx + R_ch * Math.cos(a2), y3 = cy + R_ch * Math.sin(a2);
+      const r2 = R_ch * 0.22;
+      const pEl = el("path", {
+        d: `M ${x0} ${y0} C ${cx + r2 * Math.cos(a1)} ${cy + r2 * Math.sin(a1)}, ${cx + r2 * Math.cos(a2)} ${cy + r2 * Math.sin(a2)}, ${x3} ${y3}`,
+        fill: "none", stroke: isPhys ? "#ff3b30" : "#f0b24a", "stroke-width": isPhys ? 2.8 : 1.8, "stroke-opacity": 0.9, class: "clickable"
+      }, svg);
+      pEl.addEventListener("mousemove", e => showTooltip(e, `${p.pair_id} (${p.subimage_inliers} inliers)`, `${p.card_a} ↔ ${p.card_b}`));
+      pEl.addEventListener("mouseleave", hideTooltip);
+      pEl.addEventListener("click", () => openSignInspector(p.card_a));
+    });
+
+    svgStage.innerHTML = "";
+    svgStage.appendChild(svg);
+  }
+
+  // =========================================================================
+  // LENS 5: SCION-ALLUVIAL-FLUX (Xuan Paper Native SVG + Kirchhoff == 0)
+  // =========================================================================
+  function renderAlluvialSVG() {
+    svgStage.classList.add("xuan-mode");
+    lensSubcontrols.innerHTML = `<span>Xuan Paper Monotonic Watershed (dx/dt > 0) · Kirchhoff Flux Conservation Error == 0</span>`;
+
+    const W = 1600, H = 900;
+    const svg = el("svg", { viewBox: `0 0 ${W} ${H}`, id: "activeScionSvg", xmlns: SVG_NS });
+    el("rect", { x: 0, y: 0, width: W, height: H, fill: "#F4F1EA" }, svg);
+
+    const pairedIds = new Set();
+    pairs.forEach(p => { pairedIds.add(p.card_a); pairedIds.add(p.card_b); });
+
+    const recs = matrix.map(row => {
+      if (String(row.status || "").startsWith("SURVIVING")) {
+        const s = signsById[row.card_id];
+        const pal = s.paleography || {};
+        const mod = String(s.source_modality || "").toLowerCase();
+        const st0 = (mod.includes("broadcast") || mod.includes("tabloid")) ? "Broadcast & Tabloid"
+          : (mod.includes("stringer") ? "Independent Stringer" : (mod.includes("bilingual") ? "Bilingual Vlog" : "Citizen Street-Walk"));
+        const st1 = (pal.language_mode && pal.language_mode !== "en") ? "Bilingual / Non-EN" : (pal.is_handmade ? "Handmade Punctum" : "Preprinted Studium");
+        const st2 = pairedIds.has(s.card_id) ? "Multi-Camera Homography" : ((s.historical_citations && s.historical_citations.length) ? "Historical Citation" : "Single-Lens Witness");
+        const st3 = s.is_ghost_sign ? "Ghost-Erased in Feed" : "Broadcast Survived";
+        return { path: [st0, st1, st2, st3], sign: s };
+      } else {
+        const tc = row.tombstone_class || "";
+        const st0 = tc === "BROADCAST_CHYRON_FRAMING_OVERLAY" ? "Broadcast & Tabloid" : "Citizen Street-Walk";
+        const st1 = tc === "BROADCAST_CHYRON_FRAMING_OVERLAY" ? "Chyron Overlay" : (tc === "CIVIL_CONTRACT_BIOMETRIC_QUARANTINE" ? "Biometric Quarantine" : "Infra/Flag/Occlusion");
+        return { path: [st0, st1, "Archival Lacuna", "Explicit Tombstone"], sign: null };
+      }
+    });
+
+    const stages = [{}, {}, {}, {}];
+    const edges = [{}, {}, {}];
+    recs.forEach(r => {
+      for (let i = 0; i < 4; i++) stages[i][r.path[i]] = (stages[i][r.path[i]] || 0) + 1;
+      for (let i = 0; i < 3; i++) {
+        const k = r.path[i] + "|||" + r.path[i + 1];
+        edges[i][k] = (edges[i][k] || 0) + 1;
+      }
+    });
+
+    const total = recs.length || 1;
+    const colXs = [90, 520, 950, 1340];
+    const nodeW = 20, topY = 104, availH = 740, gapY = 14;
+    const rects = {};
+    const stageTitles = ["01 · SOURCE FEEDS", "02 · SUBSTRATE & FILTER", "03 · WITNESSING & LINEAGE", "04 · FAROCKI OUTCOME"];
+    stageTitles.forEach((t, i) => {
+      el("text", { x: colXs[i], y: 76, fill: "#6e6a62", "font-size": 12, "font-weight": 700, "font-family": "var(--font-mono)" }, svg).textContent = t;
+    });
+
+    for (let st = 0; st < 4; st++) {
+      const names = Object.keys(stages[st]).sort((a, b) => stages[st][b] - stages[st][a]);
+      const usable = availH - gapY * Math.max(0, names.length - 1);
+      let y = topY;
+      names.forEach(n => {
+        const h = Math.max(10, usable * (stages[st][n] / total));
+        rects[`${st}:${n}`] = { x: colXs[st], y, w: nodeW, h, outY: y, inY: y };
+        y += h + gapY;
+      });
+    }
+
+    // Ribbons
+    for (let st = 0; st < 3; st++) {
+      Object.entries(edges[st]).forEach(([k, cnt]) => {
+        const [u, v] = k.split("|||");
+        const ru = rects[`${st}:${u}`], rv = rects[`${st + 1}:${v}`];
+        const hu = ru.h * (cnt / stages[st][u]);
+        const hv = rv.h * (cnt / stages[st + 1][v]);
+        const uy0 = ru.outY, uy1 = uy0 + hu; ru.outY = uy1;
+        const vy0 = rv.inY, vy1 = vy0 + hv; rv.inY = vy1;
+        const x0 = ru.x + ru.w, x1 = rv.x, xm = (x0 + x1) / 2;
+        const col = v.includes("Survived") || u.includes("Broadcast") ? "#2d5f5d"
+          : (v.includes("Ghost") || v.includes("Homography") || v.includes("Biometric") ? "#B22222"
+          : (v.includes("Tombstone") || v.includes("Lacuna") ? "#8c8276" : "#3a3f47"));
+        const dim = (state.farocki === "survived" && !v.includes("Survived") && !u.includes("Broadcast"))
+          || (state.farocki === "ghost" && !v.includes("Ghost") && !u.includes("Citizen"));
+        const p = el("path", {
+          d: `M ${x0} ${uy0} C ${xm} ${uy0}, ${xm} ${vy0}, ${x1} ${vy0} L ${x1} ${vy1} C ${xm} ${vy1}, ${xm} ${uy1}, ${x0} ${uy1} Z`,
+          fill: col, "fill-opacity": dim ? 0.1 : 0.42
+        }, svg);
+        p.addEventListener("mousemove", e => showTooltip(e, `${u} → ${v}`, `Exact flux: ${cnt} records (${(100 * cnt / total).toFixed(1)}%)`));
+        p.addEventListener("mouseleave", hideTooltip);
+      });
+    }
+
+    // Nodes
+    Object.entries(rects).forEach(([key, r]) => {
+      const [stStr, name] = key.split(":");
+      const st = Number(stStr);
+      const cnt = stages[st][name];
+      const fill = name.includes("Survived") || name.includes("Broadcast & Tabloid") ? "#2d5f5d"
+        : (name.includes("Ghost") || name.includes("Homography") || name.includes("Biometric") ? "#B22222" : "#121417");
+      el("rect", { x: r.x, y: r.y, width: r.w, height: r.h, fill, stroke: "#121417", "stroke-width": 1 }, svg);
+      el("text", { x: r.x + r.w + 8, y: r.y + r.h / 2 - 2, fill: "#121417", "font-size": 12, "font-weight": 600, "font-family": "var(--font-sans)" }, svg).textContent = name;
+      el("text", { x: r.x + r.w + 8, y: r.y + r.h / 2 + 13, fill: "#6e6a62", "font-size": 11, "font-family": "var(--font-mono)" }, svg).textContent = `${cnt} (${(100 * cnt / total).toFixed(1)}%)`;
+    });
+
+    el("text", { x: 90, y: 40, fill: "#121417", "font-size": 18, "font-weight": 700, "font-family": "var(--font-mono)" }, svg).textContent =
+      `SCION-ALLUVIAL-FLUX // KIRCHHOFF ERROR = 0 · ${total} RECORDS CONSERVED`;
+
+    svgStage.innerHTML = "";
+    svgStage.appendChild(svg);
+  }
+
+  function renderActiveLens() {
+    if (state.lens === "stele") renderSteleSVG();
+    else if (state.lens === "luopan") renderLuopanSVG();
+    else if (state.lens === "mnemosyne") renderMnemosyneSVG();
+    else if (state.lens === "polar") renderPolarChordSVG();
+    else renderAlluvialSVG();
+  }
+
+  // Wire tabs
+  document.querySelectorAll(".tab-btn").forEach(btn => {
+    btn.onclick = () => {
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      state.lens = btn.dataset.lens;
+      renderActiveLens();
+    };
+  });
+
+  // Wire Farocki filter
+  document.querySelectorAll(".farocki-btn").forEach(btn => {
+    btn.onclick = () => {
+      document.querySelectorAll(".farocki-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      state.farocki = btn.dataset.filter;
+      renderActiveLens();
+    };
+  });
+
+  // Direct XMLSerializer Lossless .svg Export
+  document.getElementById("exportSvgBtn").onclick = () => {
+    const svg = document.getElementById("activeScionSvg");
+    if (!svg) return;
+    const serializer = new XMLSerializer();
+    let source = serializer.serializeToString(svg);
+    if (!source.match(/^<svg[^>]+xmlns=/)) {
+      source = source.replace(/^<svg/, '<svg xmlns="http://www.w3.org/2000/svg"');
+    }
+    const blob = new Blob(['<?xml version="1.0" encoding="UTF-8"?>\n' + source], { type: "image/svg+xml;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `${DATA.run_slug}_${state.lens}_scion.svg`;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  };
+
+  renderActiveLens();
+})();
+</script>
+</body>
+</html>
