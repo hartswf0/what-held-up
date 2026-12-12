@@ -13,29 +13,29 @@
     <!-- TOP BAR -->
     <header class="topbar" role="banner">
       <div class="brand">
-        <a class="home-link" href="../index.html" title="Back to What Held Up Landing Hub">← Home</a>
+        <a class="home-link" href="../index.html" title="Back to What Held Up Landing Hub">[ ← HOME ]</a>
         <span class="brand-seal" aria-hidden="true">山海</span>
         <div class="brand-titles">
-          <span class="brand-name">SCION OBSERVATORY</span>
-          <span class="brand-sub">15 INTERACTIVE LENSES · COUNTER-ARCHIVE</span>
+          <span class="brand-name">WHAT HELD UP // SCION OBSERVATORY</span>
+          <span class="brand-sub">15 INTERACTIVE LENSES · 0 FACES</span>
         </div>
       </div>
 
       <div class="topbar-right">
         <div class="conservation-badge" id="conservation-badge" title="Hard 1:1 Epigraphic Conservation Contract">
           <span class="badge-dot" id="conservation-dot"></span>
-          <span id="conservation-text">CONSERVATION: —</span>
+          <span id="conservation-text">458+448==906 · 0 FACES</span>
         </div>
         <div class="farocki-telemetry-pill hidden" id="farocki-telemetry-pill" aria-live="polite"></div>
 
         <button id="btn-broadcast-filter" class="action-btn filter-btn" type="button" aria-pressed="false" title="Toggle Farocki Broadcast-Filter Erasure Overlay (F)">
           <span class="btn-indicator"></span>
-          <span>FILTER</span>
+          <span>[ FILTER ]</span>
           <kbd>F</kbd>
         </button>
 
         <button id="btn-mobile-filters" class="action-btn mobile-only" type="button" aria-pressed="false" title="Show Search and Faceted Filters">
-          <span>Filters</span>
+          <span>[ FILTERS ]</span>
         </button>
 
         <button id="btn-canvas-tone" class="action-btn" type="button" aria-pressed="false" title="Toggle Xuan Paper / Lithic Stone Surface (T)">
@@ -44,8 +44,8 @@
         </button>
 
         <button id="btn-export-svg" class="action-btn export-btn" type="button" title="Export Lossless Native Vector SVG">
-          <span class="export-label-full">EXPORT &lt;SVG&gt;</span>
-          <span class="export-label-short">SVG</span>
+          <span class="export-label-full">[ EXPORT SVG ]</span>
+          <span class="export-label-short">[ SVG ]</span>
         </button>
       </div>
     </header>
@@ -280,8 +280,8 @@
           </div>
         </div>
 
-        <!-- SVG VIEWPORT STAGE -->
-        <section id="svg-stage-wrap" class="svg-stage-wrap surface-stone" role="tabpanel" aria-label="Interactive SCION Vector Stage">
+        <!-- SVG VIEWPORT STAGE (with optical viewfinder crop marks) -->
+        <section id="svg-stage-wrap" class="svg-stage-wrap surface-stone crop-frame" role="tabpanel" aria-label="Interactive SCION Vector Stage">
           <svg id="stage-svg" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1200 760" preserveAspectRatio="xMidYMid meet"></svg>
 
           <!-- Lens Sub-Controls HUD (top-right inside stage) -->
@@ -336,6 +336,9 @@
         <div class="inspector-content hidden" id="inspector-content"></div>
       </aside>
     </div>
+
+    <!-- EDGE-TO-EDGE 906-SLOT CONSERVATION BARCODE -->
+    <div id="obs-stele-barcode" class="stele-barcode" title="906-Slot Conservation Barcode — Click to open Stele Matrix" role="button" tabindex="0"></div>
 
     <!-- STATUS FOOTER (28px) -->
     <footer class="status-footer" role="contentinfo">

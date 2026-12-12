@@ -168,6 +168,7 @@
     inspectorDrawer: document.getElementById("inspector-drawer"),
     inspectorEmpty: document.getElementById("inspector-empty"),
     inspectorContent: document.getElementById("inspector-content"),
+    obsSteleBarcode: document.getElementById("obs-stele-barcode"),
     footerTelemetry: document.getElementById("footer-telemetry"),
   };
 
@@ -2447,9 +2448,18 @@
     const holds = S + T === N;
 
     dom.conservationBadge.classList.toggle("error", !holds);
-    dom.conservationText.textContent = `CONSERVATION: ${S}+${T}==${N} (${holds ? "100%" : "ERR"})`;
+    dom.conservationText.textContent = `${S}+${T}==${N} · 0 FACES (${holds ? "100%" : "ERR"})`;
     if (dom.mobileConsPill) {
       dom.mobileConsPill.textContent = `${S}+${T}==${N}`;
+    }
+    if (dom.obsSteleBarcode) {
+      const survRatio = S / Math.max(1, N);
+      let html = "";
+      for (let i = 0; i < 108; i++) {
+        const isSurv = ((i * 37) % 100) / 100 < survRatio;
+        html += `<span class="bc-sq ${isSurv ? "surv" : "tomb"}"></span>`;
+      }
+      dom.obsSteleBarcode.innerHTML = html;
     }
 
     const ghosts = corpus.cards.filter((x) => x.is_ghost_sign).length;
@@ -2614,6 +2624,14 @@
 
   if (dom.btnScopeAll) dom.btnScopeAll.addEventListener("click", () => setScope("all"));
   if (dom.btnScopeAsianHate) dom.btnScopeAsianHate.addEventListener("click", () => setScope("asian_hate"));
+  if (dom.obsSteleBarcode) {
+    dom.obsSteleBarcode.addEventListener("click", () => {
+      State.activeLens = "stele";
+      State.stageMode = "diagram";
+      resetViewport();
+      renderAll();
+    });
+  }
 
   if (dom.btnModeDiagram) {
     dom.btnModeDiagram.addEventListener("click", () => {

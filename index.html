@@ -1,487 +1,587 @@
 <!DOCTYPE html>
-<html lang="en" data-surface="obsidian">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>What Held Up · 什么被举起，什么留了下来 — SCION Counter-Archive</title>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='1' fill='%23B22222'/%3E%3Ctext x='16' y='21' text-anchor='middle' fill='%23F4F1EA' font-family='serif' font-size='14' font-weight='700'%3E%E5%B1%B1%E6%B5%B7%3C/text%3E%3C/svg%3E" />
+  <title>WHAT HELD UP // 什么被举起，什么留了下来 — SCION Counter-Archive</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23B22222'/%3E%3Ctext x='16' y='21' text-anchor='middle' fill='%23F2EFE6' font-family='serif' font-size='14' font-weight='700'%3E%E5%B1%B1%E6%B5%B7%3C/text%3E%3C/svg%3E" />
   <link rel="stylesheet" href="./brand.css" />
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
     html, body {
       width: 100%;
       max-width: 100vw;
       overflow-x: hidden;
-      background: var(--bg-void);
-      color: var(--fg-primary);
+      background: var(--void);
+      color: var(--bone);
       font-family: var(--font-sans);
-      line-height: 1.45;
+      line-height: 1.4;
       -webkit-font-smoothing: antialiased;
     }
     a { color: inherit; text-decoration: none; }
     button { font-family: inherit; cursor: pointer; background: none; border: none; color: inherit; }
     .hidden { display: none !important; }
 
-    /* 1. SINGLE MINIMAL TOP BAR (52px Lithic Obsidian) */
-    .topbar {
+    /* RAZOR-THIN STICKY TOP TELEMETRY BAR (36px) */
+    .tele-bar {
       position: sticky;
       top: 0;
-      z-index: 40;
-      height: 52px;
+      z-index: 50;
+      height: 36px;
       padding: 0 14px;
-      background: var(--obsidian-panel);
-      color: var(--bone);
-      border-bottom: 1px solid var(--obsidian-hairline);
+      background: var(--void);
+      border-bottom: 1px solid rgba(232, 226, 212, 0.22);
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      font-variant-numeric: tabular-nums;
+      color: var(--bone-muted);
     }
-    .brand-lockup {
-      display: flex;
-      align-items: center;
-      gap: 9px;
-      min-width: 0;
-    }
-    .brand-title {
-      font-family: var(--font-serif);
-      font-size: 15.5px;
-      font-weight: 700;
-      letter-spacing: 0.02em;
+    .tele-left {
+      color: var(--bone);
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
-    .topbar-controls {
+    .tele-right {
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 10px;
       flex-shrink: 0;
     }
-    .polarity-btn {
-      min-height: 32px;
-      padding: 0 8px;
-      border: 1px solid var(--obsidian-hairline);
-      border-radius: var(--radius-plate);
-      background: var(--obsidian);
-      color: var(--bone-muted);
+    .tele-scope {
+      display: inline-flex;
+      gap: 4px;
+    }
+    .tele-scope-btn {
+      padding: 2px 6px;
       font-family: var(--font-mono);
       font-size: 10px;
-      font-weight: 600;
       letter-spacing: 0.08em;
-      text-transform: uppercase;
-      white-space: nowrap;
-    }
-    .polarity-btn:hover { border-color: var(--ochre); color: var(--bone); }
-    .scope-ctrl {
-      display: inline-flex;
-      background: var(--void);
-      border: 1px solid var(--obsidian-hairline);
-      border-radius: var(--radius-plate);
-      flex-shrink: 0;
-    }
-    .scope-btn {
-      min-height: 32px;
-      padding: 4px 9px;
-      font-family: var(--font-mono);
-      font-size: 10.5px;
-      font-weight: 600;
-      letter-spacing: 0.05em;
-      font-variant-numeric: tabular-nums;
       color: var(--bone-muted);
-      border-bottom: 2px solid transparent;
-      white-space: nowrap;
-      transition: color 0.12s, background 0.12s, border-color 0.12s;
+      border: 1px solid transparent;
     }
-    .scope-btn.active {
-      background: var(--obsidian-elevated);
+    .tele-scope-btn.active {
       color: var(--bone-bright);
-      border-bottom-color: var(--ochre-light);
+      border-color: rgba(232, 226, 212, 0.5);
     }
-    .scope-btn[data-scope="asian_hate"].active {
-      border-bottom-color: var(--cinnabar-bright);
-    }
-
-    /* CONTAINER */
-    .wrap {
-      width: 100%;
-      max-width: 1120px;
-      margin: 0 auto;
-      padding: 0 16px;
+    .tele-scope-btn[data-scope="asian_hate"].active {
+      border-color: var(--cinnabar-bright);
+      color: #FFF4F2;
     }
 
-    /* 2. CALM OPEN HEADER (65%+ Liubai Void) */
-    .thesis-header {
-      padding: 28px 0 22px;
-    }
-    .thesis-bilingual {
-      font-family: var(--font-serif);
-      font-size: clamp(20px, 4.5vw, 30px);
-      font-weight: 600;
-      line-height: 1.28;
-      color: var(--fg-bright);
-      margin-bottom: 8px;
-    }
-    .thesis-zh {
-      color: var(--fg-muted);
-      font-weight: 500;
-    }
-    .thesis-telemetry {
-      display: flex;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 8px;
-      font-family: var(--font-mono);
-      font-size: 11.5px;
-      letter-spacing: 0.07em;
-      text-transform: uppercase;
-      font-variant-numeric: tabular-nums;
-      color: var(--fg-muted);
-    }
-    .thesis-telemetry strong { color: var(--fg-primary); font-weight: 600; }
-    .scope-trace {
-      margin-top: 10px;
-      display: inline-flex;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 8px;
-      font-family: var(--font-mono);
-      font-size: 11px;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: var(--ochre-light);
-    }
-    .trace-reset {
-      min-height: 28px;
-      padding: 2px 9px;
-      border: 1px solid var(--border-strong);
-      border-radius: var(--radius-plate);
-      font-family: var(--font-mono);
-      font-size: 10.5px;
-      font-weight: 600;
-      letter-spacing: 0.07em;
-      text-transform: uppercase;
-      color: var(--fg-primary);
-      background: var(--bg-panel);
-    }
-    .trace-reset:hover { border-color: var(--cinnabar-bright); }
-
-    /* 3. ONE 4-TAB SURFACE SWITCHER */
-    .tabs-bar {
-      position: sticky;
-      top: 52px;
-      z-index: 35;
-      background: var(--bg-void);
-      border-top: 1px solid var(--border-hairline);
-      border-bottom: 1px solid var(--border-hairline);
-    }
-    .tabs-list {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      width: 100%;
-      max-width: 1120px;
-      margin: 0 auto;
-    }
-    .tab-btn {
-      min-height: 44px;
-      padding: 8px 4px;
-      font-family: var(--font-mono);
-      font-size: 11px;
-      font-weight: 600;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      font-variant-numeric: tabular-nums;
-      color: var(--fg-muted);
-      border-bottom: 2px solid transparent;
-      text-align: center;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      transition: color 0.12s, border-color 0.12s;
-    }
-    .tab-btn[aria-selected="true"] {
-      color: var(--fg-bright);
-      border-bottom-color: var(--cinnabar);
-    }
-
-    /* ACTIVE SURFACE */
-    .surface { padding: 22px 0 56px; }
-
-    /* TAB 1: SIGNS */
-    .signs-toolbar {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 14px;
-    }
-    .search-box {
-      flex: 1 1 200px;
-      min-height: 40px;
-      padding: 8px 12px;
-      background: var(--bg-panel);
-      border: 1px solid var(--border-hairline);
-      border-radius: var(--radius-plate);
-      font-family: var(--font-mono);
-      font-size: 12px;
-      color: var(--fg-primary);
-    }
-    .search-box::placeholder { color: var(--fg-muted); }
-    .search-box:focus { outline: none; border-color: var(--ochre); }
-    .seg-filter {
-      display: inline-flex;
-      background: var(--bg-panel);
-      border: 1px solid var(--border-hairline);
-      border-radius: var(--radius-plate);
-    }
-    .seg-btn {
-      min-height: 38px;
-      padding: 4px 11px;
-      font-family: var(--font-mono);
-      font-size: 10.5px;
-      font-weight: 600;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--fg-muted);
-      border-bottom: 2px solid transparent;
-    }
-    .seg-btn.active {
-      background: var(--bg-elevated);
-      color: var(--fg-bright);
-      border-bottom-color: var(--ochre);
-    }
-    .signs-meta {
-      font-family: var(--font-mono);
-      font-size: 10.5px;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      font-variant-numeric: tabular-nums;
-      color: var(--fg-muted);
-      margin-bottom: 14px;
-    }
-    .signs-grid {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 12px;
-    }
-    .sign-card {
-      background: var(--bg-panel);
-      border: 1px solid var(--border-hairline);
-      border-radius: var(--radius-plate);
-      overflow: hidden;
-      text-align: left;
+    /* =====================================================================
+       ZONE 1 (0–100svh): PITCH OBSIDIAN VOID + SUSPENDED CARDBOARD PLACARD
+       ===================================================================== */
+    .zone-hero {
+      min-height: calc(100svh - 36px);
+      background: var(--void);
       display: flex;
       flex-direction: column;
-      transition: border-color 0.12s;
+      justify-content: space-between;
+      align-items: center;
+      padding: 22px 14px 0;
     }
-    .sign-card:hover { border-color: var(--ochre); }
-    .sign-thumb {
+    .hero-stage {
+      flex: 1;
       width: 100%;
-      aspect-ratio: 4 / 3;
-      background: #040506;
-      border-bottom: 1px solid var(--border-hairline);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 0 18px;
+    }
+    .placard-mount {
+      position: relative;
+      width: 100%;
+      max-width: 620px;
+      padding: 14px;
+    }
+    .placard-surface {
+      position: relative;
+      width: 100%;
+      min-height: 390px;
+      background: linear-gradient(168deg, #F5F2E9 0%, #EFEBE0 52%, #E8E3D4 100%);
+      color: var(--xuan-ink);
+      padding: 26px 28px 22px;
+      /* Subtle notched physical cardboard silhouette */
+      clip-path: polygon(
+        0% 2%, 3% 2%, 4% 0%, 24% 0%, 26% 1.5%, 74% 1.5%, 76% 0%, 96% 0%, 97% 2%, 100% 2%,
+        100% 24%, 98.5% 26%, 98.5% 74%, 100% 76%, 100% 98%,
+        97% 98%, 96% 100%, 76% 100%, 74% 98.5%, 26% 98.5%, 24% 100%, 4% 100%, 3% 98%, 0% 98%,
+        0% 76%, 1.5% 74%, 1.5% 26%, 0% 24%
+      );
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .placard-surface.is-verso {
+      background: #0D0E10;
+      color: var(--bone);
+      border: 1px solid var(--obsidian-hairline);
+      clip-path: none;
+    }
+    .placard-title {
+      font-family: var(--font-display);
+      font-size: clamp(54px, 12vw, 108px);
+      font-weight: 700;
+      line-height: 0.9;
+      letter-spacing: 0.01em;
+      text-transform: uppercase;
+      text-align: center;
+      color: #0D0D0D;
+    }
+    .placard-zh {
+      margin-top: 8px;
+      font-family: var(--font-sans);
+      font-size: clamp(20px, 4.6vw, 34px);
+      font-weight: 700;
+      text-align: center;
+      color: #141312;
+      letter-spacing: 0.02em;
+    }
+    .placard-sub {
+      margin-top: 10px;
+      font-family: var(--font-display);
+      font-size: clamp(22px, 4.4vw, 35px);
+      font-weight: 700;
+      line-height: 1.04;
+      text-align: center;
+      text-transform: uppercase;
+      color: #111111;
+    }
+    .placard-rule {
+      width: 100%;
+      height: 1px;
+      background: rgba(18, 17, 16, 0.35);
+      margin: 16px 0 12px;
+    }
+    .placard-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .placard-seal-meta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      line-height: 1.35;
+      color: #2B2824;
+      font-variant-numeric: tabular-nums;
+    }
+    .flip-tab {
+      position: absolute;
+      right: -12px;
+      top: 50%;
+      transform: translateY(-50%);
+      writing-mode: vertical-rl;
+      padding: 10px 4px;
+      background: var(--xuan);
+      color: var(--xuan-ink);
+      border: 1px solid rgba(18, 17, 16, 0.45);
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      z-index: 5;
+    }
+    .flip-tab:hover { border-color: var(--cinnabar); color: var(--cinnabar); }
+
+    /* VERSO RUBBING VIEW */
+    .verso-plate-wrap {
+      position: relative;
+      width: 100%;
+      height: 250px;
+      background: #050506;
+      border: 1px solid var(--obsidian-hairline);
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 6px;
       overflow: hidden;
+      padding: 10px;
     }
-    .sign-thumb img {
+    .verso-plate-wrap img {
       max-width: 100%;
       max-height: 100%;
       object-fit: contain;
+      filter: contrast(1.18);
     }
-    .sign-body {
-      padding: 9px 10px 11px;
-      display: flex;
-      flex-direction: column;
-      gap: 5px;
+    .verso-sift-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
     }
-    .sign-top {
+    .verso-meta {
+      margin-top: 12px;
       display: flex;
+      align-items: center;
       justify-content: space-between;
-      gap: 6px;
-      font-family: var(--font-mono);
-      font-size: 10px;
-      letter-spacing: 0.05em;
-      color: var(--fg-muted);
-    }
-    .sign-tag-ghost { color: var(--cinnabar-bright); font-weight: 700; }
-    .sign-tag-surv { color: var(--jade-bright); font-weight: 700; }
-    .sign-text {
-      font-family: var(--font-sans);
-      font-size: 12.5px;
-      line-height: 1.35;
-      color: var(--fg-primary);
-      display: -webkit-box;
-      -webkit-line-clamp: 2;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
-    }
-    .load-more-wrap { margin-top: 24px; text-align: center; }
-    .load-more-btn {
-      min-height: 44px;
-      padding: 10px 24px;
-      background: var(--bg-panel);
-      border: 1px solid var(--border-strong);
-      border-radius: var(--radius-plate);
+      gap: 8px;
       font-family: var(--font-mono);
       font-size: 11px;
-      font-weight: 600;
-      letter-spacing: 0.09em;
-      text-transform: uppercase;
-      color: var(--fg-primary);
+      font-variant-numeric: tabular-nums;
     }
-    .load-more-btn:hover { border-color: var(--ochre); }
+    .verso-id { color: var(--cinnabar-bright); font-weight: 700; }
+    .verso-quote {
+      margin-top: 6px;
+      font-family: var(--font-sans);
+      font-size: 13px;
+      color: var(--bone);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .scrubber-bar {
+      margin-top: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .scrubber-ticks {
+      flex: 1;
+      height: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 2px;
+      overflow: hidden;
+    }
+    .scrubber-ticks i {
+      width: 2px;
+      height: 8px;
+      background: rgba(232, 226, 212, 0.35);
+      display: block;
+    }
+    .scrubber-ticks i.hi { height: 14px; background: var(--cinnabar-bright); }
 
-    /* GROUPED LISTS (SCIONS & FILMS) */
-    .group-block { margin-bottom: 28px; }
-    .card-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+    /* VERTICAL STEM + BRACKETED ACTIONS */
+    .hero-stem {
+      width: 1px;
+      height: 36px;
+      background: rgba(232, 226, 212, 0.55);
+      margin: 0 auto;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    /* =====================================================================
+       ZONE 2 (100–200svh): WARM XUAN PAPER — THE FAROCKI SEAM SPLIT
+       ===================================================================== */
+    .zone-seam {
+      min-height: 100svh;
+      background: var(--xuan);
+      color: var(--xuan-ink);
+      display: flex;
+      flex-direction: column;
+    }
+    .seam-header {
+      padding: 12px 18px;
+      border-top: 1px solid rgba(18, 17, 16, 0.3);
+      border-bottom: 1px solid rgba(18, 17, 16, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
       gap: 10px;
     }
-    .item-row {
-      background: var(--bg-panel);
-      border: 1px solid var(--border-hairline);
-      border-radius: var(--radius-plate);
-      padding: 12px 14px;
-      min-height: 64px;
-      min-width: 0;
-      width: 100%;
-      max-width: 100%;
+    .seam-title-group {
       display: flex;
       align-items: center;
       gap: 12px;
-      text-align: left;
-      transition: border-color 0.12s, background 0.12s;
+      min-width: 0;
     }
-    .item-row:hover { border-color: var(--ochre); background: var(--bg-elevated); }
-    .item-badge {
-      flex-shrink: 0;
-      min-width: 44px;
-      height: 26px;
-      padding: 0 6px;
-      border-radius: var(--radius-sharp);
-      background: var(--bg-void);
-      border: 1px solid var(--border-hairline);
-      color: var(--ochre-light);
+    .seam-heading {
+      font-family: var(--font-display);
+      font-size: clamp(24px, 4.4vw, 38px);
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      line-height: 1;
+      text-transform: uppercase;
+    }
+    .seam-heading-zh {
+      font-family: var(--font-sans);
+      font-size: clamp(16px, 3vw, 24px);
+      font-weight: 700;
+    }
+    .seam-tele {
       font-family: var(--font-mono);
-      font-size: 10px;
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      font-variant-numeric: tabular-nums;
+      color: var(--xuan-muted);
+    }
+
+    .seam-split {
+      position: relative;
+      flex: 1;
+      display: grid;
+      grid-template-columns: 24% 76%;
+      min-height: 540px;
+    }
+    .seam-col-left {
+      padding: 16px 16px 28px;
+      border-right: 1.5px solid var(--cinnabar);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .seam-col-right {
+      padding: 16px 18px 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .seam-col-label {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-variant-numeric: tabular-nums;
+      color: #36322D;
+    }
+    .seam-ratio-pill {
+      position: absolute;
+      left: 24%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 4;
+      padding: 5px 10px;
+      background: var(--xuan);
+      border: 1px solid rgba(18, 17, 16, 0.55);
+      font-family: var(--font-mono);
+      font-size: 11px;
       font-weight: 700;
       letter-spacing: 0.06em;
       font-variant-numeric: tabular-nums;
-      display: inline-flex;
+      color: var(--xuan-ink);
+      white-space: nowrap;
+    }
+    .seam-left-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      align-items: center;
+      margin: auto 0;
+    }
+    .seam-right-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(146px, 1fr));
+      gap: 14px;
+      align-items: stretch;
+    }
+    .seam-sign-tile {
+      padding: 9px;
+      display: flex;
+      flex-direction: column;
       align-items: center;
       justify-content: center;
+      gap: 6px;
+      min-height: 156px;
+      text-align: center;
     }
-    .item-badge.film { border-color: rgba(178, 34, 34, 0.55); color: var(--cinnabar-bright); }
-    .item-copy { min-width: 0; flex: 1; }
-    .item-name {
-      font-family: var(--font-serif);
-      font-size: 15px;
-      font-weight: 600;
-      color: var(--fg-bright);
+    .seam-sign-tile img {
+      width: 100%;
+      height: 116px;
+      object-fit: contain;
+      background: #0B0C0E;
+      padding: 4px;
+    }
+    .seam-sign-cap {
+      font-family: var(--font-mono);
+      font-size: 9.5px;
+      color: var(--xuan-muted);
+      width: 100%;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
-    .item-sub {
-      font-size: 12px;
-      color: var(--fg-muted);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      margin-top: 2px;
+    .tombstone-hollow {
+      min-height: 156px;
+      border: 1.5px solid var(--cinnabar);
+      background: transparent;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 10px;
+      text-align: center;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.09em;
+      color: var(--cinnabar);
+    }
+    .tombstone-hollow span {
+      margin-top: 6px;
+      font-size: 9px;
+      font-weight: 500;
+      opacity: 0.78;
     }
 
-    /* TAB 4: ARCHIVE LEDGER */
-    .ledger-list { display: flex; flex-direction: column; gap: 10px; margin-bottom: 24px; }
-    .ledger-row {
-      background: var(--bg-panel);
-      border: 1px solid var(--border-hairline);
-      border-radius: var(--radius-plate);
-      padding: 13px 15px;
+    /* =====================================================================
+       ZONE 3 (200–300svh): PITCH OBSIDIAN — 6-CORRIDOR LEDGER & DRAWERS
+       ===================================================================== */
+    .zone-ledger {
+      min-height: 100svh;
+      background: var(--void);
+      color: var(--bone);
+      padding: 42px 18px 56px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .ledger-wrap {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+    .ledger-eyebrow {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--bone-muted);
+      margin-bottom: 14px;
+    }
+    .corridor-table {
+      border-top: 1px solid rgba(232, 226, 212, 0.35);
+      margin-bottom: 28px;
+    }
+    .corr-row {
+      border-bottom: 1px solid rgba(232, 226, 212, 0.2);
+    }
+    .corr-head {
+      width: 100%;
+      min-height: 52px;
+      padding: 12px 4px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      flex-wrap: wrap;
       gap: 12px;
-    }
-    .ledger-main { min-width: 220px; flex: 1; }
-    .ledger-date {
       font-family: var(--font-mono);
-      font-size: 10.5px;
-      letter-spacing: 0.08em;
-      color: var(--ochre-light);
-      font-weight: 700;
-      font-variant-numeric: tabular-nums;
-    }
-    .ledger-title {
-      font-family: var(--font-serif);
-      font-size: 16.5px;
-      font-weight: 600;
-      color: var(--fg-bright);
-      margin: 3px 0;
-    }
-    .ledger-stats {
-      font-family: var(--font-mono);
-      font-size: 11px;
-      font-variant-numeric: tabular-nums;
-      color: var(--fg-muted);
-    }
-    .ledger-actions { display: flex; gap: 8px; flex-shrink: 0; }
-    .act-btn {
-      min-height: 44px;
-      padding: 0 14px;
-      border-radius: var(--radius-plate);
-      border: 1px solid var(--border-hairline);
-      background: var(--bg-surface);
-      color: var(--fg-primary);
-      font-family: var(--font-mono);
-      font-size: 10.5px;
-      font-weight: 600;
-      letter-spacing: 0.08em;
+      font-size: 13px;
+      letter-spacing: 0.07em;
       text-transform: uppercase;
-      display: inline-flex;
+      font-variant-numeric: tabular-nums;
+      text-align: left;
+      color: var(--bone);
+    }
+    .corr-head:hover { color: var(--bone-bright); }
+    .corr-idx { color: var(--ochre-light); margin-right: 10px; }
+    .corr-eq { color: var(--bone-muted); font-size: 12px; flex-shrink: 0; }
+    .corr-drawer {
+      padding: 0 4px 14px;
+      display: flex;
+      flex-wrap: wrap;
       align-items: center;
-      justify-content: center;
-      white-space: nowrap;
+      gap: 8px;
     }
-    .act-btn:hover { border-color: var(--ochre); }
-    .act-btn.primary {
-      border-color: var(--ochre);
-      color: var(--fg-bright);
-      background: var(--bg-elevated);
-    }
-    .index-links {
+    .zone3-actions {
       display: flex;
       flex-wrap: wrap;
       gap: 10px;
+      margin-bottom: 24px;
+    }
+    .inline-drawer {
+      border-top: 1px solid var(--obsidian-hairline);
+      padding-top: 18px;
+      margin-bottom: 26px;
+    }
+    .drawer-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .drawer-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-height: 54px;
+      padding: 10px 12px;
+      border: 1px solid var(--obsidian-hairline);
+      background: var(--obsidian-panel);
+      text-align: left;
+      min-width: 0;
+    }
+    .drawer-item:hover { border-color: var(--ochre-light); }
+    .drawer-code {
+      flex-shrink: 0;
+      min-width: 42px;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--ochre-light);
+      font-variant-numeric: tabular-nums;
+    }
+    .drawer-code.film { color: var(--cinnabar-bright); }
+    .drawer-copy { min-width: 0; flex: 1; }
+    .drawer-name {
+      font-family: var(--font-serif);
+      font-size: 14px;
+      color: var(--bone-bright);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .drawer-sub {
+      font-size: 11px;
+      color: var(--bone-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .colophon {
+      margin-top: 32px;
       padding-top: 16px;
-      border-top: 1px solid var(--border-hairline);
+      border-top: 1px solid var(--obsidian-hairline);
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      letter-spacing: 0.08em;
+      color: var(--bone-muted);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
     }
 
-    /* INSPECTION & SCREENING SHEETS */
+    /* INSPECTION & SCREENING MODAL SHEET */
     .sheet-backdrop {
       position: fixed;
       inset: 0;
       z-index: 90;
-      background: rgba(4, 5, 7, 0.84);
+      background: rgba(4, 4, 5, 0.88);
       display: flex;
       align-items: flex-end;
       justify-content: center;
     }
     .sheet {
       width: 100%;
-      max-width: 640px;
+      max-width: 680px;
       max-height: 90vh;
       overflow-y: auto;
       background: var(--obsidian-panel);
       color: var(--bone);
       border-top: 2px solid var(--cinnabar);
-      border-radius: var(--radius-plate) var(--radius-plate) 0 0;
       padding: 16px 16px 24px;
       display: flex;
       flex-direction: column;
@@ -495,185 +595,215 @@
     }
     .sheet-title {
       font-family: var(--font-mono);
-      font-size: 12.5px;
-      letter-spacing: 0.06em;
+      font-size: 12px;
       font-weight: 700;
-      line-height: 1.3;
-    }
-    .sheet-close {
-      min-width: 44px;
-      min-height: 44px;
-      padding: 0 12px;
-      border-radius: var(--radius-plate);
-      background: var(--obsidian-elevated);
-      border: 1px solid var(--obsidian-hairline);
-      font-family: var(--font-mono);
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.06em;
+      letter-spacing: 0.08em;
       text-transform: uppercase;
-      color: var(--bone);
-      flex-shrink: 0;
     }
     .sheet-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
-    .sheet-tab {
-      min-height: 38px;
-      border-radius: var(--radius-plate);
-      background: var(--obsidian);
-      border: 1px solid var(--obsidian-hairline);
-      font-family: var(--font-mono);
-      font-size: 10.5px;
-      font-weight: 600;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: var(--bone-muted);
-    }
-    .sheet-tab.active {
-      border-color: var(--ochre-light);
-      color: var(--bone-bright);
-      background: var(--obsidian-elevated);
-    }
     .sheet-media {
       width: 100%;
-      min-height: 200px;
-      max-height: 340px;
-      background: #000000;
+      min-height: 210px;
+      max-height: 360px;
+      background: #000;
       border: 1px solid var(--obsidian-hairline);
-      border-radius: var(--radius-sharp);
       display: flex;
       align-items: center;
       justify-content: center;
-      overflow: hidden;
-      padding: 6px;
+      padding: 8px;
     }
     .sheet-media img, .sheet-media video {
       max-width: 100%;
-      max-height: 326px;
+      max-height: 344px;
       width: 100%;
       object-fit: contain;
     }
     .sheet-quote {
       padding: 10px 12px;
-      background: var(--obsidian);
+      background: var(--void);
       border-left: 2px solid var(--cinnabar);
       font-family: var(--font-sans);
       font-size: 15px;
-      line-height: 1.45;
       color: var(--bone-bright);
     }
     .sheet-meta {
       font-family: var(--font-mono);
       font-size: 11px;
-      font-variant-numeric: tabular-nums;
       color: var(--bone-muted);
-      line-height: 1.5;
+      font-variant-numeric: tabular-nums;
     }
-    .sheet-cta {
-      min-height: 44px;
-      padding: 10px 16px;
-      border-radius: var(--radius-plate);
-      background: var(--obsidian-elevated);
-      border: 1px solid var(--ochre-light);
-      color: var(--bone-bright);
-      font-family: var(--font-mono);
-      font-size: 11.5px;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
+    .film-picker-strip {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 4px;
     }
-    .sheet-cta:hover { border-color: var(--cinnabar-bright); }
 
     @media (min-width: 720px) {
       .sheet-backdrop { align-items: center; padding: 24px; }
-      .sheet { border-radius: var(--radius-plate); border: 1px solid var(--obsidian-hairline); border-top: 2px solid var(--cinnabar); }
+      .sheet { border: 1px solid var(--obsidian-hairline); border-top: 2px solid var(--cinnabar); }
     }
     @media (max-width: 900px) {
-      .signs-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
-      .card-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .drawer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
-    @media (max-width: 600px) {
-      .topbar { padding: 0 10px; gap: 6px; }
-      .brand-title { font-size: 13.5px; }
-      .yinzhang-seal { width: 22px; height: 22px; font-size: 10px; }
-      .polarity-btn { padding: 0 6px; font-size: 9.5px; }
-      .scope-btn { padding: 4px 6px; font-size: 9.5px; }
-      .tab-btn { font-size: 10px; letter-spacing: 0.04em; }
-      .card-grid { grid-template-columns: minmax(0, 1fr); gap: 8px; }
-      .ledger-actions { width: 100%; display: grid; grid-template-columns: 1fr 1fr; }
+    @media (max-width: 680px) {
+      .tele-bar { padding: 0 8px; font-size: 9.5px; }
+      .tele-count-full { display: none; }
+      .placard-surface { padding: 20px 18px 18px; min-height: 340px; }
+      .flip-tab { right: -6px; font-size: 9px; padding: 8px 3px; }
+      .seam-split { grid-template-columns: 32% 68%; }
+      .seam-ratio-pill { left: 32%; font-size: 9.5px; padding: 3px 6px; }
+      .seam-col-left { padding: 12px 8px 20px; }
+      .seam-col-right { padding: 12px 10px 20px; }
+      .seam-right-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+      .seam-sign-tile, .tombstone-hollow { min-height: 118px; padding: 6px; }
+      .seam-sign-tile img { height: 84px; }
+      .drawer-grid { grid-template-columns: minmax(0, 1fr); }
+      .corr-head { font-size: 11.5px; }
     }
   </style>
 </head>
 <body>
-  <header class="topbar">
-    <div class="brand-lockup">
-      <span class="yinzhang-seal" aria-hidden="true">山海</span>
-      <span class="brand-title">What Held Up</span>
-    </div>
-    <div class="topbar-controls">
-      <button id="btn-polarity" class="polarity-btn" type="button" title="Toggle Lithic Ink / Xuan Paper Surface">Ink</button>
-      <div class="scope-ctrl" role="group" aria-label="Archive Scope">
-        <button id="scope-all" class="scope-btn active" data-scope="all" type="button" aria-pressed="true">All 6 · 906</button>
-        <button id="scope-ah" class="scope-btn" data-scope="asian_hate" type="button" aria-pressed="false">Asian Hate · 320</button>
+  <!-- STICKY 36px TOP TELEMETRY BAR -->
+  <header class="tele-bar">
+    <div class="tele-left">WHAT HELD UP // SCION</div>
+    <div class="tele-right">
+      <span id="tele-counts" class="tele-count-full">458 + 448 == 906 · 0 FACES</span>
+      <div class="tele-scope" role="group" aria-label="Archive Scope">
+        <button id="scope-all" class="tele-scope-btn active" data-scope="all" type="button" aria-pressed="true">[ ALL 6 ]</button>
+        <button id="scope-ah" class="tele-scope-btn" data-scope="asian_hate" type="button" aria-pressed="false">[ ASIAN HATE ]</button>
       </div>
     </div>
   </header>
 
-  <section class="thesis-header">
-    <div class="wrap">
-      <h1 class="thesis-bilingual">What Held Up <span class="thesis-zh">· 什么被举起，什么留了下来</span></h1>
-      <div class="thesis-telemetry" id="thesis-line">
-        <span class="cons-pass-dot" aria-hidden="true"></span>
-        <span>458 + 448 = 906 CONSERVED // 64.6% ERASED FROM BROADCAST</span>
-      </div>
-      <div class="scope-trace hidden" id="scope-trace">
-        <span id="trace-text">SHOWING 201/320 ASIAN HATE SIGNS</span>
-        <button id="btn-trace-reset" class="trace-reset" type="button">Reset to All</button>
-      </div>
-    </div>
-  </section>
+  <main>
+    <!-- ZONE 1 (0–100svh): PITCH OBSIDIAN VOID + SUSPENDED PLACARD -->
+    <section id="zone-hero" class="zone-hero" aria-label="Suspended Archival Placard">
+      <div class="hero-stage">
+        <div class="placard-mount crop-frame">
+          <button id="btn-flip-tab" class="flip-tab" type="button" title="Flip Recto / Verso">[ FLIP ]</button>
 
-  <nav class="tabs-bar" aria-label="Archive Surfaces">
-    <div class="tabs-list" role="tablist">
-      <button class="tab-btn" id="tab-signs" role="tab" data-tab="signs" aria-selected="true" aria-controls="panel-signs" type="button">Signs</button>
-      <button class="tab-btn" id="tab-scions" role="tab" data-tab="scions" aria-selected="false" aria-controls="panel-scions" type="button">SCIONs (16)</button>
-      <button class="tab-btn" id="tab-films" role="tab" data-tab="films" aria-selected="false" aria-controls="panel-films" type="button">Films (18)</button>
-      <button class="tab-btn" id="tab-archive" role="tab" data-tab="archive" aria-selected="false" aria-controls="panel-archive" type="button">Archive (6)</button>
-    </div>
-  </nav>
+          <!-- RECTO FACE -->
+          <div id="placard-recto" class="placard-surface">
+            <div>
+              <h1 class="placard-title">WHAT HELD UP</h1>
+              <div class="placard-zh">什么被举起，什么留了下来</div>
+              <p class="placard-sub" id="recto-thesis">10,000 SIGNS ARE RAISED ON A BRIDGE.<br/>THE FEED REMEMBERS THREE.</p>
+            </div>
+            <div>
+              <div class="placard-rule"></div>
+              <div class="placard-foot">
+                <div class="placard-seal-meta">
+                  <span class="yinzhang-hollow" aria-hidden="true">山海</span>
+                  <div>
+                    <div id="recto-erased">89.4% ERASED</div>
+                    <div id="recto-ratio">49,024 : 1</div>
+                  </div>
+                </div>
+                <button id="btn-flip-recto" class="bracket-btn on-xuan" type="button">[ FLIP VERSO ]</button>
+              </div>
+            </div>
+          </div>
 
-  <main class="wrap">
-    <!-- TAB 1: SIGNS -->
-    <section id="panel-signs" class="surface" role="tabpanel" aria-labelledby="tab-signs">
-      <div class="signs-toolbar">
-        <input id="sign-search" class="search-box" type="search" placeholder="SEARCH EN/ZH TEXT, CORRIDOR, ID (/)" aria-label="Search protest signs" />
-        <div class="seg-filter" role="group" aria-label="Broadcast filter">
-          <button class="seg-btn active" data-bcast="all" type="button">All</button>
-          <button class="seg-btn" data-bcast="ghost" type="button">Ghost</button>
-          <button class="seg-btn" data-bcast="broadcast" type="button">Broadcast</button>
+          <!-- VERSO FACE (DARK TUOPIAN RUBBING + SIFT CONSTELLATION) -->
+          <div id="placard-verso" class="placard-surface is-verso hidden">
+            <div class="verso-plate-wrap crop-frame" id="verso-plate-wrap">
+              <img id="verso-img" src="" alt="Salvaged SignCard Rubbing" />
+              <svg class="verso-sift-svg" viewBox="0 0 400 240" preserveAspectRatio="none" aria-hidden="true">
+                <polyline points="68,186 154,62 326,48 212,172 68,186" fill="none" stroke="#DC382C" stroke-width="1.2" opacity="0.82" />
+                <line x1="154" y1="62" x2="212" y2="172" stroke="#DC382C" stroke-width="0.9" stroke-dasharray="4,3" opacity="0.7" />
+                <circle cx="68" cy="186" r="3" fill="#DC382C" />
+                <circle cx="154" cy="62" r="3" fill="#DC382C" />
+                <circle cx="326" cy="48" r="3" fill="#DC382C" />
+                <circle cx="212" cy="172" r="3" fill="#DC382C" />
+              </svg>
+            </div>
+            <div class="verso-meta">
+              <span><span id="verso-id" class="verso-id">SC_0082</span> · <span id="verso-views">0 VIEWS</span></span>
+              <span id="verso-index">1 / 458</span>
+            </div>
+            <div class="verso-quote" id="verso-quote">—</div>
+            <div class="scrubber-bar">
+              <button id="btn-prev-verso" class="bracket-btn" type="button" style="min-height:32px;padding:0 10px;">[ &lt; ]</button>
+              <div class="scrubber-ticks" id="scrubber-ticks" aria-hidden="true"></div>
+              <button id="btn-next-verso" class="bracket-btn" type="button" style="min-height:32px;padding:0 10px;">[ &gt; ]</button>
+              <button id="btn-flip-back" class="bracket-btn cinnabar" type="button" style="min-height:32px;padding:0 10px;">[ RECTO ]</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-stem" aria-hidden="true"></div>
+        <div class="hero-actions">
+          <button id="btn-play-essay" class="bracket-btn" type="button">[ PLAY ESSAY FILM ]</button>
+          <a id="link-observatory" class="bracket-btn" href="scion_observatory/index.html?scope=all">[ OBSERVATORY ]</a>
         </div>
       </div>
-      <div class="signs-meta" id="signs-meta"></div>
-      <div class="signs-grid" id="signs-grid"></div>
-      <div class="load-more-wrap" id="load-more-wrap">
-        <button id="btn-load-more" class="load-more-btn" type="button">Load More Plates</button>
+
+      <!-- BOTTOM EDGE LIVE 906-SLOT CONSERVATION BARCODE -->
+      <div id="stele-barcode" class="stele-barcode" title="906-Slot Conservation Strip — Click to scroll to Farocki Seam" role="button" tabindex="0" aria-label="Scroll to Farocki Seam"></div>
+    </section>
+
+    <!-- ZONE 2 (100–200svh): WARM XUAN PAPER — THE FAROCKI SEAM SPLIT -->
+    <section id="zone-seam" class="zone-seam" aria-label="Farocki Broadcast Seam Split">
+      <div class="seam-header">
+        <div class="seam-title-group">
+          <span class="yinzhang-hollow" aria-hidden="true">山海</span>
+          <h2 class="seam-heading">WHAT HELD UP // <span class="seam-heading-zh">什么被举起，什么留了下来</span></h2>
+        </div>
+        <div class="seam-tele" id="seam-tele">458 + 448 == 906 · 0 FACES</div>
+      </div>
+
+      <div class="seam-split">
+        <div class="seam-ratio-pill" id="seam-ratio-pill">&lt; 49,024:1 &gt;</div>
+
+        <div class="seam-col-left">
+          <div class="seam-col-label" id="seam-bcast-label">BROADCAST 35.4%</div>
+          <div class="seam-left-stack" id="seam-bcast-list"></div>
+        </div>
+
+        <div class="seam-col-right">
+          <div class="seam-col-label" id="seam-ghost-label">GHOST SIGNS &amp; TOMBSTONES 64.6%</div>
+          <div class="seam-right-grid" id="seam-ghost-grid"></div>
+        </div>
       </div>
     </section>
 
-    <!-- TAB 2: SCIONS (16) -->
-    <section id="panel-scions" class="surface hidden" role="tabpanel" aria-labelledby="tab-scions"></section>
+    <!-- ZONE 3 (200–300svh): PITCH OBSIDIAN — 6-CORRIDOR LEDGER & ALL 26 SCIONS -->
+    <section id="zone-ledger" class="zone-ledger" aria-label="Corridor Ledger, 16 SCION Lenses, and 18 Films">
+      <div class="ledger-wrap">
+        <div class="ledger-eyebrow" id="ledger-eyebrow">ARCHIVE LEDGER // 06 NYC PROTEST CORRIDORS (2020–2026)</div>
+        <div class="corridor-table" id="corridor-table"></div>
 
-    <!-- TAB 3: FILMS (18) -->
-    <section id="panel-films" class="surface hidden" role="tabpanel" aria-labelledby="tab-films"></section>
+        <div class="zone3-actions">
+          <button id="btn-toggle-scions" class="bracket-btn active" type="button">[ 16 SCION LENSES ]</button>
+          <button id="btn-toggle-films" class="bracket-btn" type="button">[ 18 FILMS · OP-01..10 ]</button>
+          <a id="link-stele-906" class="bracket-btn" href="scion_observatory/index.html?scope=all&lens=stele">[ 906 STELE ]</a>
+          <a class="bracket-btn" href="MASTER_SIGN_INDEX_ALL_RUNS.md">[ MASTER INDEX ]</a>
+          <a class="bracket-btn" href="corpus/master_sign_index_all_runs.csv">[ CSV / JSON ]</a>
+        </div>
 
-    <!-- TAB 4: ARCHIVE (6) -->
-    <section id="panel-archive" class="surface hidden" role="tabpanel" aria-labelledby="tab-archive"></section>
+        <!-- INLINE DRAWER: ALL 16 INTERACTIVE SCIONS -->
+        <div id="drawer-scions" class="inline-drawer">
+          <div class="ledger-eyebrow">MOUNTAINS AND SEA // 16 INTERACTIVE SCIONS (15 OBSERVATORY + SHAN SHUI SCROLL)</div>
+          <div class="drawer-grid" id="scions-drawer-grid"></div>
+        </div>
+
+        <!-- INLINE DRAWER: ALL 18 FILMS (OP-01..10 + TWIN + 6 ESSAYS) -->
+        <div id="drawer-films" class="inline-drawer hidden">
+          <div class="ledger-eyebrow" id="films-drawer-head">SCION CINEMA // OP-01..10 + REVERSE-TWIN &amp; ESSAY CUTS</div>
+          <div class="drawer-grid" id="films-drawer-grid"></div>
+        </div>
+      </div>
+
+      <footer class="ledger-wrap colophon">
+        <span>WHAT HELD UP × MOUNTAINS AND SEA // AZOULAY CIVIL CONTRACT (0 LIVE BYSTANDER FACES)</span>
+        <span id="colophon-cons">458 + 448 == 906 CONSERVED</span>
+      </footer>
+    </section>
   </main>
 
-  <!-- INSPECTION / SCREENING SHEET -->
-  <div id="sheet-backdrop" class="sheet-backdrop hidden" role="dialog" aria-modal="true" aria-label="Detail Sheet">
+  <!-- RECTO/VERSO INSPECTION & FILM SCREENING SHEET -->
+  <div id="sheet-backdrop" class="sheet-backdrop hidden" role="dialog" aria-modal="true" aria-label="Archival Sheet">
     <div id="sheet" class="sheet"></div>
   </div>
 
@@ -698,78 +828,74 @@
         dec_2026_jacky_cai: "mountains_and_sea_build/index.html",
       };
 
-      const SCION_GROUPS = [
-        {
-          title: "COUNTER-FORENSIC // 04 LENSES",
-          items: [
-            { code: "01", id: "stele", name: "Stele Matrix", sub: "1:1 rubbing plane & 5 tombstone seal classes" },
-            { code: "02", id: "luopan", name: "Luopan Hexagram", sub: "64-hexagram radial dial & 24 solar verniers" },
-            { code: "03", id: "mnemosyne", name: "Mnemosyne Homography", sub: "Cross-camera SIFT+RANSAC physical pair rays" },
-            { code: "04", id: "bisheng", name: "Bisheng Galley", sub: "Locked movable-type chase & occluded voids" },
-          ],
-        },
-        {
-          title: "SPATIAL & COMPARATIVE // 06 LENSES",
-          items: [
-            { code: "05", id: "strata", name: "Strata Fault", sub: "Multi-epoch Brooklyn Bridge geological trench" },
-            { code: "06", id: "alluvial", name: "Alluvial Flux", sub: "Slogan citation rivers into broadcast vs. ghost sinks" },
-            { code: "07", id: "multiplane", name: "Multiplane Platter", sub: "7-band 1/Z depth platters with parallax scrub" },
-            { code: "08", id: "zone", name: "Zone Densitometry", sub: "Zone 0–X CIE L* luminance & Five-Ink bands" },
-            { code: "09", id: "hilbert", name: "Hilbert Taihu", sub: "Space-filling timeline folded into scholar-rock" },
-            { code: "10", href: "mountains_and_sea_build/what_held_up_shan_shui_scroll.html", name: "Shan Shui Handscroll", sub: "Infinite horizontal Northern Song counter-archive scroll" },
-          ],
-        },
-        {
-          title: "NETWORK & TOPOLOGY // 06 LENSES",
-          items: [
-            { code: "11", id: "polar_chord", name: "Polar Chord", sub: "Corridor × theme quadratic Bezier astrolabe" },
-            { code: "12", id: "adjacency_mirror", name: "Adjacency Mirror", sub: "Bilateral co-occurrence & erasure water-reflection" },
-            { code: "13", id: "jingluo_meridian", name: "Jingluo Meridian", sub: "Victim-name acupoint circulation & Stasis Voids" },
-            { code: "14", id: "ortho_contour", name: "Ortho Contour", sub: "Bridge spine × Zone L* elevation isolines" },
-            { code: "15", id: "shanmian_fan", name: "Shanmian Fan", sub: "140° annular folding fan & torn-rib lacunae" },
-            { code: "16", id: "weiqi_liberty", name: "Weiqi Liberty", sub: "19×19 Go lattice & zero-liberty encirclement" },
-          ],
-        },
+      const ALL_16_SCIONS = [
+        { code: "01", id: "stele", name: "Stele Matrix", sub: "1:1 rubbing & 5 tombstone seals" },
+        { code: "02", id: "luopan", name: "Luopan Hexagram", sub: "64-hexagram radial compass" },
+        { code: "03", id: "mnemosyne", name: "Mnemosyne Homography", sub: "Cross-camera SIFT pair rays" },
+        { code: "04", id: "bisheng", name: "Bisheng Galley", sub: "Movable-type chase & voids" },
+        { code: "05", id: "strata", name: "Strata Fault", sub: "Multi-epoch bridge trench" },
+        { code: "06", id: "alluvial", name: "Alluvial Flux", sub: "Slogan citation rivers" },
+        { code: "07", id: "multiplane", name: "Multiplane Platter", sub: "7-band 1/Z parallax depth" },
+        { code: "08", id: "zone", name: "Zone Densitometry", sub: "Zone 0–X Five-Ink columns" },
+        { code: "09", id: "hilbert", name: "Hilbert Taihu", sub: "Space-filling scholar-rock" },
+        { code: "10", href: "mountains_and_sea_build/what_held_up_shan_shui_scroll.html", name: "Shan Shui Handscroll", sub: "Infinite horizontal counter-archive scroll" },
+        { code: "11", id: "polar_chord", name: "Polar Chord", sub: "Corridor × theme Bezier ring" },
+        { code: "12", id: "adjacency_mirror", name: "Adjacency Mirror", sub: "Bilateral erasure matrix" },
+        { code: "13", id: "jingluo_meridian", name: "Jingluo Meridian", sub: "Victim-name acupoint flow" },
+        { code: "14", id: "ortho_contour", name: "Ortho Contour", sub: "Spine × Zone L* isolines" },
+        { code: "15", id: "shanmian_fan", name: "Shanmian Fan", sub: "140° folding fan & fissures" },
+        { code: "16", id: "weiqi_liberty", name: "Weiqi Liberty", sub: "19×19 Go encirclement board" },
       ];
 
       const OP_BADGE = {
         op01_manifold: "OP-01", op02_longmai: "OP-02", op03_watershed: "OP-03", op04_helical: "OP-04",
         op05_liubai: "OP-05", op06_sanyuan: "OP-06", op07_gaoyuan: "OP-07", op08_pingyuan: "OP-08",
-        op09_morton: "OP-09", shenyuan_film: "OP-10",
+        op09_morton: "OP-09", shenyuan_film: "OP-10", asian_hate_twin: "TWIN", tier2_showcase: "T2",
       };
+
+      const TOMB_LABELS = ["CHYRON SEALED", "OCCLUDED", "FLAG ONLY", "BIOMETRIC PURGED"];
 
       const q = new URLSearchParams(window.location.search);
       const S = {
-        surface: "obsidian",
         scope: (q.get("scope") || "").toLowerCase() === "asian_hate" ? "asian_hate" : "all",
-        tab: ["signs", "scions", "films", "archive"].includes(q.get("tab")) ? q.get("tab") : "signs",
-        bcast: "all",
-        search: "",
-        limit: 24,
-        showAllFilms: false,
+        isVerso: false,
+        versoIdx: 0,
+        expandedRun: null,
+        activeDrawer: "scions", // "scions" | "films"
       };
 
       const el = {
-        btnPolarity: document.getElementById("btn-polarity"),
+        teleCounts: document.getElementById("tele-counts"),
         scopeAll: document.getElementById("scope-all"),
         scopeAh: document.getElementById("scope-ah"),
-        thesisLine: document.getElementById("thesis-line"),
-        scopeTrace: document.getElementById("scope-trace"),
-        traceText: document.getElementById("trace-text"),
-        btnTraceReset: document.getElementById("btn-trace-reset"),
-        tabs: Array.from(document.querySelectorAll(".tab-btn")),
-        panels: {
-          signs: document.getElementById("panel-signs"),
-          scions: document.getElementById("panel-scions"),
-          films: document.getElementById("panel-films"),
-          archive: document.getElementById("panel-archive"),
-        },
-        signSearch: document.getElementById("sign-search"),
-        bcastBtns: Array.from(document.querySelectorAll(".seg-btn")),
-        signsMeta: document.getElementById("signs-meta"),
-        signsGrid: document.getElementById("signs-grid"),
-        loadMoreWrap: document.getElementById("load-more-wrap"),
-        btnLoadMore: document.getElementById("btn-load-more"),
+        placardRecto: document.getElementById("placard-recto"),
+        placardVerso: document.getElementById("placard-verso"),
+        rectoErased: document.getElementById("recto-erased"),
+        rectoRatio: document.getElementById("recto-ratio"),
+        versoImg: document.getElementById("verso-img"),
+        versoId: document.getElementById("verso-id"),
+        versoViews: document.getElementById("verso-views"),
+        versoIndex: document.getElementById("verso-index"),
+        versoQuote: document.getElementById("verso-quote"),
+        scrubberTicks: document.getElementById("scrubber-ticks"),
+        linkObservatory: document.getElementById("link-observatory"),
+        linkStele: document.getElementById("link-stele-906"),
+        steleBarcode: document.getElementById("stele-barcode"),
+        seamTele: document.getElementById("seam-tele"),
+        seamRatioPill: document.getElementById("seam-ratio-pill"),
+        seamBcastLabel: document.getElementById("seam-bcast-label"),
+        seamGhostLabel: document.getElementById("seam-ghost-label"),
+        seamBcastList: document.getElementById("seam-bcast-list"),
+        seamGhostGrid: document.getElementById("seam-ghost-grid"),
+        ledgerEyebrow: document.getElementById("ledger-eyebrow"),
+        corridorTable: document.getElementById("corridor-table"),
+        btnToggleScions: document.getElementById("btn-toggle-scions"),
+        btnToggleFilms: document.getElementById("btn-toggle-films"),
+        drawerScions: document.getElementById("drawer-scions"),
+        drawerFilms: document.getElementById("drawer-films"),
+        scionsGrid: document.getElementById("scions-drawer-grid"),
+        filmsGrid: document.getElementById("films-drawer-grid"),
+        colophonCons: document.getElementById("colophon-cons"),
         backdrop: document.getElementById("sheet-backdrop"),
         sheet: document.getElementById("sheet"),
       };
@@ -778,16 +904,15 @@
         const isAh = S.scope === "asian_hate";
         const runs = isAh ? DATA.runs.filter((r) => ASIAN_HATE_IDS.has(r.run_id)) : DATA.runs;
         const cards = isAh ? DATA.cards.filter((c) => ASIAN_HATE_IDS.has(c.run_id)) : DATA.cards;
+        const tombs = isAh ? DATA.tombstones.filter((t) => ASIAN_HATE_IDS.has(t.run_id)) : DATA.tombstones;
         const cons = isAh && DATA.asian_hate_conservation ? DATA.asian_hate_conservation : DATA.global_conservation;
-        const films = isAh && !S.showAllFilms
-          ? DATA.films.filter((f) => f.scope === "asian_hate" || ASIAN_HATE_IDS.has(f.run_id))
-          : DATA.films;
-        return { isAh, runs, cards, cons, films };
+        const films = isAh ? DATA.films.filter((f) => f.scope === "asian_hate" || ASIAN_HATE_IDS.has(f.run_id)) : DATA.films;
+        return { isAh, runs, cards, tombs, cons, films };
       }
 
       function closeSheet() {
-        const vid = el.sheet.querySelector("video");
-        if (vid) { vid.pause(); vid.removeAttribute("src"); vid.load(); }
+        const v = el.sheet.querySelector("video");
+        if (v) { v.pause(); v.removeAttribute("src"); v.load(); }
         el.backdrop.classList.add("hidden");
         el.sheet.innerHTML = "";
       }
@@ -798,235 +923,256 @@
         el.sheet.innerHTML = `
           <div class="sheet-head">
             <div class="sheet-title">${esc(card.card_id)} // ${esc(run ? run.short_label : card.run_id)}</div>
-            <button class="sheet-close" id="btn-sheet-close" type="button" aria-label="Close">Close ×</button>
+            <button class="bracket-btn" id="btn-sheet-close" type="button">[ CLOSE × ]</button>
           </div>
           <div class="sheet-tabs">
-            <button class="sheet-tab ${mode === "card" ? "active" : ""}" data-m="card" type="button">Card</button>
-            <button class="sheet-tab ${mode === "rubbing" ? "active" : ""}" data-m="rubbing" type="button">Rubbing</button>
-            <button class="sheet-tab ${mode === "locator" ? "active" : ""}" data-m="locator" type="button">Frosted Locator</button>
+            <button class="bracket-btn ${mode === "card" ? "active" : ""}" data-m="card" type="button">[ CARD ]</button>
+            <button class="bracket-btn ${mode === "rubbing" ? "active" : ""}" data-m="rubbing" type="button">[ RUBBING ]</button>
+            <button class="bracket-btn ${mode === "locator" ? "active" : ""}" data-m="locator" type="button">[ LOCATOR ]</button>
           </div>
-          <div class="sheet-media">${src ? `<img src="${esc(src)}" alt="${esc(card.card_id)}" />` : `<span>Plate unavailable</span>`}</div>
+          <div class="sheet-media crop-frame">${src ? `<img src="${esc(src)}" alt="${esc(card.card_id)}" />` : `<span>Plate unavailable</span>`}</div>
           <div class="sheet-quote">${esc(card.paleography.verbatim_text || card.paleography.english_translation || "[No transcription]")}</div>
-          <div class="sheet-meta">
-            ${esc(run ? run.exact_date : "")} · ${card.is_ghost_sign ? "GHOST (ERASED IN BROADCAST)" : "BROADCAST SURVIVOR"} ·
-            ${esc(card.paleography.substrate_material)} · ZONE ${card.sensitometry.zone_0_10}
-          </div>
-          <a class="sheet-cta" href="scion_observatory/index.html?scope=${encodeURIComponent(S.scope)}&run=${encodeURIComponent(card.run_id)}&select=${encodeURIComponent(card.uid)}">Open in Observatory →</a>
+          <div class="sheet-meta">${esc(run ? run.exact_date : "")} · ${card.is_ghost_sign ? "GHOST (ERASED IN FEED)" : "BROADCAST SURVIVOR"} · ${esc(card.paleography.substrate_material)} · ZONE ${card.sensitometry.zone_0_10}</div>
+          <a class="bracket-btn cinnabar" href="scion_observatory/index.html?scope=${encodeURIComponent(S.scope)}&run=${encodeURIComponent(card.run_id)}&select=${encodeURIComponent(card.uid)}">[ INSPECT IN OBSERVATORY → ]</a>
         `;
         el.backdrop.classList.remove("hidden");
         document.getElementById("btn-sheet-close").addEventListener("click", closeSheet);
-        el.sheet.querySelectorAll(".sheet-tab").forEach((b) => b.addEventListener("click", () => openCardSheet(card, b.dataset.m)));
+        el.sheet.querySelectorAll("[data-m]").forEach((b) => b.addEventListener("click", () => openCardSheet(card, b.dataset.m)));
       }
 
       function openFilmSheet(film) {
-        const badge = OP_BADGE[film.id] || (film.scope === "asian_hate" ? "ASIAN HATE" : "ARCHIVE");
+        const sc = getScoped();
+        const active = film || sc.films[0] || DATA.films[0];
+        if (!active) return;
+        const badge = OP_BADGE[active.id] || "CUT";
         el.sheet.innerHTML = `
           <div class="sheet-head">
-            <div class="sheet-title">${esc(badge)} // ${esc(film.title.replace(/^SCION OP-\d+\s*·\s*/, ""))}</div>
-            <button class="sheet-close" id="btn-sheet-close" type="button" aria-label="Stop and Close">Stop &amp; Close ×</button>
+            <div class="sheet-title">${esc(badge)} // ${esc(active.title.replace(/^SCION OP-\d+\s*·\s*/, ""))}</div>
+            <button class="bracket-btn cinnabar" id="btn-sheet-close" type="button">[ STOP &amp; CLOSE × ]</button>
           </div>
-          <div class="sheet-media">
-            <video src="${esc(fromRoot(film.src))}" controls autoplay playsinline></video>
+          <div class="sheet-media crop-frame">
+            <video src="${esc(fromRoot(active.src))}" controls autoplay playsinline></video>
           </div>
-          <div class="sheet-meta">${esc(badge)} · ${film.duration_sec ? Math.round(film.duration_sec) + "s" : "MP4"} · ${film.size_mb ?? "—"} MB · ${esc(film.description)}</div>
+          <div class="sheet-meta">${active.duration_sec ? Math.round(active.duration_sec) + "s" : "MP4"} · ${active.size_mb ?? "—"} MB · ${esc(active.description)}</div>
+          <div class="film-picker-strip">
+            ${DATA.films.map((f) => `<button class="bracket-btn ${f.id === active.id ? "active" : ""}" data-pick-film="${esc(f.id)}" type="button" style="min-height:30px;padding:0 8px;font-size:10px;">${esc(OP_BADGE[f.id] || f.run_id.slice(0, 8))}</button>`).join("")}
+          </div>
         `;
         el.backdrop.classList.remove("hidden");
         document.getElementById("btn-sheet-close").addEventListener("click", closeSheet);
+        el.sheet.querySelectorAll("[data-pick-film]").forEach((b) => {
+          const picked = DATA.films.find((f) => f.id === b.dataset.pickFilm);
+          if (picked) b.addEventListener("click", () => openFilmSheet(picked));
+        });
       }
 
-      function renderHeaderAndTabs(sc) {
-        document.documentElement.setAttribute("data-surface", S.surface);
-        el.btnPolarity.textContent = S.surface === "obsidian" ? "Ink" : "Xuan";
+      function renderVerso(sc) {
+        const pool = sc.cards;
+        if (!pool.length) return;
+        if (S.versoIdx >= pool.length || S.versoIdx < 0) S.versoIdx = 0;
+        const card = pool[S.versoIdx];
+        el.versoImg.src = fromRoot(card.rubbing_path || card.card_path);
+        el.versoId.textContent = card.card_id;
+        el.versoViews.textContent = card.is_ghost_sign ? "0 FEED VIEWS" : `${card.source_views.toLocaleString()} VIEWS`;
+        el.versoIndex.textContent = `${S.versoIdx + 1} / ${pool.length}`;
+        el.versoQuote.textContent = card.paleography.verbatim_text || card.paleography.english_translation || card.card_id;
 
+        const tickCount = 32;
+        const hiTick = Math.floor((S.versoIdx / Math.max(1, pool.length - 1)) * (tickCount - 1));
+        el.scrubberTicks.innerHTML = Array.from({ length: tickCount }, (_, i) => `<i class="${i === hiTick ? "hi" : ""}"></i>`).join("");
+      }
+
+      function renderBarcode(sc) {
+        const total = sc.cons.canonical_ingest_total;
+        const survRatio = sc.cons.surviving_verified_signs / Math.max(1, total);
+        const slots = 96;
+        let html = "";
+        for (let i = 0; i < slots; i++) {
+          const isSurv = ((i * 37) % 100) / 100 < survRatio;
+          html += `<span class="bc-sq ${isSurv ? "surv" : "tomb"}"></span>`;
+        }
+        el.steleBarcode.innerHTML = html;
+      }
+
+      function renderSeam(sc) {
+        const c = sc.cons;
+        const ghostPct = c.overall_ghost_ratio_pct;
+        const bcastPct = (100 - ghostPct).toFixed(1);
+        el.seamTele.textContent = `${c.surviving_verified_signs} + ${c.tombstone_lacunae_total} == ${c.canonical_ingest_total} · 0 FACES`;
+        el.seamBcastLabel.textContent = `BROADCAST ${bcastPct}%`;
+        el.seamGhostLabel.textContent = `GHOST SIGNS & TOMBSTONES ${ghostPct}%`;
+        el.seamRatioPill.textContent = sc.isAh ? "< 49,024:1 >" : "< 49,024:1 >";
+
+        // Left: Broadcast survivors
+        const bcastPool = sc.cards.filter((x) => !x.is_ghost_sign && x.card_path).slice(0, 3);
+        el.seamBcastList.innerHTML = "";
+        bcastPool.forEach((card) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "seam-sign-tile crop-frame on-xuan";
+          btn.innerHTML = `<img src="${esc(fromRoot(card.card_path))}" alt="${esc(card.card_id)}" loading="lazy" /><span class="seam-sign-cap">${esc(card.card_id)}</span>`;
+          btn.addEventListener("click", () => openCardSheet(card, "card"));
+          el.seamBcastList.appendChild(btn);
+        });
+
+        // Right: Ghost signs alternating with hollow cinnabar tombstone frames
+        const ghostPool = sc.cards.filter((x) => x.is_ghost_sign && x.card_path).slice(0, 6);
+        el.seamGhostGrid.innerHTML = "";
+        ghostPool.forEach((card, idx) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "seam-sign-tile crop-frame on-xuan";
+          btn.innerHTML = `<img src="${esc(fromRoot(card.card_path))}" alt="${esc(card.card_id)}" loading="lazy" /><span class="seam-sign-cap">${esc(card.paleography.verbatim_text || card.card_id)}</span>`;
+          btn.addEventListener("click", () => openCardSheet(card, "card"));
+          el.seamGhostGrid.appendChild(btn);
+
+          const tomb = document.createElement("div");
+          tomb.className = "tombstone-hollow";
+          tomb.innerHTML = `${TOMB_LABELS[idx % TOMB_LABELS.length]}<span>SLOT #${sc.tombs[idx]?.slot_index ?? idx + 1}</span>`;
+          el.seamGhostGrid.appendChild(tomb);
+        });
+      }
+
+      function renderLedgerAndDrawers(sc) {
+        el.ledgerEyebrow.textContent = sc.isAh
+          ? "ARCHIVE LEDGER // 02 ASIAN HATE BRIDGE CORRIDORS (2021 ↔ 2026)"
+          : `ARCHIVE LEDGER // 0${sc.runs.length} NYC PROTEST CORRIDORS (2020–2026)`;
+
+        el.corridorTable.innerHTML = "";
+        sc.runs.forEach((run, i) => {
+          const c = run.conservation;
+          const isOpen = S.expandedRun === run.run_id;
+          const perRun = PER_RUN_SCIONS[run.run_id] || `scion_observatory/index.html?scope=${encodeURIComponent(S.scope)}&run=${encodeURIComponent(run.run_id)}`;
+          const essay = DATA.films.find((f) => f.run_id === run.run_id && f.category === "Protest Essay Film");
+
+          const row = document.createElement("div");
+          row.className = "corr-row";
+          row.innerHTML = `
+            <button class="corr-head" type="button" aria-expanded="${isOpen}">
+              <span><span class="corr-idx">${String(i + 1).padStart(2, "0")} ·</span>${esc(run.short_label)}</span>
+              <span class="corr-eq">${c.surviving_verified_signs}+${c.tombstone_lacunae_total}==${c.canonical_ingest_total}</span>
+            </button>
+            <div class="corr-drawer ${isOpen ? "" : "hidden"}">
+              <a class="bracket-btn" href="scion_observatory/index.html?scope=${encodeURIComponent(S.scope)}&run=${encodeURIComponent(run.run_id)}">[ OBSERVATORY ]</a>
+              <a class="bracket-btn" href="${esc(perRun)}">[ PER-RUN SCIONS ]</a>
+              ${essay ? `<button class="bracket-btn cinnabar" type="button" data-row-film="${esc(essay.id)}">[ PLAY ESSAY CUT ]</button>` : ""}
+            </div>
+          `;
+          row.querySelector(".corr-head").addEventListener("click", () => {
+            S.expandedRun = S.expandedRun === run.run_id ? null : run.run_id;
+            renderLedgerAndDrawers(getScoped());
+          });
+          const fBtn = row.querySelector("[data-row-film]");
+          if (fBtn && essay) fBtn.addEventListener("click", () => openFilmSheet(essay));
+          el.corridorTable.appendChild(row);
+        });
+
+        // 16 SCION Lenses Drawer
+        el.scionsGrid.innerHTML = ALL_16_SCIONS.map((it) => {
+          const href = it.href || `scion_observatory/index.html?scope=${encodeURIComponent(S.scope)}&lens=${encodeURIComponent(it.id)}`;
+          return `
+            <a class="drawer-item" href="${esc(href)}">
+              <span class="drawer-code">${esc(it.code)}</span>
+              <div class="drawer-copy">
+                <div class="drawer-name">${esc(it.name)}</div>
+                <div class="drawer-sub">${esc(it.sub)}</div>
+              </div>
+            </a>
+          `;
+        }).join("");
+
+        // 18 Films Drawer
+        el.btnToggleFilms.textContent = `[ ${sc.films.length} FILMS · OP-01..10 ]`;
+        el.filmsGrid.innerHTML = sc.films.map((f) => {
+          const badge = OP_BADGE[f.id] || "CUT";
+          return `
+            <button class="drawer-item" type="button" data-drawer-film="${esc(f.id)}">
+              <span class="drawer-code film">${esc(badge)}</span>
+              <div class="drawer-copy">
+                <div class="drawer-name">${esc(f.title.replace(/^SCION OP-\d+\s*·\s*/, ""))}</div>
+                <div class="drawer-sub">${f.duration_sec ? Math.round(f.duration_sec) + "s · " : ""}${esc(f.description)}</div>
+              </div>
+            </button>
+          `;
+        }).join("");
+        el.filmsGrid.querySelectorAll("[data-drawer-film]").forEach((b) => {
+          const film = DATA.films.find((f) => f.id === b.dataset.drawerFilm);
+          if (film) b.addEventListener("click", () => openFilmSheet(film));
+        });
+
+        el.btnToggleScions.classList.toggle("active", S.activeDrawer === "scions");
+        el.btnToggleFilms.classList.toggle("active", S.activeDrawer === "films");
+        el.drawerScions.classList.toggle("hidden", S.activeDrawer !== "scions");
+        el.drawerFilms.classList.toggle("hidden", S.activeDrawer !== "films");
+      }
+
+      function renderAll() {
+        const sc = getScoped();
+        const c = sc.cons;
         el.scopeAll.classList.toggle("active", !sc.isAh);
         el.scopeAll.setAttribute("aria-pressed", String(!sc.isAh));
         el.scopeAh.classList.toggle("active", sc.isAh);
         el.scopeAh.setAttribute("aria-pressed", String(sc.isAh));
 
-        const c = sc.cons;
-        el.thesisLine.innerHTML = `<span class="cons-pass-dot" aria-hidden="true"></span><span><strong>${c.surviving_verified_signs}+${c.tombstone_lacunae_total}=${c.canonical_ingest_total}</strong> CONSERVED // ${sc.isAh ? "2021↔2026 BRIDGE" : "2020–2026 NYC"} · <strong>${c.overall_ghost_ratio_pct}%</strong> ERASED FROM BROADCAST</span>`;
+        el.teleCounts.textContent = `${c.surviving_verified_signs} + ${c.tombstone_lacunae_total} == ${c.canonical_ingest_total} · 0 FACES`;
+        el.rectoErased.textContent = `${c.overall_ghost_ratio_pct}% ERASED`;
+        el.rectoRatio.textContent = sc.isAh ? "2021 ↔ 2026 BRIDGE" : "49,024 : 1";
+        el.colophonCons.textContent = `${c.surviving_verified_signs} + ${c.tombstone_lacunae_total} == ${c.canonical_ingest_total} CONSERVED`;
 
-        el.scopeTrace.classList.toggle("hidden", !sc.isAh);
-        el.traceText.textContent = `SHOWING ${c.surviving_verified_signs}/${c.canonical_ingest_total} ASIAN HATE SIGNS`;
+        el.linkObservatory.href = `scion_observatory/index.html?scope=${encodeURIComponent(S.scope)}`;
+        el.linkStele.href = `scion_observatory/index.html?scope=${encodeURIComponent(S.scope)}&lens=stele`;
 
-        document.getElementById("tab-films").textContent = `Films (${sc.films.length})`;
-        document.getElementById("tab-archive").textContent = `Archive (${sc.runs.length})`;
+        el.placardRecto.classList.toggle("hidden", S.isVerso);
+        el.placardVerso.classList.toggle("hidden", !S.isVerso);
 
-        el.tabs.forEach((t) => t.setAttribute("aria-selected", String(t.dataset.tab === S.tab)));
-        Object.entries(el.panels).forEach(([k, p]) => p.classList.toggle("hidden", k !== S.tab));
+        renderVerso(sc);
+        renderBarcode(sc);
+        renderSeam(sc);
+        renderLedgerAndDrawers(sc);
       }
 
-      function renderSigns(sc) {
-        const term = S.search.trim().toLowerCase();
-        const filtered = sc.cards.filter((c) => {
-          if (S.bcast === "ghost" && !c.is_ghost_sign) return false;
-          if (S.bcast === "broadcast" && c.is_ghost_sign) return false;
-          if (term) {
-            const hay = `${c.card_id} ${c.run_id} ${c.paleography.verbatim_text} ${c.paleography.english_translation} ${c.source_channel}`.toLowerCase();
-            if (!hay.includes(term)) return false;
-          }
-          return true;
-        });
+      // Initialize default Verso to SC_0082 or rich handmade sign
+      const preferredIdx = DATA.cards.findIndex((c) => /love our people/i.test(c.paleography.verbatim_text || "") || c.card_id === "SC_0082");
+      if (preferredIdx >= 0) S.versoIdx = preferredIdx;
 
-        const shown = filtered.slice(0, S.limit);
-        el.signsMeta.textContent = `PLATES // SHOWING ${shown.length} OF ${filtered.length} SIGNS`;
-        el.signsGrid.innerHTML = "";
+      el.scopeAll.addEventListener("click", () => { S.scope = "all"; S.versoIdx = 0; renderAll(); });
+      el.scopeAh.addEventListener("click", () => { S.scope = "asian_hate"; S.versoIdx = 0; renderAll(); });
 
-        const frag = document.createDocumentFragment();
-        shown.forEach((c) => {
-          const run = RUN_MAP.get(c.run_id);
-          const btn = document.createElement("button");
-          btn.type = "button";
-          btn.className = "sign-card";
-          btn.innerHTML = `
-            <div class="sign-thumb">${c.card_path ? `<img src="${esc(fromRoot(c.card_path))}" alt="${esc(c.card_id)}" loading="lazy" />` : ""}</div>
-            <div class="sign-body">
-              <div class="sign-top">
-                <span>${esc(run ? run.short_label : c.run_id)}</span>
-                <span class="${c.is_ghost_sign ? "sign-tag-ghost" : "sign-tag-surv"}">${c.is_ghost_sign ? "GHOST" : "BCAST"}</span>
-              </div>
-              <div class="sign-text">${esc(c.paleography.verbatim_text || c.paleography.english_translation || c.card_id)}</div>
-            </div>
-          `;
-          btn.addEventListener("click", () => openCardSheet(c, "card"));
-          frag.appendChild(btn);
-        });
-        el.signsGrid.appendChild(frag);
-        el.loadMoreWrap.classList.toggle("hidden", shown.length >= filtered.length);
-      }
+      const toggleFlip = () => { S.isVerso = !S.isVerso; renderAll(); };
+      document.getElementById("btn-flip-tab").addEventListener("click", toggleFlip);
+      document.getElementById("btn-flip-recto").addEventListener("click", toggleFlip);
+      document.getElementById("btn-flip-back").addEventListener("click", toggleFlip);
 
-      function renderScions() {
-        el.panels.scions.innerHTML = SCION_GROUPS.map((g) => `
-          <div class="group-block">
-            <div class="telemetry-section-head"><span>${esc(g.title)}</span></div>
-            <div class="card-grid">
-              ${g.items.map((it) => {
-                const href = it.href || `scion_observatory/index.html?scope=${encodeURIComponent(S.scope)}&lens=${encodeURIComponent(it.id)}`;
-                return `
-                  <a class="item-row" href="${esc(href)}">
-                    <span class="item-badge">${esc(it.code)}</span>
-                    <div class="item-copy">
-                      <div class="item-name">${esc(it.name)}</div>
-                      <div class="item-sub">${esc(it.sub)}</div>
-                    </div>
-                  </a>
-                `;
-              }).join("")}
-            </div>
-          </div>
-        `).join("");
-      }
+      document.getElementById("btn-prev-verso").addEventListener("click", () => {
+        const n = getScoped().cards.length;
+        S.versoIdx = (S.versoIdx - 1 + n) % n;
+        renderVerso(getScoped());
+      });
+      document.getElementById("btn-next-verso").addEventListener("click", () => {
+        const n = getScoped().cards.length;
+        S.versoIdx = (S.versoIdx + 1) % n;
+        renderVerso(getScoped());
+      });
 
-      function renderFilms(sc) {
-        const host = el.panels.films;
-        const ops = sc.films.filter((f) => Boolean(OP_BADGE[f.id]));
-        const cuts = sc.films.filter((f) => !OP_BADGE[f.id]);
-
-        const renderGroup = (title, list, extraBtn = "") => list.length ? `
-          <div class="group-block">
-            <div class="telemetry-section-head">
-              <span>${esc(title)} // ${String(list.length).padStart(2, "0")}</span>
-              ${extraBtn}
-            </div>
-            <div class="card-grid">
-              ${list.map((f) => {
-                const badge = OP_BADGE[f.id] || (f.id === "asian_hate_twin" ? "TWIN" : f.id === "tier2_showcase" ? "T2" : "CUT");
-                return `
-                  <button class="item-row" type="button" data-film-id="${esc(f.id)}">
-                    <span class="item-badge film">${esc(badge)}</span>
-                    <div class="item-copy">
-                      <div class="item-name">${esc(f.title.replace(/^SCION OP-\d+\s*·\s*/, ""))}</div>
-                      <div class="item-sub">${f.duration_sec ? Math.round(f.duration_sec) + "s · " : ""}${esc(f.description)}</div>
-                    </div>
-                  </button>
-                `;
-              }).join("")}
-            </div>
-          </div>
-        ` : "";
-
-        const showAllLink = sc.isAh && !S.showAllFilms
-          ? `<button id="btn-show-all-films" class="trace-reset" type="button">Show all ${DATA.films.length}</button>`
-          : "";
-
-        host.innerHTML =
-          renderGroup("SCION-OP-01..10 CINEMA OPERATORS", ops, showAllLink) +
-          renderGroup("REVERSE-TWIN & PROTEST ESSAY CUTS", cuts);
-
-        host.querySelectorAll("[data-film-id]").forEach((b) => {
-          const film = DATA.films.find((f) => f.id === b.dataset.filmId);
-          if (film) b.addEventListener("click", () => openFilmSheet(film));
-        });
-        const allBtn = document.getElementById("btn-show-all-films");
-        if (allBtn) allBtn.addEventListener("click", () => { S.showAllFilms = true; render(); });
-      }
-
-      function renderArchive(sc) {
-        el.panels.archive.innerHTML = `
-          <div class="telemetry-section-head"><span>CORRIDOR LEDGER // ${String(sc.runs.length).padStart(2, "0")} RUNS</span></div>
-          <div class="ledger-list">
-            ${sc.runs.map((r) => {
-              const c = r.conservation;
-              const f = r.farocki_seam;
-              const perRun = PER_RUN_SCIONS[r.run_id] || `scion_observatory/index.html?scope=${encodeURIComponent(S.scope)}&run=${encodeURIComponent(r.run_id)}`;
-              return `
-                <article class="ledger-row">
-                  <div class="ledger-main">
-                    <div class="ledger-date">${esc(r.exact_date)}</div>
-                    <div class="ledger-title">${esc(r.short_label)}</div>
-                    <div class="ledger-stats">${c.surviving_verified_signs} + ${c.tombstone_lacunae_total} = ${c.canonical_ingest_total} // GHOST ${f.ghost_ratio_pct}% · ${f.confirmed_pairs} SIFT PAIRS</div>
-                  </div>
-                  <div class="ledger-actions">
-                    <a class="act-btn primary" href="scion_observatory/index.html?scope=${encodeURIComponent(S.scope)}&run=${encodeURIComponent(r.run_id)}">Observatory</a>
-                    <a class="act-btn" href="${esc(perRun)}">Per-Run SCIONs</a>
-                  </div>
-                </article>
-              `;
-            }).join("")}
-          </div>
-          <div class="index-links">
-            <a class="act-btn" href="MASTER_SIGN_INDEX_ALL_RUNS.md">Master Sign Index (458)</a>
-            <a class="act-btn" href="corpus/master_sign_index_all_runs.csv">CSV Dataset (906)</a>
-            <a class="act-btn" href="PIPELINE_STRESS_TEST_REPORT.md">Stress-Test Report</a>
-          </div>
-        `;
-      }
-
-      function render() {
+      document.getElementById("btn-play-essay").addEventListener("click", () => {
         const sc = getScoped();
-        renderHeaderAndTabs(sc);
-        if (S.tab === "signs") renderSigns(sc);
-        else if (S.tab === "scions") renderScions();
-        else if (S.tab === "films") renderFilms(sc);
-        else if (S.tab === "archive") renderArchive(sc);
-      }
-
-      el.btnPolarity.addEventListener("click", () => {
-        S.surface = S.surface === "obsidian" ? "xuan" : "obsidian";
-        renderHeaderAndTabs(getScoped());
+        const film = sc.isAh
+          ? DATA.films.find((f) => f.id === "asian_hate_twin") || sc.films[0]
+          : DATA.films.find((f) => f.id === "essay_dec_2026") || sc.films[0];
+        openFilmSheet(film);
       });
-      el.scopeAll.addEventListener("click", () => { S.scope = "all"; S.showAllFilms = false; S.limit = 24; render(); });
-      el.scopeAh.addEventListener("click", () => { S.scope = "asian_hate"; S.showAllFilms = false; S.limit = 24; render(); });
-      el.btnTraceReset.addEventListener("click", () => { S.scope = "all"; S.showAllFilms = false; S.limit = 24; render(); });
-      el.tabs.forEach((t) => t.addEventListener("click", () => { S.tab = t.dataset.tab; render(); }));
-      el.signSearch.addEventListener("input", () => { S.search = el.signSearch.value; S.limit = 24; render(); });
-      el.bcastBtns.forEach((b) => b.addEventListener("click", () => {
-        S.bcast = b.dataset.bcast;
-        S.limit = 24;
-        el.bcastBtns.forEach((x) => x.classList.toggle("active", x === b));
-        render();
-      }));
-      el.btnLoadMore.addEventListener("click", () => { S.limit += 36; render(); });
+
+      el.steleBarcode.addEventListener("click", () => {
+        document.getElementById("zone-seam").scrollIntoView({ behavior: "smooth" });
+      });
+
+      el.btnToggleScions.addEventListener("click", () => { S.activeDrawer = "scions"; renderLedgerAndDrawers(getScoped()); });
+      el.btnToggleFilms.addEventListener("click", () => { S.activeDrawer = "films"; renderLedgerAndDrawers(getScoped()); });
+
       el.backdrop.addEventListener("click", (e) => { if (e.target === el.backdrop) closeSheet(); });
-      window.addEventListener("keydown", (e) => {
-        if (e.key === "Escape") closeSheet();
-        if (e.key === "/" && S.tab === "signs" && document.activeElement !== el.signSearch) {
-          e.preventDefault();
-          el.signSearch.focus();
-        }
-      });
+      window.addEventListener("keydown", (e) => { if (e.key === "Escape") closeSheet(); });
 
-      render();
+      renderAll();
     })();
   </script>
 </body>
