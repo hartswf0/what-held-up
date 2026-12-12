@@ -1,0 +1,141 @@
+{
+  "BrandName": "What Held Up × MOUNTAINS AND SEA (SCION Counter-Archive)",
+  "Version": "1.0",
+  "EmpiricalBasis": {
+    "ReferenceJPEGs": {
+      "count": 25,
+      "mean_luminance_255": 43.7,
+      "obsidian_ink_pct": 65.0,
+      "xuan_paper_pct": 1.6,
+      "cinnabar_red_pct": 0.72,
+      "mineral_ochre_pct": 1.55,
+      "mineral_blue_slate_pct": 0.27
+    },
+    "RenderedDiagnosticPNGs": {
+      "count": 36,
+      "mean_luminance_255": 64.9,
+      "obsidian_ink_pct": 67.9,
+      "xuan_paper_pct": 12.9,
+      "xuan_paper_max_pct": 90.6,
+      "cinnabar_red_pct": 2.81,
+      "mineral_ochre_pct": 1.45,
+      "mineral_blue_slate_pct": 1.70
+    },
+    "RenderedCinemaHeroPNGs": {
+      "count": 10,
+      "mean_luminance_255": 33.8,
+      "obsidian_ink_pct": 76.7,
+      "xuan_paper_pct": 0.8,
+      "cinnabar_red_pct": 1.23,
+      "mineral_ochre_pct": 0.87,
+      "mineral_blue_slate_pct": 1.82
+    }
+  },
+  "BrandVoice": {
+    "Definition": "Forensic witness meets classical Chinese epigraphic restraint: exact conservation telemetry paired with calm, bilingual civic gravity.",
+    "Components": {
+      "Tone": "Measured, evidentiary, unsentimental yet deeply humane; zero hype, zero partisan adjectives.",
+      "Style": "Operational-monitor precision (uppercase tracked metadata, '//' delimiters, exact ratios '458+448=906') paired with co-equal English and Chinese phrasing and VOIDBASTARD-TAO brevity.",
+      "Consistency": "Enforced identically across index.html, all 15 interactive SCION lenses, all 10 SCION-OP cinema title cards, per-run indexes, and pipeline audit ledgers."
+    },
+    "Benchmarks": [
+      "Forensic Architecture (spatial-legal evidentiary rigor)",
+      "Harun Farocki & Andrei Ujica (operational image & broadcast seam critique)",
+      "Northern Song Shan Shui & Han Tuopian Epigraphy (monumental archival durability)"
+    ]
+  },
+  "VisualIdentity": {
+    "Definition": "Dual-surface archival system (Lithic Obsidian #080808-#121417 and Warm Xuan Paper #F4F1EA) structured by 65%-77% negative space (liubai) and strictly rationed Cinnabar Vermilion (#B22222, 0.7%-2.8%) for erasure and provenance proof.",
+    "Components": {
+      "Logo": "Square 1:1 carved cinnabar seal (yinzhang) bearing the '山海' ligature or minimalist Brooklyn Bridge suspension-cable + held-placard monogram.",
+      "ColorPalette": {
+        "ObsidianInk": "#121417",
+        "DeepLithicVoid": "#080808",
+        "XuanPaper": "#F4F1EA",
+        "XuanBorder": "#D8D1C2",
+        "EpigraphicBone": "#E8E2D4",
+        "CinnabarVermilion": "#B22222",
+        "CinnabarBright": "#DC382C",
+        "MineralOchre": "#A87E3B",
+        "ArchivalJade": "#2E7A56",
+        "CharcoalSlate": "#2C313A"
+      },
+      "Typography": {
+        "Definition": "Three-tier typographic hierarchy separating machine telemetry, classical bilingual epigraphy, and legible verbatim street transcription.",
+        "Attributes": {
+          "TelemetryMono": {
+            "FontStyle": "ui-monospace, 'SF Mono', 'JetBrains Mono', Menlo, monospace",
+            "FontWeight": "500-700, uppercase, 0.08em-0.14em tracking, tabular-nums"
+          },
+          "EpigraphicSerif": {
+            "FontStyle": "'Songti SC', 'Noto Serif SC', Georgia, serif",
+            "FontWeight": "600-700 for bilingual titles, colophons, and seal marks"
+          },
+          "ArchivalSans": {
+            "FontStyle": "'PingFang SC', -apple-system, BlinkMacSystemFont, 'Inter', sans-serif",
+            "FontWeight": "400-600 for full Simplified+Traditional CJK and Latin street transcriptions"
+          }
+        }
+      },
+      "NegativeSpace": {
+        "Principle": "Liubai (留白) — 65%-77% open obsidian or Xuan field; missing records render as explicit hollow geometric tombstones, never silent deletion."
+      },
+      "Textures": [
+        "Han/Song tuopian black-stone rubbing relief",
+        "Warm Xuan mulberry paper grain (#F4F1EA)",
+        "Unretouched rectified protest cardboard & marker punctum",
+        "Gaussian-frosted crowd veil (sigma >= 28) enforcing Azoulay Civil Contract privacy",
+        "0.5px-1px computational hairline grids, vernier ticks, and 3D longmai wireframes"
+      ]
+    }
+  },
+  "LogoDesign": {
+    "Definition": "A timeless archival stamp that bridges imperial Chinese provenance seals with modern civic protest geometry.",
+    "Components": {
+      "Conceptualization": "Combines the square cinnabar collector seal (yinzhang) with the silhouette of a handheld placard lifted against suspension bridge cables.",
+      "DesignElements": {
+        "Symbolism": "Cinnabar square = witness verification & erasure audit; open interior = liubai lacuna; vertical placard = civic voice held aloft.",
+        "TypographyInLogo": "Carved Songti/seal-script '山海' at small sizes (16px-32px) paired with tracked monospace 'WHAT HELD UP' wordmark."
+      },
+      "Evolution": "Scales from 16px SVG data-URI favicon to 1920x1080 cinema title cards and monochrome stone-rubbing embosses."
+    }
+  },
+  "LLMDeployment": {
+    "Definition": "Agent-first brand governance where every SCION generator, film script, and UI worker ingests this JSON contract as a machine-checkable invariant.",
+    "Components": {
+      "InformationGathering": "Automated pixel-histogram extraction (luminance, cinnabar %, negative space %) across all generated plates and film frames.",
+      "QueryOptimization": "Directive prompts specifying exact hex tokens, PingFang.ttc CJK font paths, 0px overlap, 0% UV mirroring, and VOIDBASTARD-TAO copy limits.",
+      "Synthesis": "Blind independent verifier agents (critic-verifier, mobile-visual-verifier) cross-check generated outputs against both visual screenshots and JSON invariants before git push."
+    }
+  },
+  "MetricsAndAssessment": {
+    "Definition": "Continuous quantitative + perceptual verification preventing aesthetic drift into generic SaaS charts or cluttered UIs.",
+    "Components": {
+      "KeyPerformanceIndicators": {
+        "NegativeSpaceMinPct": 55.0,
+        "CinnabarBudgetRangePct": [0.5, 4.5],
+        "RecordConservationPct": 100.0,
+        "LiveBystanderFaceLeaks": 0,
+        "PlateOverlapPx": 0.0,
+        "UVMirrorOrInversionPct": 0.0,
+        "MobileHorizontalOverflowPx": 0
+      },
+      "BrandHealth": "3-second visual distinctiveness test against Forensic Architecture, NYT Visual Investigations, and SaaS BI dashboards.",
+      "ContinuousImprovement": "Re-audit pixel stats and Playwright screenshots after every new protest corridor or SCION operator release."
+    }
+  },
+  "ResourceManagement": {
+    "Definition": "Versioned, repository-native index of all brand specs, reference plates, and canonical production outputs.",
+    "Components": {
+      "ResourceIndex": {
+        "BrandGuideMarkdown": "BRAND_COMMAND.md",
+        "BrandContractJSON": "corpus/brand_command.json",
+        "ReferencePlatesDir": "MOUNTAINS AND SEA/",
+        "ProductionPlatesDir": "mountains_and_sea_build/plates/",
+        "CinemaHeroesDir": "mountains_and_sea_build/films/",
+        "UXArchitectureSpec": "scion_observatory/UI_ARCHITECTURE.md"
+      },
+      "ResourceUpdating": "Increment Version in corpus/brand_command.json whenever a new SCION family, palette token, or corridor stress-test changes the baseline."
+    }
+  }
+}
